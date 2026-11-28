@@ -7,7 +7,15 @@ export default function ArticleSearch({ searchQuery, handleSearch }) {
     const { theme } = useThemeContext();
 
     return (
-        <View style={[styles.container, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }]}>
+        <View
+            style={[
+                styles.container,
+                {
+                    backgroundColor: theme.colors.surface,
+                    borderColor: theme.colors.border,
+                },
+            ]}
+        >
             <Icon
                 iconName="search-outline"
                 iconSize={SIZES.iconSmall}

@@ -27,32 +27,28 @@ export default function TabsNavigator() {
                     fontSize: TYPOGRAPHY.fontSize.xxl,
                     color: COLORS.text,
                 },
-            }}>
+            }}
+        >
             <Tabs.Screen
                 name="HomeTab"
                 component={HomeNavigator}
                 options={{
                     title: "Home",
                     headerShown: false,
-                    tabBarIcon: ({ color, size }) =>
-                        <Icon
-                            name="home-outline"
-                            size={size}
-                            color={color}
-                        />,
+                    tabBarIcon: ({ color, size }) => (
+                        <Icon name="home-outline" size={size} color={color} />
+                    ),
                 }}
             />
             <Tabs.Screen
                 name="Diaries"
                 component={DiariesScreen}
                 options={{
-                    tabBarIcon: ({ color, size }) =>
-                        <Icon
-                            name="calendar-outline"
-                            size={size}
-                            color={color}
-                        />,
-                }} />
+                    tabBarIcon: ({ color, size }) => (
+                        <Icon name="calendar-outline" size={size} color={color} />
+                    ),
+                }}
+            />
             <Tabs.Screen
                 name="Add"
                 component={AddScreen}
@@ -66,12 +62,9 @@ export default function TabsNavigator() {
                         justifyContent: "center",
                         alignItems: "center",
                     },
-                    tabBarIcon: ({ color, size }) =>
-                        <Icon
-                            name="add-outline"
-                            size={size}
-                            color={color}
-                        />,
+                    tabBarIcon: ({ color, size }) => (
+                        <Icon name="add-outline" size={size} color={color} />
+                    ),
                 }}
             />
             <Tabs.Screen
@@ -80,24 +73,18 @@ export default function TabsNavigator() {
                 options={{
                     title: "Blog",
                     headerShown: false,
-                    tabBarIcon: ({ color, size }) =>
-                        <Icon
-                            name="newspaper-outline"
-                            size={size}
-                            color={color}
-                        />,
+                    tabBarIcon: ({ color, size }) => (
+                        <Icon name="newspaper-outline" size={size} color={color} />
+                    ),
                 }}
             />
             <Tabs.Screen
                 name="Profile"
                 component={ProfileScreen}
                 options={{
-                    tabBarIcon: ({ color, size }) =>
-                        <Icon
-                            name="person-outline"
-                            size={size}
-                            color={color}
-                        />,
+                    tabBarIcon: ({ color, size }) => (
+                        <Icon name="person-outline" size={size} color={color} />
+                    ),
                 }}
             />
         </Tabs.Navigator>

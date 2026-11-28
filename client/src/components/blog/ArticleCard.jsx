@@ -7,12 +7,7 @@ import { triggerHaptic } from "../../utils/native-helpers/haptics";
 import { ROUTES } from "../../navigation/routes";
 import { BORDERS, EFFECTS, SPACING, TYPOGRAPHY } from "../../theme";
 
-function ArticleCard({
-    id,
-    title,
-    picture,
-    articleIds
-}) {
+function ArticleCard({ id, title, picture, articleIds }) {
     const { theme } = useThemeContext();
     const navigation = useNavigation();
 
@@ -31,8 +26,12 @@ function ArticleCard({
                 { borderBottomColor: theme.colors.border },
                 pressed && { opacity: EFFECTS.opacity },
             ]}
-            onPress={handlePress}>
-            <Image source={{ uri: picture }} style={[styles.picture, { backgroundColor: theme.colors.background }]} />
+            onPress={handlePress}
+        >
+            <Image
+                source={{ uri: picture }}
+                style={[styles.picture, { backgroundColor: theme.colors.background }]}
+            />
             <Text style={[styles.title, { color: theme.colors.text }]}>{title}</Text>
             <Icon name="chevron-forward-outline" />
         </Pressable>
@@ -43,8 +42,8 @@ export default memo(ArticleCard);
 
 const styles = StyleSheet.create({
     screen: {
-        flexDirection: 'row',
-        alignItems: 'center',
+        flexDirection: "row",
+        alignItems: "center",
         gap: 16,
         paddingVertical: SPACING.md,
         paddingHorizontal: SPACING.xl,

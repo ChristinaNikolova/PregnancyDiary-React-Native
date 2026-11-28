@@ -5,7 +5,10 @@ import ArticleCard from "./ArticleCard";
 import EmptyState from "../shared/EmptyState";
 import useAuthContext from "../../contexts/auth/useAuthContext";
 import useFetch from "../../hooks/useFetch";
-import { errorMessagesNoItems, httpMethods } from "../../utils/constants/global";
+import {
+    errorMessagesNoItems,
+    httpMethods,
+} from "../../utils/constants/global";
 import { apiPaths } from "../../utils/constants/api";
 import { SPACING } from "../../theme";
 
@@ -18,14 +21,12 @@ export default function ArticlesList({
     pressedTagId = "",
     isFavourite = false,
     limit = null,
-    scrollEnabled = true
+    scrollEnabled = true,
 }) {
     const [refreshing, setRefreshing] = useState(false);
     const isFirstFocus = useRef(true);
 
-    const url = limit
-        ? `${apiPaths.ARTICLES}?limit=${limit}`
-        : apiPaths.ARTICLES;
+    const url = limit ? `${apiPaths.ARTICLES}?limit=${limit}` : apiPaths.ARTICLES;
 
     const { values: articles, execute, loading } = useFetch(url);
     const { user } = useAuthContext();
@@ -41,11 +42,8 @@ export default function ArticlesList({
                 return;
             }
 
-            fetchArticles()
-                .catch((error) =>
-                    Alert.alert("Error", error.message)
-                );
-        }, [fetchArticles])
+            fetchArticles().catch((error) => Alert.alert("Error", error.message));
+        }, [fetchArticles]),
     );
 
     const handleRefresh = async () => {
@@ -75,14 +73,16 @@ export default function ArticlesList({
     }, [articles, searchQuery, pressedTagId, isFavourite, user?.id]);
 
     if (!filteredArticles?.length) {
-        return <EmptyState text={errorMessagesNoItems.NO_ARTICLES} />
+        return <EmptyState text={errorMessagesNoItems.NO_ARTICLES} />;
     }
 
     const articleIds = filteredArticles.map((article) => article.id);
 
     return (
         <FlatList
-            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
+            refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
+            }
             data={filteredArticles}
             keyExtractor={(item) => item.id}
             contentContainerStyle={styles.screen}
@@ -90,16 +90,16 @@ export default function ArticlesList({
             keyboardShouldPersistTaps="handled"
             keyboardDismissMode="on-drag"
             scrollEnabled={scrollEnabled}
-            renderItem={({ item }) =>
+            renderItem={({ item }) => (
                 <ArticleCard
                     id={item.id}
                     title={item.title}
                     picture={item.picture}
                     articleIds={articleIds}
                 />
-            }
+            )}
         />
-    )
+    );
 }
 
 const styles = StyleSheet.create({

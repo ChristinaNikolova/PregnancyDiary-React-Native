@@ -13,7 +13,11 @@ export default function SwipeableAction({ progress, handlePress }) {
 
     return (
         <Animated.View
-            style={[styles.container, animatedStyle, { backgroundColor: theme.colors.primary }]}
+            style={[
+                styles.container,
+                animatedStyle,
+                { backgroundColor: theme.colors.primary },
+            ]}
         >
             <Pressable style={styles.content} onPress={handlePress}>
                 <Icon

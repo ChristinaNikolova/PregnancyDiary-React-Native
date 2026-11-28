@@ -1,11 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import { COLORS, SPACING, TYPOGRAPHY } from "../../theme";
 
-export default function SwipeHint({
-    text,
-    current,
-    length,
-}) {
+export default function SwipeHint({ text, current, length }) {
     return (
         <View style={styles.container}>
             <Text style={styles.text}>{text}</Text>

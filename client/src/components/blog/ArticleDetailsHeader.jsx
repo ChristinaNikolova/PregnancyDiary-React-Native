@@ -10,7 +10,12 @@ import { SPACING } from "../../theme";
 // TODO Pressable Components -> dynamic styles!!!
 // TODO Check if nanivation.goBack is needed!!!
 
-export default function ArticleDetailsHeader({ id, title, isFavourite = false, handleLikePress }) {
+export default function ArticleDetailsHeader({
+    id,
+    title,
+    isFavourite = false,
+    handleLikePress,
+}) {
     const { execute } = useFetch();
 
     // todo errors dev
@@ -30,14 +35,15 @@ export default function ArticleDetailsHeader({ id, title, isFavourite = false, h
         } catch (err) {
             console.error(err.message);
         }
-    }
+    };
 
     return (
         <View style={styles.screen}>
-            {isFavourite ?
+            {isFavourite ? (
                 <PressableIcon handlePress={handleLike} iconName="heart" />
-                : <PressableIcon handlePress={handleLike} iconName="heart-outline" />
-            }
+            ) : (
+                <PressableIcon handlePress={handleLike} iconName="heart-outline" />
+            )}
             <PressableIcon handlePress={handleShare} iconName="share-outline" />
         </View>
     );

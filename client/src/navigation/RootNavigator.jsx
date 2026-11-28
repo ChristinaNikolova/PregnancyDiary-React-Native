@@ -23,21 +23,24 @@ export default function RootNavigator() {
     }
 
     return (
-        <Stack.Navigator screenOptions={{
-            headerTitleStyle: {
-                fontFamily: TYPOGRAPHY.fontFamily.semiBold,
-                fontSize: TYPOGRAPHY.fontSize.xxl,
-                color: COLORS.text,
-            },
-        }}>
-            {!isAuthenticated ?
+        <Stack.Navigator
+            screenOptions={{
+                headerTitleStyle: {
+                    fontFamily: TYPOGRAPHY.fontFamily.semiBold,
+                    fontSize: TYPOGRAPHY.fontSize.xxl,
+                    color: COLORS.text,
+                },
+            }}
+        >
+            {!isAuthenticated ? (
                 <Stack.Screen
                     name="AuthNavigator"
                     component={AuthNavigator}
                     options={{
                         headerShown: false,
                     }}
-                /> :
+                />
+            ) : (
                 <>
                     <Stack.Screen
                         name="Main"
@@ -49,18 +52,9 @@ export default function RootNavigator() {
                         component={WeeksNavigator}
                         options={{ headerShown: false }}
                     />
-                    <Stack.Screen
-                        name="CreateDiary"
-                        component={CreateDiaryScreen}
-                    />
-                    <Stack.Screen
-                        name="UpdateProfile"
-                        component={UpdateProfileScreen}
-                    />
-                    <Stack.Screen
-                        name="Baby"
-                        component={BabyScreen}
-                    />
+                    <Stack.Screen name="CreateDiary" component={CreateDiaryScreen} />
+                    <Stack.Screen name="UpdateProfile" component={UpdateProfileScreen} />
+                    <Stack.Screen name="Baby" component={BabyScreen} />
                     <Stack.Screen
                         name="BabyForm"
                         component={BabyFormScreen}
@@ -85,11 +79,11 @@ export default function RootNavigator() {
                             headerRightContainerStyle: {
                                 paddingRight: SPACING.lg,
                             },
-                            headerRight: () => <ArticleDetailsHeader />
+                            headerRight: () => <ArticleDetailsHeader />,
                         }}
                     />
                 </>
-            }
+            )}
         </Stack.Navigator>
     );
 }

@@ -14,8 +14,12 @@ export default function BabyProfileRow({ iconName, label, value }) {
                 color={theme.colors.primary}
             />
             <View style={styles.info}>
-                <Text style={[styles.label, { color: theme.colors.text }]}>{label}</Text>
-                <Text style={[styles.value, { color: theme.colors.text }]}>{value}</Text>
+                <Text style={[styles.label, { color: theme.colors.text }]}>
+                    {label}
+                </Text>
+                <Text style={[styles.value, { color: theme.colors.text }]}>
+                    {value}
+                </Text>
             </View>
         </View>
     );

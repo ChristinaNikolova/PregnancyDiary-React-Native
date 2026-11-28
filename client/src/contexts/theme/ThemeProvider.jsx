@@ -1,4 +1,3 @@
-
 import { useMemo, useState, useEffect } from "react";
 import { useColorScheme } from "react-native";
 import { setBackgroundColorAsync } from "expo-system-ui";
@@ -14,51 +13,57 @@ export default function ThemeProvider({ children }) {
     const colorScheme = useColorScheme();
     const isDarkMode = manualDarkMode ?? colorScheme === "dark";
 
-    const lightTheme = useMemo(() => ({
-        ...DefaultTheme,
-        dark: false,
-        colors: {
-            ...DefaultTheme.colors,
-            background: "#FAF5EF",
-            surface: "#FFFFFF",
-            primary: "#B77C72",
-            secondary: "#EAD9CE",
-            accent: "#D5B99D",
-            sage: "#A9B19A",
-            text: "#49372F",
-            textSecondary: "#8C7B72",
-            border: "#E8DED5",
-            white: "#FFFFFF",
-            error: "#C65D5D",
-            softError: "#FCECEC",
-            clearBackground: "rgba(255, 248, 241, 0.35)",
-            whiteBackground: "rgba(250, 245, 239, 0.65)",
-            greyBackground: "rgba(0, 0, 0, 0.35)",
-        },
-    }), []);
+    const lightTheme = useMemo(
+        () => ({
+            ...DefaultTheme,
+            dark: false,
+            colors: {
+                ...DefaultTheme.colors,
+                background: "#FAF5EF",
+                surface: "#FFFFFF",
+                primary: "#B77C72",
+                secondary: "#EAD9CE",
+                accent: "#D5B99D",
+                sage: "#A9B19A",
+                text: "#49372F",
+                textSecondary: "#8C7B72",
+                border: "#E8DED5",
+                white: "#FFFFFF",
+                error: "#C65D5D",
+                softError: "#FCECEC",
+                clearBackground: "rgba(255, 248, 241, 0.35)",
+                whiteBackground: "rgba(250, 245, 239, 0.65)",
+                greyBackground: "rgba(0, 0, 0, 0.35)",
+            },
+        }),
+        [],
+    );
 
-    const darkTheme = useMemo(() => ({
-        ...DarkTheme,
-        dark: true,
-        colors: {
-            ...DarkTheme.colors,
-            background: "#2B2020",
-            surface: "#493331",
-            primary: "#C58B80",
-            secondary: "#694A46",
-            accent: "#D5B39A",
-            sage: "#929C83",
-            text: "#F8EEE8",
-            textSecondary: "#D0B8AE",
-            border: "#896A62",
-            white: "#FFFFFF",
-            error: "#F2A09A",
-            softError: "#543432",
-            clearBackground: "rgba(43, 32, 32, 0.45)",
-            whiteBackground: "rgba(73, 51, 49, 0.85)",
-            greyBackground: "rgba(0, 0, 0, 0.55)",
-        },
-    }), []);
+    const darkTheme = useMemo(
+        () => ({
+            ...DarkTheme,
+            dark: true,
+            colors: {
+                ...DarkTheme.colors,
+                background: "#2B2020",
+                surface: "#493331",
+                primary: "#C58B80",
+                secondary: "#694A46",
+                accent: "#D5B39A",
+                sage: "#929C83",
+                text: "#F8EEE8",
+                textSecondary: "#D0B8AE",
+                border: "#896A62",
+                white: "#FFFFFF",
+                error: "#F2A09A",
+                softError: "#543432",
+                clearBackground: "rgba(43, 32, 32, 0.45)",
+                whiteBackground: "rgba(73, 51, 49, 0.85)",
+                greyBackground: "rgba(0, 0, 0, 0.55)",
+            },
+        }),
+        [],
+    );
 
     useEffect(() => {
         const loadTheme = async () => {
@@ -88,9 +93,7 @@ export default function ThemeProvider({ children }) {
         }
 
         setBackgroundColorAsync(
-            isDarkMode
-                ? darkTheme.colors.background
-                : lightTheme.colors.background
+            isDarkMode ? darkTheme.colors.background : lightTheme.colors.background,
         );
     }, [isThemeLoaded, isDarkMode, darkTheme, lightTheme]);
 

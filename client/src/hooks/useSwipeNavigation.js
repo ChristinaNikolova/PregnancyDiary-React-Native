@@ -1,4 +1,3 @@
-
 import { usePanGesture } from "react-native-gesture-handler";
 
 export default function useSwipeNavigation({

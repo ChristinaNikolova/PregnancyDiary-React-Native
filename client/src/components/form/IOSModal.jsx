@@ -12,7 +12,7 @@ export default function IOSModal({
     maximumDate,
     handleChange,
     handleClose,
-    handleConfirm
+    handleConfirm,
 }) {
     const { theme } = useThemeContext();
 
@@ -23,15 +23,22 @@ export default function IOSModal({
             overlayStyle={{ justifyContent: "flex-end" }}
             handleClose={handleClose}
         >
-            <View style={[styles.modalContent, { backgroundColor: theme.colors.background }]}>
+            <View
+                style={[
+                    styles.modalContent,
+                    { backgroundColor: theme.colors.background },
+                ]}
+            >
                 <View style={styles.modalHeader}>
-                    <Pressable
-                        onPress={handleClose}
-                    >
-                        <Text style={[styles.action, { color: theme.colors.primary }]}>Cancel</Text>
+                    <Pressable onPress={handleClose}>
+                        <Text style={[styles.action, { color: theme.colors.primary }]}>
+                            Cancel
+                        </Text>
                     </Pressable>
                     <Pressable onPress={handleConfirm}>
-                        <Text style={[styles.action, { color: theme.colors.primary }]}>Done</Text>
+                        <Text style={[styles.action, { color: theme.colors.primary }]}>
+                            Done
+                        </Text>
                     </Pressable>
                 </View>
                 <DateTimePickerContainer

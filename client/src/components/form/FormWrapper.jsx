@@ -1,4 +1,11 @@
-import { ImageBackground, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from "react-native";
+import {
+    ImageBackground,
+    KeyboardAvoidingView,
+    Platform,
+    ScrollView,
+    StyleSheet,
+    View,
+} from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import { SPACING } from "../../theme";
 
@@ -8,7 +15,6 @@ export default function FormWrapper({ children }) {
     const backgroundImage = isDarkMode
         ? require("../../assets/images/background-dark.png")
         : require("../../assets/images/background.png");
-
 
     return (
         <ImageBackground
@@ -26,12 +32,10 @@ export default function FormWrapper({ children }) {
                     keyboardShouldPersistTaps="handled"
                     automaticallyAdjustKeyboardInsets
                 >
-                    <View style={styles.container}>
-                        {children}
-                    </View>
+                    <View style={styles.container}>{children}</View>
                 </ScrollView>
             </KeyboardAvoidingView>
-        </ImageBackground >
+        </ImageBackground>
     );
 }
 

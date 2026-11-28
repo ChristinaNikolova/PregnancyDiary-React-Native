@@ -9,23 +9,20 @@ import { apiPaths } from "../../utils/constants/api";
 import { getCurrentWeek } from "../../utils/helpers/pregnancy";
 import { SIZES, SPACING, TYPOGRAPHY } from "../../theme";
 
-export default function JumboDiary({
-    id,
-    title,
-    dueDate,
-    gender,
-}) {
+export default function JumboDiary({ id, title, dueDate, gender }) {
     const navigation = useNavigation();
     const { theme } = useThemeContext();
 
     const currentWeek = getCurrentWeek(dueDate);
-    const { values: currentWeekId, loading } = useFetch(`${apiPaths.DIARIES}/${id}/${currentWeek}`);
+    const { values: currentWeekId, loading } = useFetch(
+        `${apiPaths.DIARIES}/${id}/${currentWeek}`,
+    );
 
     const handlePress = () => {
         navigation.navigate("WeeksNavigator", {
             screen: "WeekDetails",
             params: {
-                id: currentWeekId
+                id: currentWeekId,
             },
         });
     };
@@ -36,7 +33,9 @@ export default function JumboDiary({
             buttonText="Open Diary"
             handlePress={handlePress}
         >
-            <View style={[styles.divider, { backgroundColor: theme.colors.border, }]} />
+            <View
+                style={[styles.divider, { backgroundColor: theme.colors.border }]}
+            />
             <View style={styles.infoContainer}>
                 <View style={styles.infoRow}>
                     <Icon
@@ -45,8 +44,14 @@ export default function JumboDiary({
                         color={theme.colors.primary}
                     />
                     <View style={styles.infoTextContainer}>
-                        <Text style={[styles.infoLabel, { color: theme.colors.textSecondary }]}>Due date:</Text>
-                        <Text style={[styles.infoValue, { color: theme.colors.text }]}>{dueDate}</Text>
+                        <Text
+                            style={[styles.infoLabel, { color: theme.colors.textSecondary }]}
+                        >
+                            Due date:
+                        </Text>
+                        <Text style={[styles.infoValue, { color: theme.colors.text }]}>
+                            {dueDate}
+                        </Text>
                     </View>
                 </View>
                 <View style={styles.infoRow}>
@@ -56,7 +61,11 @@ export default function JumboDiary({
                         color={theme.colors.primary}
                     />
                     <View style={styles.infoTextContainer}>
-                        <Text style={[styles.infoLabel, { color: theme.colors.textSecondary }]}>Baby's gender:</Text>
+                        <Text
+                            style={[styles.infoLabel, { color: theme.colors.textSecondary }]}
+                        >
+                            Baby's gender:
+                        </Text>
                         <Text style={[styles.infoValue, { color: theme.colors.text }]}>
                             {getGenderLabel(gender)}
                         </Text>

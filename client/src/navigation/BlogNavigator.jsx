@@ -6,14 +6,16 @@ const Stack = createStackNavigator();
 
 export default function BlogNavigator() {
     return (
-        <Stack.Navigator screenOptions={{
-            headerTitleAlign: "left",
-            headerTitleStyle: {
-                fontFamily: TYPOGRAPHY.fontFamily.semiBold,
-                fontSize: TYPOGRAPHY.fontSize.xxl,
-                color: COLORS.text,
-            },
-        }}>
+        <Stack.Navigator
+            screenOptions={{
+                headerTitleAlign: "left",
+                headerTitleStyle: {
+                    fontFamily: TYPOGRAPHY.fontFamily.semiBold,
+                    fontSize: TYPOGRAPHY.fontSize.xxl,
+                    color: COLORS.text,
+                },
+            }}
+        >
             <Stack.Screen
                 name="Blog"
                 component={BlogScreen}
@@ -28,7 +30,7 @@ export default function BlogNavigator() {
                     headerTitleStyle: {
                         fontSize: TYPOGRAPHY.fontSize.xxl,
                         color: COLORS.text,
-                    }
+                    },
                 }}
             />
         </Stack.Navigator>

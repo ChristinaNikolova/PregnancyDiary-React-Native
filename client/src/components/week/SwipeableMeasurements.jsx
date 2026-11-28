@@ -9,16 +9,13 @@ import useSwipeable from "../../hooks/useSwipeable";
 export default function SwipeableMeasurements({
     weight,
     bellySize,
-    handlePress
+    handlePress,
 }) {
     const { theme } = useThemeContext();
     const swipeProps = useSwipeable();
 
     const renderRightActions = (progress) => (
-        <SwipeableAction
-            progress={progress}
-            handlePress={handlePress}
-        />
+        <SwipeableAction progress={progress} handlePress={handlePress} />
     );
 
     return (
@@ -26,7 +23,15 @@ export default function SwipeableMeasurements({
             renderRightActions={renderRightActions}
             {...swipeProps}
         >
-            <View style={[styles.section, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }]}>
+            <View
+                style={[
+                    styles.section,
+                    {
+                        backgroundColor: theme.colors.surface,
+                        borderColor: theme.colors.border,
+                    },
+                ]}
+            >
                 <View style={styles.row}>
                     <SingleMeasurement
                         iconName="scale-outline"

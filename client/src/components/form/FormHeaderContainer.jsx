@@ -14,7 +14,9 @@ export default function FormHeaderContainer({ title, subTitle }) {
                 color={theme.colors.primary}
             />
             <Text style={[styles.title, { color: theme.colors.text }]}>{title}</Text>
-            <Text style={[styles.subtitle, { color: theme.colors.textSecondary, }]}>{subTitle}</Text>
+            <Text style={[styles.subtitle, { color: theme.colors.textSecondary }]}>
+                {subTitle}
+            </Text>
         </View>
     );
 }

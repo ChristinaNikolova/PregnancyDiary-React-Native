@@ -7,16 +7,15 @@ export default function FormInputOption({
     label,
     value,
     selectedValue,
-    handleSelect
+    handleSelect,
 }) {
     const { theme } = useThemeContext();
 
     return (
-        <Pressable
-            style={styles.option}
-            onPress={() => handleSelect(value)}
-        >
-            <Text style={[styles.optionText, { color: theme.colors.text, }]}>{label}</Text>
+        <Pressable style={styles.option} onPress={() => handleSelect(value)}>
+            <Text style={[styles.optionText, { color: theme.colors.text }]}>
+                {label}
+            </Text>
             {selectedValue === value && (
                 <Icon
                     name="checkmark"

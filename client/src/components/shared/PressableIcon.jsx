@@ -7,7 +7,7 @@ export default function PressableIcon({
     iconName,
     iconSize,
     iconColor,
-    handlePress
+    handlePress,
 }) {
     const handleHapticsPress = () => {
         triggerHaptic();
@@ -22,12 +22,9 @@ export default function PressableIcon({
                     transform: [{ scale: EFFECTS.scale }],
                 },
             ]}
-            onPress={handleHapticsPress}>
-            <Icon
-                name={iconName}
-                size={iconSize}
-                color={iconColor}
-            />
+            onPress={handleHapticsPress}
+        >
+            <Icon name={iconName} size={iconSize} color={iconColor} />
         </Pressable>
     );
 }

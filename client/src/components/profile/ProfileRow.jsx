@@ -18,22 +18,15 @@ export default function ProfileRow({
 
     return (
         <Pressable
-            style={[styles.item, { borderBottomColor: theme.colors.border, }]}
+            style={[styles.item, { borderBottomColor: theme.colors.border }]}
             onPress={handlePress}
         >
             <View style={styles.itemView}>
-                <Icon
-                    name={iconName}
-                    size={iconSize}
-                    color={iconColor}
-                />
+                <Icon name={iconName} size={iconSize} color={iconColor} />
                 <Text style={[styles.text, { color: theme.colors.text }]}>{title}</Text>
             </View>
             {isSwitch ? (
-                <SwitchContainer
-                    switchValue={switchValue}
-                    onPress={handlePress}
-                />
+                <SwitchContainer switchValue={switchValue} onPress={handlePress} />
             ) : id !== "logout" ? (
                 <Icon
                     name="chevron-forward"

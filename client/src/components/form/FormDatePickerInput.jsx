@@ -5,7 +5,12 @@ import ClientError from "../shared/ClientError";
 import DateTimePickerContainer from "./DateTimePickerContainer";
 import IOSModal from "./IOSModal";
 import useThemeContext from "../../contexts/theme/useThemeContext";
-import { formatDate, parseDate, formatTime, parseTime } from "../../utils/helpers/date";
+import {
+    formatDate,
+    parseDate,
+    formatTime,
+    parseTime,
+} from "../../utils/helpers/date";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
 
 export default function FormDatePickerInput({
@@ -23,9 +28,7 @@ export default function FormDatePickerInput({
     const { theme } = useThemeContext();
 
     const handleOpen = () => {
-        setSelectedDate(
-            mode === "time" ? parseTime(value) : parseDate(value)
-        );
+        setSelectedDate(mode === "time" ? parseTime(value) : parseDate(value));
         setIsVisible(true);
     };
 
@@ -53,7 +56,9 @@ export default function FormDatePickerInput({
     };
 
     const handleConfirm = () => {
-        onChange(mode === "time" ? formatTime(selectedDate) : formatDate(selectedDate));
+        onChange(
+            mode === "time" ? formatTime(selectedDate) : formatDate(selectedDate),
+        );
         onBlur?.();
         setIsVisible(false);
     };
@@ -61,10 +66,7 @@ export default function FormDatePickerInput({
     return (
         <>
             <Pressable
-                style={[
-                    styles.inputContainer,
-                    { borderColor: theme.colors.border },
-                ]}
+                style={[styles.inputContainer, { borderColor: theme.colors.border }]}
                 onPress={handleOpen}
             >
                 <Icon
@@ -77,9 +79,7 @@ export default function FormDatePickerInput({
                     style={[
                         value ? styles.value : styles.placeholder,
                         {
-                            color: value
-                                ? theme.colors.text
-                                : theme.colors.textSecondary,
+                            color: value ? theme.colors.text : theme.colors.textSecondary,
                         },
                     ]}
                 >
@@ -90,8 +90,7 @@ export default function FormDatePickerInput({
                         : placeholder}
                 </Text>
             </Pressable>
-            {Platform.OS === "android" &&
-                isVisible &&
+            {Platform.OS === "android" && isVisible && (
                 <DateTimePickerContainer
                     mode={mode}
                     minimumDate={minimumDate}
@@ -99,9 +98,8 @@ export default function FormDatePickerInput({
                     selectedDate={selectedDate}
                     handleChange={handleChange}
                 />
-            }
-            {Platform.OS === "ios" &&
-                isVisible &&
+            )}
+            {Platform.OS === "ios" && isVisible && (
                 <IOSModal
                     isVisible={isVisible}
                     mode={mode}
@@ -112,11 +110,8 @@ export default function FormDatePickerInput({
                     handleClose={handleClose}
                     handleConfirm={handleConfirm}
                 />
-            }
-            {error ?
-                <ClientError error={error} />
-                : null
-            }
+            )}
+            {error ? <ClientError error={error} /> : null}
         </>
     );
 }

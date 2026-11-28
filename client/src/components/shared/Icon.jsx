@@ -4,13 +4,7 @@ import { COLORS, SIZES } from "../../theme";
 export default function Icon({
     name,
     size = SIZES.iconDefault,
-    color = COLORS.text
+    color = COLORS.text,
 }) {
-    return (
-        <Ionicons
-            name={name}
-            size={size}
-            color={color}
-        />
-    );
+    return <Ionicons name={name} size={size} color={color} />;
 }

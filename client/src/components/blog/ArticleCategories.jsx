@@ -14,14 +14,14 @@ export default function ArticleCategories({ selectedId, handlePress }) {
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={styles.container}
         >
-            {(categories ?? []).map((c) =>
+            {(categories ?? []).map((c) => (
                 <PressableTag
                     key={c.id}
                     tagText={c.name}
                     selected={selectedId === c.id}
                     handlePress={() => handlePress(c.id)}
                 />
-            )}
+            ))}
         </ScrollView>
     );
 }

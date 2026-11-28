@@ -1,13 +1,13 @@
-import { ImageBackground, StyleSheet, Text, View } from 'react-native';
-import PrimaryButton from '../shared/PrimaryButton';
-import useThemeContext from '../../contexts/theme/useThemeContext';
-import { SPACING, TYPOGRAPHY } from '../../theme';
+import { ImageBackground, StyleSheet, Text, View } from "react-native";
+import PrimaryButton from "../shared/PrimaryButton";
+import useThemeContext from "../../contexts/theme/useThemeContext";
+import { SPACING, TYPOGRAPHY } from "../../theme";
 
 export default function JumboWrapper({
     title,
     buttonText,
     handlePress,
-    children
+    children,
 }) {
     const { theme, isDarkMode } = useThemeContext();
 
@@ -16,17 +16,18 @@ export default function JumboWrapper({
         : require("../../assets/images/welcome.png");
 
     return (
-        <ImageBackground
-            source={backgroundImage}
-            resizeMode="cover"
-        >
-            <View style={[styles.content, { backgroundColor: theme.colors.clearBackground, }]}>
-                <Text style={[styles.title, { color: theme.colors.text }]}>{title}</Text>
+        <ImageBackground source={backgroundImage} resizeMode="cover">
+            <View
+                style={[
+                    styles.content,
+                    { backgroundColor: theme.colors.clearBackground },
+                ]}
+            >
+                <Text style={[styles.title, { color: theme.colors.text }]}>
+                    {title}
+                </Text>
                 {children}
-                <PrimaryButton
-                    buttonText={buttonText}
-                    handlePress={handlePress}
-                />
+                <PrimaryButton buttonText={buttonText} handlePress={handlePress} />
             </View>
         </ImageBackground>
     );
@@ -34,9 +35,9 @@ export default function JumboWrapper({
 
 const styles = StyleSheet.create({
     content: {
-        alignSelf: 'flex-end',
-        justifyContent: 'center',
-        width: '70%',
+        alignSelf: "flex-end",
+        justifyContent: "center",
+        width: "70%",
         paddingHorizontal: SPACING.lg,
         paddingVertical: SPACING.xl,
     },
@@ -44,6 +45,6 @@ const styles = StyleSheet.create({
         marginBottom: SPACING.sm,
         fontFamily: TYPOGRAPHY.fontFamily.bold,
         fontSize: TYPOGRAPHY.fontSize.xxl,
-        textAlign: 'center',
+        textAlign: "center",
     },
 });

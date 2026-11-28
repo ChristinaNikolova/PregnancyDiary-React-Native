@@ -16,13 +16,8 @@ export default function ModalWrapper({
             onRequestClose={handleClose}
         >
             <View style={[styles.overlay, overlayStyle]}>
-                <Pressable
-                    style={StyleSheet.absoluteFill}
-                    onPress={handleClose}
-                />
-                <View style={styles.content}>
-                    {children}
-                </View>
+                <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
+                <View style={styles.content}>{children}</View>
             </View>
         </Modal>
     );

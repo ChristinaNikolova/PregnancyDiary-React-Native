@@ -1,11 +1,11 @@
 export const COLORS = {
     background: "#FAF5EF", // background
-    surface: "#FFFFFF",    // cards and containers
-    primary: "#B77C72",    // buttons 
+    surface: "#FFFFFF", // cards and containers
+    primary: "#B77C72", // buttons
     secondary: "#EAD9CE",
     accent: "#D5B99D",
-    sage: "#A9B19A",      // green
-    text: "#49372F",      // main text
+    sage: "#A9B19A", // green
+    text: "#49372F", // main text
     textSecondary: "#8C7B72",
     border: "#E8DED5",
     white: "#FFFFFF",

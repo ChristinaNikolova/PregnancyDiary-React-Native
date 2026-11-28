@@ -7,12 +7,14 @@ export default function SingleMeasurement({
     label,
     iconName,
     measurement,
-    unit
+    unit,
 }) {
     const { theme } = useThemeContext();
 
     return (
-        <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+        <View
+            style={[styles.container, { backgroundColor: theme.colors.background }]}
+        >
             <Icon
                 name={iconName}
                 color={theme.colors.primary}

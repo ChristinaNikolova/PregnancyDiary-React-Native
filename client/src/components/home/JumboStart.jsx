@@ -1,8 +1,8 @@
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import JumboWrapper from './JumboWrapper';
-import useThemeContext from '../../contexts/theme/useThemeContext';
-import { SPACING, TYPOGRAPHY } from '../../theme';
+import JumboWrapper from "./JumboWrapper";
+import useThemeContext from "../../contexts/theme/useThemeContext";
+import { SPACING, TYPOGRAPHY } from "../../theme";
 
 // todo constants
 export default function JumboStart() {
@@ -10,8 +10,8 @@ export default function JumboStart() {
     const { theme } = useThemeContext();
 
     const handlePress = () => {
-        navigation.navigate("CreateDiary")
-    }
+        navigation.navigate("CreateDiary");
+    };
 
     return (
         <JumboWrapper
@@ -20,7 +20,8 @@ export default function JumboStart() {
             handlePress={handlePress}
         >
             <Text style={[styles.description, { color: theme.colors.text }]}>
-                Create your pregnancy diary and keep all your precious moments in one place.
+                Create your pregnancy diary and keep all your precious moments in one
+                place.
             </Text>
         </JumboWrapper>
     );
@@ -32,6 +33,6 @@ const styles = StyleSheet.create({
         lineHeight: TYPOGRAPHY.lineHeight.sm,
         fontFamily: TYPOGRAPHY.fontFamily.medium,
         fontSize: TYPOGRAPHY.fontSize.md,
-        textAlign: 'center',
+        textAlign: "center",
     },
 });

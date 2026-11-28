@@ -1,4 +1,3 @@
-
 import { useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Icon from "../shared/Icon";
@@ -23,9 +22,7 @@ export default function FormSelectInput({
 
     const { value, onChange, onBlur } = fieldHandler(fieldName);
 
-    const selectedOption = options.find(
-        (option) => option.value === value
-    );
+    const selectedOption = options.find((option) => option.value === value);
 
     const handleOpen = () => {
         inputRef.current?.measureInWindow((x, y, width, height) => {
@@ -102,10 +99,7 @@ export default function FormSelectInput({
                     ))}
                 </View>
             </ModalWrapper>
-            {error
-                ? <ClientError error={error} />
-                : null
-            }
+            {error ? <ClientError error={error} /> : null}
         </>
     );
 }

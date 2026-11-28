@@ -13,32 +13,43 @@ export default function BabyOnTheWay({ diaryId }) {
         : require("../../assets/images/baby.png");
 
     return (
-        <View style={[styles.container, { backgroundColor: theme.colors.background, }]}>
+        <View
+            style={[styles.container, { backgroundColor: theme.colors.background }]}
+        >
             <ImageBackground
                 source={backgroundImage}
                 style={styles.background}
                 imageStyle={styles.image}
                 resizeMode="cover"
             >
-                <View style={[
-                    styles.content,
-                    { backgroundColor: theme.colors.whiteBackground },
-                ]}>
+                <View
+                    style={[
+                        styles.content,
+                        { backgroundColor: theme.colors.whiteBackground },
+                    ]}
+                >
                     <View style={styles.message}>
-                        <Text style={[styles.title, { color: theme.colors.text, }]}>
+                        <Text style={[styles.title, { color: theme.colors.text }]}>
                             Your baby is on the way!
                         </Text>
-                        <Text style={[styles.description, { color: theme.colors.textSecondary, }]}>
-                            When your little one arrives, tap the button
-                            below to create their profile and add their details.
+                        <Text
+                            style={[
+                                styles.description,
+                                { color: theme.colors.textSecondary },
+                            ]}
+                        >
+                            When your little one arrives, tap the button below to create their
+                            profile and add their details.
                         </Text>
                     </View>
                     <PrimaryButton
                         buttonText="Baby is born"
-                        handlePress={() => navigation.navigate("BabyForm", {
-                            mode: "create",
-                            diaryId
-                        })}
+                        handlePress={() =>
+                            navigation.navigate("BabyForm", {
+                                mode: "create",
+                                diaryId,
+                            })
+                        }
                     />
                 </View>
             </ImageBackground>

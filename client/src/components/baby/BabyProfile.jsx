@@ -1,6 +1,13 @@
 import { useCallback, useRef, useState } from "react";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
-import { Alert, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+    Alert,
+    RefreshControl,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 import ProfilePicture from "../profile/ProfilePicture";
 import BabyProfileRow from "../profile/BabyProfileRow";
 import useFetch from "../../hooks/useFetch";
@@ -29,17 +36,14 @@ export default function BabyProfile({ babyId }) {
             execute(url, httpMethods.GET).catch((error) => {
                 Alert.alert("Error", error.message);
             });
-        }, [execute, url])
+        }, [execute, url]),
     );
 
     const handleRefresh = async () => {
         setRefreshing(true);
 
         try {
-            await execute(
-                url,
-                httpMethods.GET
-            );
+            await execute(url, httpMethods.GET);
         } catch (error) {
             Alert.alert("Error", error.message);
         } finally {
@@ -56,10 +60,7 @@ export default function BabyProfile({ babyId }) {
             style={styles.container}
             showsVerticalScrollIndicator={false}
             refreshControl={
-                <RefreshControl
-                    refreshing={refreshing}
-                    onRefresh={handleRefresh}
-                />
+                <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
             }
         >
             <View style={styles.profile}>
@@ -68,39 +69,58 @@ export default function BabyProfile({ babyId }) {
                     iconName="pencil"
                     iconColor={theme.colors.white}
                     iconSize={SIZES.iconSmall}
-                    handlePress={() => navigation.navigate("BabyForm", {
-                        mode: "update",
-                        baby
-
-                    })}
+                    handlePress={() =>
+                        navigation.navigate("BabyForm", {
+                            mode: "update",
+                            baby,
+                        })
+                    }
                 />
-                <Text style={[styles.name, { color: theme.colors.text }]}>{baby?.name}</Text>
+                <Text style={[styles.name, { color: theme.colors.text }]}>
+                    {baby?.name}
+                </Text>
             </View>
-            <View style={[styles.details, { borderColor: theme.colors.border, backgroundColor: theme.colors.surface }]}>
+            <View
+                style={[
+                    styles.details,
+                    {
+                        borderColor: theme.colors.border,
+                        backgroundColor: theme.colors.surface,
+                    },
+                ]}
+            >
                 <BabyProfileRow
                     iconName="calendar-outline"
                     label="Date of birth"
                     value={baby?.birthDate}
                 />
-                <View style={[styles.separator, { backgroundColor: theme.colors.border }]} />
+                <View
+                    style={[styles.separator, { backgroundColor: theme.colors.border }]}
+                />
                 <BabyProfileRow
                     iconName="time-outline"
                     label="Time of birth"
                     value={baby?.birthTime}
                 />
-                <View style={[styles.separator, { backgroundColor: theme.colors.border }]} />
+                <View
+                    style={[styles.separator, { backgroundColor: theme.colors.border }]}
+                />
                 <BabyProfileRow
                     iconName="transgender-outline"
                     label="Gender"
                     value={baby?.gender}
                 />
-                <View style={[styles.separator, { backgroundColor: theme.colors.border }]} />
+                <View
+                    style={[styles.separator, { backgroundColor: theme.colors.border }]}
+                />
                 <BabyProfileRow
                     iconName="resize-outline"
                     label="Height"
                     value={`${baby?.height} cm`}
                 />
-                <View style={[styles.separator, { backgroundColor: theme.colors.border }]} />
+                <View
+                    style={[styles.separator, { backgroundColor: theme.colors.border }]}
+                />
                 <BabyProfileRow
                     iconName="scale-outline"
                     label="Weight"

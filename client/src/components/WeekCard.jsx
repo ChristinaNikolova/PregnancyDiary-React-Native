@@ -5,13 +5,7 @@ import { getWeekImage } from "../utils/helpers/image";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
 import { EFFECTS, BORDERS } from "../theme";
 
-export default function WeekCard({
-    id,
-    title,
-    dueDate,
-    weeks,
-    disabled
-}) {
+export default function WeekCard({ id, title, dueDate, weeks, disabled }) {
     const { theme } = useThemeContext();
     const navigation = useNavigation();
 
@@ -23,9 +17,9 @@ export default function WeekCard({
             id,
             title,
             dueDate,
-            weeks
+            weeks,
         });
-    }
+    };
 
     return (
         <Pressable
@@ -43,13 +37,16 @@ export default function WeekCard({
             disabled={disabled}
             onPress={handlePress}
         >
-            {disabled && <View style={[styles.disabledOverlay, { backgroundColor: theme.colors.whiteBackground }]} />}
-            <View style={[styles.week, { backgroundColor: theme.colors.secondary, }]}>
-                <Image
-                    source={image}
-                    style={styles.image}
-                    resizeMode="cover"
+            {disabled && (
+                <View
+                    style={[
+                        styles.disabledOverlay,
+                        { backgroundColor: theme.colors.whiteBackground },
+                    ]}
                 />
+            )}
+            <View style={[styles.week, { backgroundColor: theme.colors.secondary }]}>
+                <Image source={image} style={styles.image} resizeMode="cover" />
             </View>
         </Pressable>
     );

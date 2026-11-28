@@ -3,13 +3,17 @@ import useThemeContext from "../../contexts/theme/useThemeContext";
 import { triggerHaptic } from "../../utils/native-helpers/haptics";
 import { BORDERS, EFFECTS, SPACING, TYPOGRAPHY } from "../../theme";
 
-export default function PrimaryButton({ buttonText, disabled = false, handlePress }) {
+export default function PrimaryButton({
+    buttonText,
+    disabled = false,
+    handlePress,
+}) {
     const { theme } = useThemeContext();
 
     const handleHapticsPress = () => {
         triggerHaptic();
         handlePress?.();
-    }
+    };
 
     return (
         <Pressable
@@ -17,7 +21,8 @@ export default function PrimaryButton({ buttonText, disabled = false, handlePres
             style={({ pressed }) => [
                 styles.button,
                 { backgroundColor: theme.colors.primary },
-                pressed && !disabled && {
+                pressed &&
+                !disabled && {
                     opacity: EFFECTS.opacity,
                     transform: [{ scale: EFFECTS.scale }],
                 },
@@ -25,7 +30,9 @@ export default function PrimaryButton({ buttonText, disabled = false, handlePres
             ]}
             onPress={handleHapticsPress}
         >
-            <Text style={[styles.buttonText, { color: theme.colors.white, }]}>{buttonText}</Text>
+            <Text style={[styles.buttonText, { color: theme.colors.white }]}>
+                {buttonText}
+            </Text>
         </Pressable>
     );
 }

@@ -7,7 +7,7 @@ export default function EditRoundButton({
     iconName,
     iconSize,
     iconColor,
-    handlePress
+    handlePress,
 }) {
     const { theme } = useThemeContext();
 

@@ -20,7 +20,7 @@ export default function FormInput({
 
     const handleShowPasswordPress = () => {
         setShowPassword((prev) => !prev);
-    }
+    };
 
     return (
         <>
@@ -39,7 +39,7 @@ export default function FormInput({
                     />
                 )}
                 <TextInput
-                    style={[styles.input, { color: theme.colors.text, }]}
+                    style={[styles.input, { color: theme.colors.text }]}
                     placeholder={placeholder}
                     placeholderTextColor={theme.colors.textSecondary}
                     secureTextEntry={isPassword && !showPassword}
@@ -57,9 +57,7 @@ export default function FormInput({
                     />
                 )}
             </View>
-            {error ?
-                <ClientError error={error} />
-                : null}
+            {error ? <ClientError error={error} /> : null}
         </>
     );
 }

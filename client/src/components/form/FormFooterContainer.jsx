@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
-import { Link } from '@react-navigation/native';
+import { Link } from "@react-navigation/native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import { SPACING, TYPOGRAPHY } from "../../theme";
 
@@ -9,7 +9,10 @@ export default function FormFooterContainer({ text, link }) {
     return (
         <View style={styles.container}>
             <Text style={[styles.text, { color: theme.colors.text }]}>{text}</Text>
-            <Link style={[styles.link, { color: theme.colors.primary }]} screen={link}>
+            <Link
+                style={[styles.link, { color: theme.colors.primary }]}
+                screen={link}
+            >
                 {link}
             </Link>
         </View>

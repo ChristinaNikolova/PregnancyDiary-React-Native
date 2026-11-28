@@ -3,14 +3,8 @@ import { BORDERS, COLORS, SPACING, TYPOGRAPHY } from "../../theme";
 
 export default function Tag({ text, selected = false }) {
     return (
-        <View style={[
-            styles.tagWrapper,
-            selected && styles.selectedTag
-        ]}>
-            <Text style={[
-                styles.tagText,
-                selected && styles.selectedTagText
-            ]}>
+        <View style={[styles.tagWrapper, selected && styles.selectedTag]}>
+            <Text style={[styles.tagText, selected && styles.selectedTagText]}>
                 {text}
             </Text>
         </View>

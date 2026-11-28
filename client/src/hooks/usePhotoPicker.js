@@ -1,4 +1,3 @@
-
 import * as ImagePicker from "expo-image-picker";
 import { Alert } from "react-native";
 
@@ -25,8 +24,7 @@ export default function usePhotoPicker({ onChange }) {
     };
 
     const takePhotoHandler = async () => {
-        const permissionResult =
-            await ImagePicker.requestCameraPermissionsAsync();
+        const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
 
         if (!permissionResult.granted) {
             Alert.alert("Permission required", "Camera access is required.");

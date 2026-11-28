@@ -51,7 +51,7 @@ export default function useFetch(initialUrl = null) {
                 setLoading(controllers.current.size > 0);
             }
         },
-        [authToken]
+        [authToken],
     );
 
     useEffect(() => {

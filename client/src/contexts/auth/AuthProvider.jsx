@@ -4,11 +4,23 @@ import api from "../../api/api";
 import { apiPaths } from "../../utils/constants/api";
 
 export default function AuthProvider({ children }) {
-    const [authToken, setAuthToken, authTokenLoaded] = usePersistedState("authToken", "");
+    const [authToken, setAuthToken, authTokenLoaded] = usePersistedState(
+        "authToken",
+        "",
+    );
     const [email, setEmail, emailLoaded] = usePersistedState("email", "");
-    const [firstName, setFirstName, firstNameLoaded] = usePersistedState("firstName", "");
-    const [lastName, setLastName, lastNameLoaded] = usePersistedState("lastName", "");
-    const [picture, setPicture, pictureLoaded] = usePersistedState("picture", null);
+    const [firstName, setFirstName, firstNameLoaded] = usePersistedState(
+        "firstName",
+        "",
+    );
+    const [lastName, setLastName, lastNameLoaded] = usePersistedState(
+        "lastName",
+        "",
+    );
+    const [picture, setPicture, pictureLoaded] = usePersistedState(
+        "picture",
+        null,
+    );
     const [id, setId, idLoaded] = usePersistedState("userId", "");
 
     const isLoaded =
@@ -24,7 +36,7 @@ export default function AuthProvider({ children }) {
         setEmail(authData ? authData.email : "");
         setFirstName(authData ? authData.firstName : "");
         setLastName(authData ? authData.lastName : "");
-        setPicture(authData ? authData.picture ?? null : null);
+        setPicture(authData ? (authData.picture ?? null) : null);
         setId(authData ? authData._id : "");
     };
 

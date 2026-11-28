@@ -6,7 +6,7 @@ export default function ServerError({ error }) {
         <View style={styles.errorContainer}>
             <Text style={styles.error}>{error}</Text>
         </View>
-    )
+    );
 }
 
 const styles = StyleSheet.create({

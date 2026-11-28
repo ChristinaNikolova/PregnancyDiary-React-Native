@@ -3,11 +3,7 @@ import { Keyboard } from "react-native";
 import { validator } from "../utils/helpers/validator";
 import { formHelpers } from "../utils/helpers/form";
 
-export default function useForm(
-    callback,
-    validatorName,
-    initialValues,
-) {
+export default function useForm(callback, validatorName, initialValues) {
     const [values, setValues] = useState(initialValues);
     const [touched, setTouched] = useState({});
     const [errors, setErrors] = useState({});
@@ -61,6 +57,6 @@ export default function useForm(
         errors,
         submitHandler,
         fieldHandler,
-        disabledForm
+        disabledForm,
     };
 }

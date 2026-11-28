@@ -2,9 +2,7 @@ import { StyleSheet, Text } from "react-native";
 import { COLORS, SPACING, TYPOGRAPHY } from "../../theme";
 
 export default function ClientError({ error }) {
-    return (
-        <Text style={styles.error}>{error}</Text>
-    );
+    return <Text style={styles.error}>{error}</Text>;
 }
 
 const styles = StyleSheet.create({

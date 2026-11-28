@@ -3,11 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 import Icon from "../shared/Icon";
 import { SPACING, TYPOGRAPHY } from "../../theme";
 
-export default function BabySingleMeasurement({
-    iconName,
-    measurement,
-    unit
-}) {
+export default function BabySingleMeasurement({ iconName, measurement, unit }) {
     const { theme } = useThemeContext();
 
     return (
@@ -29,5 +25,5 @@ const styles = StyleSheet.create({
     text: {
         fontFamily: TYPOGRAPHY.fontFamily.regular,
         fontSize: TYPOGRAPHY.fontSize.sm,
-    }
+    },
 });

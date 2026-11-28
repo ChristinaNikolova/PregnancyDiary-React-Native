@@ -3,11 +3,15 @@ import Tag from "./Tag";
 import { triggerHaptic } from "../../utils/native-helpers/haptics";
 import { EFFECTS } from "../../theme";
 
-export default function PressableTag({ tagText, selected = false, handlePress }) {
+export default function PressableTag({
+    tagText,
+    selected = false,
+    handlePress,
+}) {
     const handleHapticsPress = () => {
         triggerHaptic();
         handlePress?.();
-    }
+    };
 
     return (
         <Pressable
@@ -17,7 +21,8 @@ export default function PressableTag({ tagText, selected = false, handlePress })
                     transform: [{ scale: EFFECTS.scale }],
                 },
             ]}
-            onPress={handleHapticsPress}>
+            onPress={handleHapticsPress}
+        >
             <Tag text={tagText} selected={selected} />
         </Pressable>
     );
