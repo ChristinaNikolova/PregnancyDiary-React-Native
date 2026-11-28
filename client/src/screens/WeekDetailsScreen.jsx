@@ -1,19 +1,21 @@
-import { useEffect, useState } from "react";
-import useFetch from "../hooks/useFetch";
-import useThemeContext from "../contexts/theme/useThemeContext";
-import useSwipeNavigation from "../hooks/useSwipeNavigation";
-import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Alert, Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useFocusEffect } from "@react-navigation/native";
 import {
     GestureDetector,
     useNativeGesture,
     useExclusiveGestures,
 } from "react-native-gesture-handler";
+import useFetch from "../hooks/useFetch";
+import useThemeContext from "../contexts/theme/useThemeContext";
+import useSwipeNavigation from "../hooks/useSwipeNavigation";
 import Icon from "../components/shared/Icon";
 import Tag from "../components/shared/Tag";
 import SwipeableMeasurements from "../components/week/SwipeableMeasurements";
 import BabySingleMeasurement from "../components/week/BabySingleMeasurement";
 import SwipeHint from "../components/shared/SwipeHint";
 import { apiPaths } from "../utils/constants/api";
+import { httpMethods } from "../utils/constants/global";
 import { getWeekImage } from "../utils/helpers/image";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
 import { getAvailableWeeks } from "../utils/helpers/pregnancy";
@@ -23,17 +25,49 @@ export default function WeekDetailsScreen({ route, navigation }) {
     const { id, title, dueDate, weeks } = route.params;
     const { theme } = useThemeContext();
 
+    const isFirstFocus = useRef(true);
+    const currentWeekId = useRef(id);
+
     const [weekTitle, setWeekTitle] = useState(title ?? null);
     const [isChangingWeek, setIsChangingWeek] = useState(false);
 
-    const url = `${apiPaths.WEEKS}/${id}`;
-    const { values: fetchedWeek, loading } = useFetch(weeks ? null : url);
+    const {
+        values: fetchedWeek,
+        loading,
+        execute,
+    } = useFetch(weeks ? null : `${apiPaths.WEEKS}/${id}`);
 
-    const { weekTitles, selectedWeekTitle, week } = getAvailableWeeks(
-        weeks,
-        dueDate,
-        weekTitle,
-        fetchedWeek,
+    const {
+        weekTitles,
+        selectedWeekTitle,
+        week: selectedWeek,
+    } = getAvailableWeeks(weeks, dueDate, weekTitle, fetchedWeek);
+
+    const week =
+        fetchedWeek?.title === selectedWeekTitle ? fetchedWeek : selectedWeek;
+
+    currentWeekId.current = week?.id ?? id;
+
+    useEffect(() => {
+        if (!loading) {
+            setIsChangingWeek(false);
+        }
+    }, [loading, selectedWeekTitle]);
+
+    useFocusEffect(
+        useCallback(() => {
+            if (isFirstFocus.current) {
+                isFirstFocus.current = false;
+                return;
+            }
+
+            execute(
+                `${apiPaths.WEEKS}/${currentWeekId.current}`,
+                httpMethods.GET,
+            ).catch((error) => {
+                Alert.alert("Error", error.message);
+            });
+        }, [execute]),
     );
 
     const handleWeekChange = (targetTitle) => {
@@ -42,12 +76,6 @@ export default function WeekDetailsScreen({ route, navigation }) {
         setIsChangingWeek(true);
         setWeekTitle(targetTitle);
     };
-
-    useEffect(() => {
-        if (!loading) {
-            setIsChangingWeek(false);
-        }
-    }, [loading, selectedWeekTitle]);
 
     const swipeGesture = useSwipeNavigation({
         ids: weekTitles,
@@ -62,7 +90,7 @@ export default function WeekDetailsScreen({ route, navigation }) {
 
     const handleEdit = () => {
         triggerHaptic();
-        navigation.navigate("WeekUpdate", { id });
+        navigation.navigate("WeekUpdate", { id: currentWeekId.current });
     };
 
     const image = getWeekImage(week?.title);
