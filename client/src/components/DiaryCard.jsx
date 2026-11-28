@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
         borderRadius: BORDERS.radius.xl,
     },
     image: {
-        width: "40%",
+        width: "30%",
         aspectRatio: 1,
         borderRadius: BORDERS.radius.xl,
     },
