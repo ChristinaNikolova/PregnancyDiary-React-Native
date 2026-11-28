@@ -11,7 +11,7 @@ const {
   diaryDetailsViewModel,
   diaryHomeViewModel,
 } = require("../utils/mapper/diary");
-const { weekViewModel } = require("../utils/mapper/week");
+const { weekDetailsViewModel } = require("../utils/mapper/week");
 const { errors } = require("../utils/constants/global");
 const { subTitle, text, babySize, averageBabyWeight, averageBabyHeight } = require("../utils/constants/week");
 const { getById: getWeekById } = require("./weeks");
@@ -79,8 +79,8 @@ async function getById(id, hasToMap = false) {
 }
 
 async function getWeeksById(id) {
-  const diary = await Diary.findById(id).populate('weeks', "title");
-  return diary.weeks.map(weekViewModel);
+  const diary = await Diary.findById(id).populate('weeks');
+  return diary.weeks.map(weekDetailsViewModel);
 }
 
 async function getWeekByDiaryId(diaryId, weekTitle) {

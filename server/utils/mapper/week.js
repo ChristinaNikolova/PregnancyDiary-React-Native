@@ -1,14 +1,4 @@
-const { parseDate } = require("../parser");
-
 // todo cleanyp + better naming
-function weekViewModel(week) {
-  return {
-    id: week._id,
-    title: week.title,
-  };
-}
-
-
 function weekListViewModel(week) {
   return {
     id: week._id,
@@ -34,7 +24,6 @@ function weekDetailsViewModel(week) {
 }
 
 module.exports = {
-  weekViewModel,
   weekListViewModel,
   weekDetailsViewModel,
 };

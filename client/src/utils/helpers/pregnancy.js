@@ -21,3 +21,26 @@ export const getCurrentWeek = (dueDate) => {
 };
 
 export const isUpcoming = (weekNumber, currentWeek) => weekNumber > currentWeek;
+
+export const getAvailableWeeks = (weeks, dueDate, weekTitle, fetchedWeek) => {
+    const currentWeek = getCurrentWeek(dueDate);
+
+    const availableWeeks = weeks?.filter(
+        (item) => !isUpcoming(item.title, currentWeek)
+    ) ?? [];
+
+    const weekTitles = availableWeeks.map((item) => item.title);
+    const selectedWeekTitle = weekTitle ?? fetchedWeek?.title;
+
+    const week = weeks
+        ? availableWeeks.find((item) => item.title === selectedWeekTitle)
+        : fetchedWeek;
+
+    return {
+        currentWeek,
+        availableWeeks,
+        weekTitles,
+        selectedWeekTitle,
+        week,
+    };
+};

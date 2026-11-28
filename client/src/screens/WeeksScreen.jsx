@@ -43,6 +43,8 @@ export default function WeeksScreen({ route }) {
                         <WeekCard
                             id={item.id}
                             title={item.title}
+                            dueDate={dueDate}
+                            weeks={weeks}
                             disabled={status}
                         />
                     );

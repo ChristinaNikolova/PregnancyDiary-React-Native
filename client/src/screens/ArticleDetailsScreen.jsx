@@ -58,7 +58,6 @@ export default function ArticleDetails({ navigation, route }) {
         });
     }, [article, navigation, articleId, user?.id]);
 
-    // todo do we need it
     useEffect(() => {
         if (!loading) {
             setIsChangingArticle(false);

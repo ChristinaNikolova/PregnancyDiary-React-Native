@@ -8,6 +8,8 @@ import { EFFECTS, BORDERS } from "../theme";
 export default function WeekCard({
     id,
     title,
+    dueDate,
+    weeks,
     disabled
 }) {
     const { theme } = useThemeContext();
@@ -17,7 +19,12 @@ export default function WeekCard({
 
     const handlePress = () => {
         triggerHaptic();
-        navigation.navigate("WeekDetails", { id });
+        navigation.navigate("WeekDetails", {
+            id,
+            title,
+            dueDate,
+            weeks
+        });
     }
 
     return (
