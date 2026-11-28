@@ -1,0 +1,77 @@
+import { StyleSheet, View } from "react-native";
+import FormWrapper from "../components/form/FormWrapper";
+import ServerError from "../components/shared/ServerError";
+import FormInput from "../components/form/FormInput";
+import PrimaryButton from "../components/shared/PrimaryButton";
+import useFetch from "../hooks/useFetch";
+import useForm from "../hooks/useForm";
+import { apiPaths } from "../utils/constants/api";
+import { httpMethods } from "../utils/constants/global";
+import { SPACING } from "../theme";
+
+export default function UpdateWeekScreen({ route }) {
+    const id = route.params.id;
+
+    const { values: data, execute, loading, serverError } = useFetch(`${apiPaths.WEEKS}/${id}`);
+
+    const initialValues = {
+        myWeight: data?.myWeight,
+        myBellySize: data?.myBellySize,
+    };
+
+    const { fieldHandler, submitHandler, errors } = useForm(
+        handleUpdate,
+        initialValues
+    );
+
+    async function handleUpdate(data) {
+        try {
+            const { myWeight, myBellySize } = data;
+
+            await execute(`${apiPaths.WEEKS}/${id}`, httpMethods.PUT, {
+                myWeight,
+                myBellySize,
+            });
+
+            // todo navigate
+        } catch (err) {
+            console.error(err.response?.data || err.message);
+        }
+    }
+
+    return (
+        <FormWrapper>
+            {serverError ? <ServerError error={serverError} /> : null}
+            <View style={styles.form}>
+                <FormInput
+                    fieldName="myBellySize"
+                    placeholder="My belly size (cm)"
+                    fieldHandler={fieldHandler}
+                    iconName="resize-outline"
+                    error={errors.myBellySize}
+                    keyboardType="numeric"
+                />
+                <FormInput
+                    fieldName="myWeight"
+                    placeholder="My weight (kg)"
+                    fieldHandler={fieldHandler}
+                    iconName="scale-outline"
+                    error={errors.myWeight}
+                    keyboardType="numeric"
+                />
+            </View>
+            <View style={styles.button}>
+                <PrimaryButton buttonText="Save" handlePress={submitHandler} />
+            </View>
+        </FormWrapper>
+    );
+}
+
+const styles = StyleSheet.create({
+    form: {
+        gap: SPACING.md,
+    },
+    button: {
+        marginTop: SPACING.lg,
+    },
+});

@@ -19,7 +19,7 @@ import { triggerHaptic } from "../utils/native-helpers/haptics";
 import { getAvailableWeeks } from "../utils/helpers/pregnancy";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../theme";
 
-export default function WeekDetailsScreen({ route }) {
+export default function WeekDetailsScreen({ route, navigation }) {
     const { id, title, dueDate, weeks } = route.params;
     const { theme } = useThemeContext();
 
@@ -62,7 +62,7 @@ export default function WeekDetailsScreen({ route }) {
 
     const handleEdit = () => {
         triggerHaptic();
-        null;
+        navigation.navigate("WeekUpdate", { id });
     };
 
     const image = getWeekImage(week?.title);
@@ -137,7 +137,6 @@ export default function WeekDetailsScreen({ route }) {
                                 size={SIZES.iconDefault}
                             />
                         </View>
-
                         <View style={styles.headerText}>
                             <Text style={[styles.cardTitle, { color: theme.colors.text }]}>
                                 My measurements

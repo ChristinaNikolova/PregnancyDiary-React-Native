@@ -40,13 +40,11 @@ export default function BabyFormScreen() {
         onChange: setBabyPicture,
     });
 
-    const {
-        values,
-        fieldHandler,
-        submitHandler,
-        errors,
-        disabledForm,
-    } = useForm(handleCreate, "baby", initialValues);
+    const { values, fieldHandler, submitHandler, errors, disabledForm } = useForm(
+        handleSubmit,
+        "baby",
+        initialValues,
+    );
 
     const handleDateChange = (fieldName, value) => {
         fieldHandler(fieldName).onChange(value);
@@ -57,7 +55,7 @@ export default function BabyFormScreen() {
         fieldHandler(fieldName).onBlur();
     };
 
-    async function handleCreate(data) {
+    async function handleSubmit(data) {
         try {
             // todo add back button
             const { name, birthDate, birthTime, gender, weight, height } = data;
@@ -72,11 +70,9 @@ export default function BabyFormScreen() {
 
             // todo check ... for create and edit
             const result = await execute(
-                isEditMode
-                    ? `${apiPaths.BABIES}/${baby.id}`
-                    : apiPaths.BABIES,
+                isEditMode ? `${apiPaths.BABIES}/${baby.id}` : apiPaths.BABIES,
                 isEditMode ? httpMethods.PUT : httpMethods.POST,
-                isEditMode ? { ...babyData } : { diaryId, ...babyData }
+                isEditMode ? { ...babyData } : { diaryId, ...babyData },
             );
 
             if (result && babyPicture) {
@@ -91,7 +87,7 @@ export default function BabyFormScreen() {
                 await execute(
                     `${apiPaths.BABIES}/${result._id}/picture`,
                     httpMethods.PUT,
-                    formData
+                    formData,
                 );
             }
             // todo fix back here
@@ -117,9 +113,7 @@ export default function BabyFormScreen() {
                         : "Keep your baby's details up to date."
                 }
             />
-            {serverError ?
-                <ServerError error={serverError} />
-                : null}
+            {serverError ? <ServerError error={serverError} /> : null}
             <View style={styles.form}>
                 <View style={styles.picture}>
                     <ProfilePicture
@@ -171,7 +165,9 @@ export default function BabyFormScreen() {
                     fieldHandler={fieldHandler}
                     iconName="transgender-outline"
                     error={errors.gender}
-                    options={babyGenderOptions.filter((o) => o.label !== "I don't know yet")}
+                    options={babyGenderOptions.filter(
+                        (o) => o.label !== "I don't know yet",
+                    )}
                 />
                 <FormInput
                     fieldName="height"
