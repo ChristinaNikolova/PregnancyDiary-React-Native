@@ -48,7 +48,7 @@ export default function TabsNavigator() {
                 component={DiariesScreen}
                 options={{
                     tabBarIcon: ({ color, size }) => (
-                        <Icon name="calendar-outline" size={size} color={color} />
+                        <Icon name="book-outline" size={size} color={color} />
                     ),
                 }}
             />

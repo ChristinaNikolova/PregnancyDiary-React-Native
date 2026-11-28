@@ -59,13 +59,13 @@ export default function HomeScreen({ navigation }) {
         {
             id: "memories",
             title: shortcutsTiles.MEMORIES,
-            icon: "book-outline",
+            icon: "reader-outline",
             handlePress: () => navigation.navigate("Memories"),
         },
         {
             id: "baby",
             title: shortcutsTiles.BABY,
-            icon: "heart-outline",
+            icon: "accessibility-outline",
             handlePress: () =>
                 navigation.navigate("Baby", {
                     diaryId: diary.id,
@@ -76,7 +76,7 @@ export default function HomeScreen({ navigation }) {
         {
             id: "favourites",
             title: shortcutsTiles.FAVOURITES,
-            icon: "list-outline",
+            icon: "heart-outline",
             handlePress: () =>
                 navigation.navigate(ROUTES.BLOG_TAB, {
                     screen: "Blog",
