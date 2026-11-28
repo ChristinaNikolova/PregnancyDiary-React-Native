@@ -1,44 +1,52 @@
-import { StyleSheet, View } from "react-native";
+import { useEffect } from "react";
+import useFetch from "../hooks/useFetch";
+import useForm from "../hooks/useForm";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
 import FormWrapper from "../components/form/FormWrapper";
 import ServerError from "../components/shared/ServerError";
 import FormInput from "../components/form/FormInput";
 import PrimaryButton from "../components/shared/PrimaryButton";
-import useFetch from "../hooks/useFetch";
-import useForm from "../hooks/useForm";
+import FormHeaderContainer from "../components/form/FormHeaderContainer";
 import { apiPaths } from "../utils/constants/api";
 import { httpMethods } from "../utils/constants/global";
 import { SPACING } from "../theme";
 
-export default function UpdateWeekScreen({ route }) {
+export default function UpdateWeekScreen({ route, navigation }) {
     const id = route.params.id;
+    const url = `${apiPaths.WEEKS}/${id}`;
 
-    const {
-        values: data,
-        execute,
-        loading,
-        serverError,
-    } = useFetch(`${apiPaths.WEEKS}/${id}`);
+    const { values: data, execute, loading, serverError } = useFetch(url);
 
     const initialValues = {
         myWeight: data?.myWeight,
         myBellySize: data?.myBellySize,
     };
 
-    const { fieldHandler, submitHandler, errors } = useForm(
+    const { fieldHandler, submitHandler, errors, setValues } = useForm(
         handleUpdate,
+        null,
         initialValues,
     );
+
+    useEffect(() => {
+        if (data) {
+            setValues({
+                myWeight: String(data.myWeight ?? ""),
+                myBellySize: String(data.myBellySize ?? ""),
+            });
+        }
+    }, [data, setValues]);
 
     async function handleUpdate(data) {
         try {
             const { myWeight, myBellySize } = data;
 
-            await execute(`${apiPaths.WEEKS}/${id}`, httpMethods.PUT, {
+            await execute(url, httpMethods.PUT, {
                 myWeight,
                 myBellySize,
             });
 
-            // todo navigate
+            navigation.goBack();
         } catch (err) {
             console.error(err.response?.data || err.message);
         }
@@ -46,28 +54,38 @@ export default function UpdateWeekScreen({ route }) {
 
     return (
         <FormWrapper>
+            <FormHeaderContainer
+                title="Update Measurements"
+                subTitle={data?.title + " week"}
+            />
             {serverError ? <ServerError error={serverError} /> : null}
-            <View style={styles.form}>
-                <FormInput
-                    fieldName="myBellySize"
-                    placeholder="My belly size (cm)"
-                    fieldHandler={fieldHandler}
-                    iconName="resize-outline"
-                    error={errors.myBellySize}
-                    keyboardType="numeric"
-                />
-                <FormInput
-                    fieldName="myWeight"
-                    placeholder="My weight (kg)"
-                    fieldHandler={fieldHandler}
-                    iconName="scale-outline"
-                    error={errors.myWeight}
-                    keyboardType="numeric"
-                />
-            </View>
-            <View style={styles.button}>
-                <PrimaryButton buttonText="Save" handlePress={submitHandler} />
-            </View>
+            {loading ? (
+                <ActivityIndicator />
+            ) : data ? (
+                <>
+                    <View style={styles.form}>
+                        <FormInput
+                            fieldName="myBellySize"
+                            placeholder="My belly size (cm)"
+                            fieldHandler={fieldHandler}
+                            iconName="resize-outline"
+                            error={errors.myBellySize}
+                            keyboardType="numeric"
+                        />
+                        <FormInput
+                            fieldName="myWeight"
+                            placeholder="My weight (kg)"
+                            fieldHandler={fieldHandler}
+                            iconName="scale-outline"
+                            error={errors.myWeight}
+                            keyboardType="numeric"
+                        />
+                    </View>
+                    <View style={styles.button}>
+                        <PrimaryButton buttonText="Save" handlePress={submitHandler} />
+                    </View>
+                </>
+            ) : null}
         </FormWrapper>
     );
 }
