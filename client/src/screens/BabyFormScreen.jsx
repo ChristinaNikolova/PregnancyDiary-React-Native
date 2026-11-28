@@ -2,11 +2,12 @@ import { useState } from "react";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import useFetch from "../hooks/useFetch";
 import useForm from "../hooks/useForm";
+import usePhotoPicker from "../hooks/usePhotoPicker";
+import useThemeContext from "../contexts/theme/useThemeContext";
 import { View, StyleSheet } from "react-native";
 import FormWrapper from "../components/form/FormWrapper";
 import FormInput from "../components/form/FormInput";
 import PrimaryButton from "../components/shared/PrimaryButton";
-import usePhotoPicker from "../hooks/usePhotoPicker";
 import FormSelectInput from "../components/form/FormSelectInput";
 import FormDatePickerInput from "../components/form/FormDatePickerInput";
 import FormHeaderContainer from "../components/form/FormHeaderContainer";
@@ -15,9 +16,11 @@ import ProfilePicture from "../components/profile/ProfilePicture";
 import PressableTag from "../components/shared/PressableTag";
 import { babyGenderOptions, httpMethods } from "../utils/constants/global";
 import { apiPaths } from "../utils/constants/api";
-import { COLORS, SPACING } from "../theme";
+import { SPACING } from "../theme";
 
 export default function BabyFormScreen() {
+    const { theme } = useThemeContext();
+
     const navigation = useNavigation();
     const route = useRoute();
 
@@ -125,7 +128,7 @@ export default function BabyFormScreen() {
                                     : require("../assets/images/welcome.png")
                         }
                         iconName="camera"
-                        iconColor={COLORS.white}
+                        iconColor={theme.colors.white}
                         handlePress={showPickerOptions}
                     />
                     {babyPicture && (

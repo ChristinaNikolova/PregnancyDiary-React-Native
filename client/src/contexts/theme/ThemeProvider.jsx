@@ -5,6 +5,7 @@ import { DefaultTheme, DarkTheme } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ThemeContext } from "./ThemeContext.js";
 // todo add constants
+// todo check if all styles are existing in the files (.lg, ...)
 // todo use if dev mode to show errors
 export default function ThemeProvider({ children }) {
     const [manualDarkMode, setManualDarkMode] = useState(null);

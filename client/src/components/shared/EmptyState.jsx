@@ -1,10 +1,15 @@
+import useThemeContext from "../../contexts/theme/useThemeContext";
 import { StyleSheet, View, Text } from "react-native";
-import { TYPOGRAPHY, COLORS } from "../../theme";
+import { TYPOGRAPHY } from "../../theme";
 
 export default function EmptyState({ text }) {
+    const { theme } = useThemeContext();
+
     return (
         <View style={styles.emptyContainer}>
-            <Text style={styles.emptyText}>{text}</Text>
+            <Text style={[styles.emptyText, { color: theme.colors.textSecondary }]}>
+                {text}
+            </Text>
         </View>
     );
 }
@@ -18,7 +23,6 @@ const styles = StyleSheet.create({
     emptyText: {
         fontFamily: TYPOGRAPHY.fontFamily.bold,
         fontSize: TYPOGRAPHY.fontSize.md,
-        color: COLORS.textSecondary,
         textAlign: "center",
     },
 });

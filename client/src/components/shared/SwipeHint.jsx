@@ -1,11 +1,16 @@
+import useThemeContext from "../../contexts/theme/useThemeContext";
 import { StyleSheet, Text, View } from "react-native";
-import { COLORS, SPACING, TYPOGRAPHY } from "../../theme";
+import { SPACING, TYPOGRAPHY } from "../../theme";
 
 export default function SwipeHint({ text, current, length }) {
+    const { theme } = useThemeContext();
+
     return (
         <View style={styles.container}>
-            <Text style={styles.text}>{text}</Text>
-            <Text style={styles.indicator}>
+            <Text style={[styles.text, { color: theme.colors.textSecondary }]}>
+                {text}
+            </Text>
+            <Text style={[styles.indicator, { color: theme.colors.primary }]}>
                 {current} of {length}
             </Text>
         </View>
@@ -21,11 +26,9 @@ const styles = StyleSheet.create({
     text: {
         fontFamily: TYPOGRAPHY.fontFamily.regular,
         fontSize: TYPOGRAPHY.fontSize.xs,
-        color: COLORS.textSecondary,
     },
     indicator: {
         fontFamily: TYPOGRAPHY.fontFamily.medium,
         fontSize: TYPOGRAPHY.fontSize.xs,
-        color: COLORS.primary,
     },
 });

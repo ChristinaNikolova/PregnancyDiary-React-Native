@@ -1,16 +1,12 @@
+import useThemeContext from "../../contexts/theme/useThemeContext";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Icon from "./Icon";
 import { triggerHaptic } from "../../utils/native-helpers/haptics";
-import {
-    BORDERS,
-    COLORS,
-    EFFECTS,
-    SIZES,
-    SPACING,
-    TYPOGRAPHY,
-} from "../../theme";
+import { BORDERS, EFFECTS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
 
 export default function ShortcutIcon({ title, iconName, handlePress }) {
+    const { theme } = useThemeContext();
+
     const handleHapticsPress = () => {
         triggerHaptic();
         handlePress?.();
@@ -26,10 +22,21 @@ export default function ShortcutIcon({ title, iconName, handlePress }) {
             ]}
             onPress={handleHapticsPress}
         >
-            <View style={styles.shortcutIconContainer}>
-                <Icon name={iconName} size={SIZES.iconXLarge} color={COLORS.brown} />
+            <View
+                style={[
+                    styles.shortcutIconContainer,
+                    { backgroundColor: theme.colors.secondary },
+                ]}
+            >
+                <Icon
+                    name={iconName}
+                    size={SIZES.iconXLarge}
+                    color={theme.colors.brown}
+                />
             </View>
-            <Text style={styles.shortcutTitle}>{title}</Text>
+            <Text style={[styles.shortcutTitle, { color: theme.colors.text }]}>
+                {title}
+            </Text>
         </Pressable>
     );
 }
@@ -46,12 +53,10 @@ const styles = StyleSheet.create({
         height: 80,
         marginBottom: SPACING.sm,
         borderRadius: BORDERS.radius.xxl,
-        backgroundColor: COLORS.secondary,
     },
     shortcutTitle: {
         fontFamily: TYPOGRAPHY.fontFamily.semiBold,
         fontSize: TYPOGRAPHY.fontSize.sm,
-        color: COLORS.text,
         textAlign: "center",
     },
 });

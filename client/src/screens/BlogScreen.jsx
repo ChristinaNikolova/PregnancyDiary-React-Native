@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
+import useThemeContext from "../contexts/theme/useThemeContext";
 import { StyleSheet, View } from "react-native";
 import ArticleSearch from "../components/blog/ArticleSearch";
 import ArticlesList from "../components/blog/ArticlesList";
 import ArticleCategories from "../components/blog/ArticleCategories";
 import ClearButton from "../components/shared/ClearButton";
-import { COLORS, SPACING } from "../theme";
+import { SPACING } from "../theme";
 
 // TODO Scroll Content
 export default function BlogScreen({ navigation, route }) {
+    const { theme } = useThemeContext();
+
     const categoryId = route.params?.categoryId;
     const isUserFavourites = route.params?.showFavourites ?? false;
 
@@ -40,7 +43,7 @@ export default function BlogScreen({ navigation, route }) {
     };
 
     return (
-        <View style={styles.screen}>
+        <View style={[styles.screen, { backgroundColor: theme.colors.background }]}>
             <ArticleSearch searchQuery={searchQuery} handleSearch={handleSearch} />
             <ArticleCategories selectedId={pressedTagId} handlePress={handlePress} />
             {showFavourites && <ClearButton handlePress={handleClearFavourites} />}
@@ -58,6 +61,5 @@ const styles = StyleSheet.create({
         flex: 1,
         paddingTop: SPACING.lg,
         paddingBottom: SPACING.xxl,
-        backgroundColor: COLORS.background,
     },
 });

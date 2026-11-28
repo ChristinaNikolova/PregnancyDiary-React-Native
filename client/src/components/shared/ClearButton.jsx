@@ -1,11 +1,16 @@
+import useThemeContext from "../../contexts/theme/useThemeContext";
 import { StyleSheet, Text, View } from "react-native";
 import PressableIcon from "./PressableIcon";
-import { BORDERS, COLORS, SPACING, TYPOGRAPHY } from "../../theme";
+import { BORDERS, SPACING, TYPOGRAPHY } from "../../theme";
 
 export default function ClearButton({ handlePress }) {
+    const { theme } = useThemeContext();
+
     return (
-        <View style={styles.row}>
-            <Text style={styles.text}>Favourite articles</Text>
+        <View style={[styles.row, { borderColor: theme.colors.border }]}>
+            <Text style={[styles.text, { color: theme.colors.textSecondary }]}>
+                Favourite articles
+            </Text>
             <PressableIcon
                 iconName="close-circle-outline"
                 handlePress={handlePress}
@@ -24,13 +29,11 @@ const styles = StyleSheet.create({
         paddingHorizontal: SPACING.md,
         paddingVertical: SPACING.sm,
         borderWidth: BORDERS.width.thin,
-        borderColor: COLORS.border,
         borderRadius: BORDERS.radius.round,
     },
     text: {
         fontFamily: TYPOGRAPHY.fontFamily.medium,
         fontSize: TYPOGRAPHY.fontSize.sm,
-        color: COLORS.textSecondary,
     },
     clearButton: {
         marginLeft: SPACING.xs,
