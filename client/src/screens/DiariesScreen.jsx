@@ -1,9 +1,9 @@
 import useThemeContext from "../contexts/theme/useThemeContext";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import Icon from "../components/shared/Icon";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import DiaryCard from "../components/DiaryCard";
-import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../theme";
-// todo pull to rrefresh
+import PrimaryButton from "../components/shared/PrimaryButton";
+import { SPACING, TYPOGRAPHY } from "../theme";
+// todo pull to refresh
 export default function DiariesScreen() {
     const { theme } = useThemeContext();
 
@@ -24,54 +24,39 @@ export default function DiariesScreen() {
                         Your pregnancy journeys
                     </Text>
                 </View>
-                <View
-                    style={[
-                        styles.headerIcon,
-                        { backgroundColor: theme.colors.secondary },
-                    ]}
-                >
-                    <Icon
-                        name="book-outline"
-                        size={SIZES.iconDefault}
-                        color={theme.colors.primary}
-                    />
-                </View>
             </View>
-
+            <View style={styles.sectionHeader}>
+                <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
+                    All diaries
+                </Text>
+                <Text
+                    style={[styles.diaryCount, { color: theme.colors.textSecondary }]}
+                >
+                    3 diaries
+                </Text>
+            </View>
             <View style={styles.diariesList}>
                 <DiaryCard
-                    theme={theme}
+                    id="1"
                     title="Pregnancy Diary"
                     subtitle="Week 24"
                     dueDate="Due date: 15 Mar 2027"
                     isActive
                 />
                 <DiaryCard
-                    theme={theme}
+                    id="2"
                     title="Pregnancy Diary"
                     subtitle="Week 12"
                     dueDate="Due date: 28 Jun 2027"
                 />
                 <DiaryCard
-                    theme={theme}
+                    id="3"
                     title="Pregnancy Diary"
                     subtitle="Week 8"
                     dueDate="Due date: 10 Aug 2027"
                 />
             </View>
-
-            <Pressable
-                style={[styles.createButton, { backgroundColor: theme.colors.primary }]}
-            >
-                <Icon
-                    name="add-outline"
-                    size={SIZES.iconDefault}
-                    color={theme.colors.white}
-                />
-                <Text style={[styles.createButtonText, { color: theme.colors.white }]}>
-                    Create New Diary
-                </Text>
-            </Pressable>
+            <PrimaryButton buttonText="Create New Diary" />
         </ScrollView>
     );
 }
@@ -105,28 +90,22 @@ const styles = StyleSheet.create({
         fontSize: TYPOGRAPHY.fontSize.sm,
         lineHeight: TYPOGRAPHY.lineHeight.md,
     },
-    headerIcon: {
-        width: 44,
-        height: 44,
-        borderRadius: BORDERS.radius.lg,
+    sectionHeader: {
+        flexDirection: "row",
         alignItems: "center",
-        justifyContent: "center",
+        justifyContent: "space-between",
+        marginBottom: SPACING.md,
+    },
+    sectionTitle: {
+        fontFamily: TYPOGRAPHY.fontFamily.bold,
+        fontSize: TYPOGRAPHY.fontSize.lg,
+    },
+    diaryCount: {
+        fontFamily: TYPOGRAPHY.fontFamily.regular,
+        fontSize: TYPOGRAPHY.fontSize.xs,
     },
     diariesList: {
         gap: SPACING.md,
-    },
-    createButton: {
-        minHeight: 52,
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: SPACING.sm,
-        marginTop: SPACING.xl,
-        paddingHorizontal: SPACING.lg,
-        borderRadius: BORDERS.radius.xxl,
-    },
-    createButtonText: {
-        fontFamily: TYPOGRAPHY.fontFamily.semiBold,
-        fontSize: TYPOGRAPHY.fontSize.md,
+        marginBottom: SPACING.xxxl,
     },
 });
