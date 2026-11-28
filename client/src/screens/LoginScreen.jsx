@@ -31,11 +31,10 @@ export default function LoginScreen() {
     async function handleLogin(data) {
         try {
             const { email, password } = data;
-            const result = await execute(
-                `${apiPaths.AUTH}/login`,
-                httpMethods.POST,
-                { email, password }
-            );
+            const result = await execute(`${apiPaths.AUTH}/login`, httpMethods.POST, {
+                email,
+                password,
+            });
             userAuth(result);
         } catch (err) {
             console.error(err.response?.data || err.message);
@@ -48,9 +47,7 @@ export default function LoginScreen() {
                 title="Login"
                 subTitle="Welcome back! Your journey continues here."
             />
-            {serverError ?
-                <ServerError error={serverError} />
-                : null}
+            {serverError ? <ServerError error={serverError} /> : null}
             <View style={styles.form}>
                 <FormInput
                     fieldName="email"
@@ -81,7 +78,7 @@ export default function LoginScreen() {
                 text="Don't have an account yet? Sign up"
                 link="Register"
             />
-        </FormWrapper >
+        </FormWrapper>
     );
 }
 

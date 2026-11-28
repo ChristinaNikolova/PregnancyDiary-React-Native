@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
 import { GestureDetector } from "react-native-gesture-handler";
-import { StyleSheet, ScrollView, Text, Image, View, Alert, RefreshControl } from "react-native";
+import {
+    StyleSheet,
+    ScrollView,
+    Text,
+    Image,
+    View,
+    Alert,
+    RefreshControl,
+} from "react-native";
 import Icon from "../components/shared/Icon";
 import PressableTag from "../components/shared/PressableTag";
 import ArticleDetailsHeader from "../components/blog/ArticleDetailsHeader";
@@ -28,7 +36,7 @@ export default function ArticleDetails({ navigation, route }) {
         values: article,
         setValues: setArticle,
         execute,
-        loading
+        loading,
     } = useFetch(`${apiPaths.ARTICLES}/${articleId}`);
 
     const handleArticleChange = (targetId) => {
@@ -68,10 +76,7 @@ export default function ArticleDetails({ navigation, route }) {
         setRefreshing(true);
 
         try {
-            await execute(
-                `${apiPaths.ARTICLES}/${articleId}`,
-                httpMethods.GET
-            );
+            await execute(`${apiPaths.ARTICLES}/${articleId}`, httpMethods.GET);
         } catch (error) {
             Alert.alert("Error", error.message);
         } finally {
@@ -107,34 +112,24 @@ export default function ArticleDetails({ navigation, route }) {
                 style={styles.screen}
                 showsVerticalScrollIndicator={false}
                 refreshControl={
-                    <RefreshControl
-                        refreshing={refreshing}
-                        onRefresh={handleRefresh}
-                    />
+                    <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
                 }
             >
-                <Image
-                    source={{ uri: article?.picture }}
-                    style={styles.picture}
-                />
+                <Image source={{ uri: article?.picture }} style={styles.picture} />
                 <SwipeHint
                     text="← Swipe to explore more articles →"
                     current={currentIndex + 1}
                     length={articleIds.length}
                 />
                 <View style={styles.content}>
-                    <Text style={styles.title}>
-                        {article?.title}
-                    </Text>
+                    <Text style={styles.title}>{article?.title}</Text>
                     <View style={styles.metaContainer}>
                         <PressableTag
                             tagText={article?.category}
                             handlePress={handlePress}
                         />
                         <View style={styles.createdAt}>
-                            <Text style={styles.createdAtText}>
-                                {article?.createdAt}
-                            </Text>
+                            <Text style={styles.createdAtText}>{article?.createdAt}</Text>
                         </View>
                         <View style={styles.likesContainer}>
                             <Icon
@@ -142,9 +137,7 @@ export default function ArticleDetails({ navigation, route }) {
                                 color={COLORS.primary}
                                 size={SIZES.iconMedium}
                             />
-                            <Text style={styles.likesCount}>
-                                {article?.likesCount}
-                            </Text>
+                            <Text style={styles.likesCount}>{article?.likesCount}</Text>
                             <Text style={styles.likesLabel}>likes</Text>
                         </View>
                     </View>

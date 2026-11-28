@@ -1,19 +1,23 @@
-import { useCallback, useRef } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useRef } from "react";
+import { useFocusEffect } from "@react-navigation/native";
+import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import JumboStart from '../components/home/JumboStart';
-import JumboDiary from '../components/home/JumboDiary';
-import ArticlesList from '../components/blog/ArticlesList';
-import ShortcutIcon from '../components/shared/ShortcutIcon';
-import Icon from '../components/shared/Icon';
-import useFetch from '../hooks/useFetch';
-import useAuthContext from '../contexts/auth/useAuthContext';
-import useThemeContext from '../contexts/theme/useThemeContext';
-import { homeMessages, httpMethods, shortcutsTiles } from '../utils/constants/global';
-import { ROUTES } from '../navigation/routes';
-import { apiPaths } from '../utils/constants/api';
-import { SIZES, SPACING, TYPOGRAPHY } from '../theme';
+import JumboStart from "../components/home/JumboStart";
+import JumboDiary from "../components/home/JumboDiary";
+import ArticlesList from "../components/blog/ArticlesList";
+import ShortcutIcon from "../components/shared/ShortcutIcon";
+import Icon from "../components/shared/Icon";
+import useFetch from "../hooks/useFetch";
+import useAuthContext from "../contexts/auth/useAuthContext";
+import useThemeContext from "../contexts/theme/useThemeContext";
+import {
+    homeMessages,
+    httpMethods,
+    shortcutsTiles,
+} from "../utils/constants/global";
+import { ROUTES } from "../navigation/routes";
+import { apiPaths } from "../utils/constants/api";
+import { SIZES, SPACING, TYPOGRAPHY } from "../theme";
 // todo test usefocus!!!
 export default function HomeScreen({ navigation }) {
     const isFirstFocus = useRef(true);
@@ -30,11 +34,10 @@ export default function HomeScreen({ navigation }) {
                 return;
             }
 
-            execute(url, httpMethods.GET)
-                .catch((error) =>
-                    Alert.alert("Error", error.message)
-                );
-        }, [execute])
+            execute(url, httpMethods.GET).catch((error) =>
+                Alert.alert("Error", error.message),
+            );
+        }, [execute]),
     );
 
     const hasDiary = diary && Object.keys(diary).length > 0;
@@ -74,12 +77,13 @@ export default function HomeScreen({ navigation }) {
             id: "favourites",
             title: shortcutsTiles.FAVOURITES,
             icon: "list-outline",
-            handlePress: () => navigation.navigate(ROUTES.BLOG_TAB, {
-                screen: "Blog",
-                params: {
-                    showFavourites: true,
-                },
-            }),
+            handlePress: () =>
+                navigation.navigate(ROUTES.BLOG_TAB, {
+                    screen: "Blog",
+                    params: {
+                        showFavourites: true,
+                    },
+                }),
         },
     ];
 
@@ -89,7 +93,7 @@ export default function HomeScreen({ navigation }) {
             edges={["top", "left", "right"]}
         >
             <ScrollView
-                style={[styles.container, { backgroundColor: theme.colors.background, }]}
+                style={[styles.container, { backgroundColor: theme.colors.background }]}
                 contentContainerStyle={styles.contentContainer}
                 showsVerticalScrollIndicator={false}
             >
@@ -97,27 +101,34 @@ export default function HomeScreen({ navigation }) {
                     <View>
                         <View style={styles.greetingContainer}>
                             <Text style={[styles.greeting, { color: theme.colors.text }]}>
-                                {homeMessages.HELLO}{user.firstName}!
+                                {homeMessages.HELLO}
+                                {user.firstName}!
                             </Text>
                             <Icon
                                 name="heart-outline"
                                 size={SIZES.iconLarge}
-                                color={theme.colors.primary} />
+                                color={theme.colors.primary}
+                            />
                         </View>
-                        <Text style={[styles.subtitle, { color: theme.colors.textSecondary }]}>{homeMessages.WELCOME}</Text>
+                        <Text
+                            style={[styles.subtitle, { color: theme.colors.textSecondary }]}
+                        >
+                            {homeMessages.WELCOME}
+                        </Text>
                     </View>
                 </View>
-                {hasDiary ?
+                {hasDiary ? (
                     <JumboDiary
                         id={diary.id}
                         title={diary.title}
                         dueDate={diary.dueDate}
                         gender={diary.gender}
                     />
-                    : <JumboStart />
-                }
-                {
-                    hasDiary && <View style={styles.shortcutsContainer}>
+                ) : (
+                    <JumboStart />
+                )}
+                {hasDiary && (
+                    <View style={styles.shortcutsContainer}>
                         {shortcuts.map((item) => (
                             <ShortcutIcon
                                 key={item.id}
@@ -127,7 +138,7 @@ export default function HomeScreen({ navigation }) {
                             />
                         ))}
                     </View>
-                }
+                )}
                 <>
                     <View style={styles.sectionHeader}>
                         <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
@@ -143,7 +154,7 @@ export default function HomeScreen({ navigation }) {
 
 const styles = StyleSheet.create({
     safeArea: {
-        flex: 1
+        flex: 1,
     },
     container: {
         flex: 1,
@@ -154,19 +165,19 @@ const styles = StyleSheet.create({
         paddingBottom: SPACING.xxxl,
     },
     header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
         marginBottom: SPACING.xxl,
     },
     greetingContainer: {
-        flexDirection: 'row',
-        alignItems: 'center',
+        flexDirection: "row",
+        alignItems: "center",
     },
     greeting: {
         marginRight: SPACING.md,
         fontFamily: TYPOGRAPHY.fontFamily.bold,
-        fontSize: TYPOGRAPHY.fontSize.title
+        fontSize: TYPOGRAPHY.fontSize.title,
     },
     subtitle: {
         marginTop: SPACING.xs,
@@ -174,15 +185,15 @@ const styles = StyleSheet.create({
         fontSize: TYPOGRAPHY.fontSize.sm,
     },
     shortcutsContainer: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
+        flexDirection: "row",
+        justifyContent: "space-between",
         marginTop: SPACING.xxl,
         marginBottom: SPACING.huge,
     },
     sectionHeader: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
         marginTop: SPACING.xxxl,
         marginBottom: SPACING.lg,
     },

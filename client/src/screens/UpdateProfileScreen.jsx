@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigation } from "@react-navigation/native";
-import { View, StyleSheet, } from "react-native";
+import { View, StyleSheet } from "react-native";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import FormWrapper from "../components/form/FormWrapper";
 import FormInput from "../components/form/FormInput";
@@ -32,12 +32,7 @@ export default function UpdateProfileScreen() {
 
     const { execute, loading, serverError } = useFetch();
 
-    const {
-        fieldHandler,
-        submitHandler,
-        errors,
-        disabledForm
-    } = useForm(
+    const { fieldHandler, submitHandler, errors, disabledForm } = useForm(
         handleUpdate,
         "profile",
         initialValues,
@@ -49,7 +44,7 @@ export default function UpdateProfileScreen() {
             const updateNamesResult = await execute(
                 `${apiPaths.USERS}`,
                 httpMethods.PUT,
-                { firstName, lastName }
+                { firstName, lastName },
             );
             updateUser(updateNamesResult);
 
@@ -65,7 +60,7 @@ export default function UpdateProfileScreen() {
                 const updatedPictureResult = await execute(
                     `${apiPaths.USERS}/picture`,
                     httpMethods.PUT,
-                    formData
+                    formData,
                 );
                 updateUser(updatedPictureResult);
             }
@@ -102,9 +97,7 @@ export default function UpdateProfileScreen() {
                         />
                     )}
                 </View>
-                {serverError ?
-                    <ServerError error={serverError} />
-                    : null}
+                {serverError ? <ServerError error={serverError} /> : null}
                 <View style={styles.form}>
                     <FormInput
                         fieldName="firstName"

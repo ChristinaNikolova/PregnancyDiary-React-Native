@@ -1,5 +1,12 @@
 import { useState } from "react";
-import { Alert, FlatList, RefreshControl, StyleSheet, Text, View } from "react-native";
+import {
+    Alert,
+    FlatList,
+    RefreshControl,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 import WeekCard from "../components/WeekCard";
 import useFetch from "../hooks/useFetch";
 import { apiPaths } from "../utils/constants/api";
@@ -35,7 +42,9 @@ export default function WeeksScreen({ route }) {
                 Follow your baby's development week by week.
             </Text>
             <FlatList
-                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
+                refreshControl={
+                    <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
+                }
                 data={weeks || []}
                 renderItem={({ item }) => {
                     const status = isUpcoming(item.title, currentWeek);

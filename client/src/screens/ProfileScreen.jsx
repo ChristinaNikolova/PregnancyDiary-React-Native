@@ -57,12 +57,19 @@ export default function ProfileScreen({ navigation }) {
             iconSize: SIZES.iconMedium,
             iconColor: theme.colors.error,
             onPress: logout,
-        }
+        },
     ];
 
     return (
-        <ScrollView style={[styles.container, { backgroundColor: theme.colors.background }]}>
-            <View style={[styles.userContainer, { borderBottomColor: theme.colors.border }]}>
+        <ScrollView
+            style={[styles.container, { backgroundColor: theme.colors.background }]}
+        >
+            <View
+                style={[
+                    styles.userContainer,
+                    { borderBottomColor: theme.colors.border },
+                ]}
+            >
                 <Image
                     source={
                         user.picture?.url
@@ -75,10 +82,12 @@ export default function ProfileScreen({ navigation }) {
                     <Text style={[styles.userName, { color: theme.colors.text }]}>
                         {user.firstName} {user.lastName}
                     </Text>
-                    <Text style={[styles.email, { color: theme.colors.textSecondary, }]}>{user.email}</Text>
+                    <Text style={[styles.email, { color: theme.colors.textSecondary }]}>
+                        {user.email}
+                    </Text>
                 </View>
             </View>
-            <View style={[styles.menu, { backgroundColor: theme.colors.surface, }]}>
+            <View style={[styles.menu, { backgroundColor: theme.colors.surface }]}>
                 {menuItems.map((item) => (
                     <ProfileRow
                         key={item.id}
@@ -93,7 +102,7 @@ export default function ProfileScreen({ navigation }) {
                     />
                 ))}
             </View>
-        </ScrollView >
+        </ScrollView>
     );
 }
 

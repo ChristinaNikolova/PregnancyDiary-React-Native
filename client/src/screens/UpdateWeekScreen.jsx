@@ -12,7 +12,12 @@ import { SPACING } from "../theme";
 export default function UpdateWeekScreen({ route }) {
     const id = route.params.id;
 
-    const { values: data, execute, loading, serverError } = useFetch(`${apiPaths.WEEKS}/${id}`);
+    const {
+        values: data,
+        execute,
+        loading,
+        serverError,
+    } = useFetch(`${apiPaths.WEEKS}/${id}`);
 
     const initialValues = {
         myWeight: data?.myWeight,
@@ -21,7 +26,7 @@ export default function UpdateWeekScreen({ route }) {
 
     const { fieldHandler, submitHandler, errors } = useForm(
         handleUpdate,
-        initialValues
+        initialValues,
     );
 
     async function handleUpdate(data) {

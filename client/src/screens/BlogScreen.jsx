@@ -27,12 +27,12 @@ export default function BlogScreen({ navigation, route }) {
     }, [isUserFavourites]);
 
     const handleSearch = (text) => {
-        setSearchQuery(text)
-    }
+        setSearchQuery(text);
+    };
 
     const handlePress = (id) => {
-        setPressedTagId((prev) => prev !== id ? id : "");
-    }
+        setPressedTagId((prev) => (prev !== id ? id : ""));
+    };
 
     const handleClearFavourites = () => {
         setShowFavourites(false);
@@ -41,14 +41,8 @@ export default function BlogScreen({ navigation, route }) {
 
     return (
         <View style={styles.screen}>
-            <ArticleSearch
-                searchQuery={searchQuery}
-                handleSearch={handleSearch}
-            />
-            <ArticleCategories
-                selectedId={pressedTagId}
-                handlePress={handlePress}
-            />
+            <ArticleSearch searchQuery={searchQuery} handleSearch={handleSearch} />
+            <ArticleCategories selectedId={pressedTagId} handlePress={handlePress} />
             {showFavourites && <ClearButton handlePress={handleClearFavourites} />}
             <ArticlesList
                 searchQuery={searchQuery}

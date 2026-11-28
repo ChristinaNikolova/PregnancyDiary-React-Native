@@ -41,11 +41,12 @@ export default function CreateDiaryScreen({ navigation }) {
     async function handleCreate(data) {
         try {
             const { title, description, dueDate, gender } = data;
-            await execute(
-                apiPaths.DIARIES,
-                httpMethods.POST,
-                { title, description, dueDate, gender }
-            );
+            await execute(apiPaths.DIARIES, httpMethods.POST, {
+                title,
+                description,
+                dueDate,
+                gender,
+            });
             // todo navigate to details
             navigation.navigate(ROUTES.MAIN);
         } catch (err) {
@@ -59,9 +60,7 @@ export default function CreateDiaryScreen({ navigation }) {
                 title="Create your diary"
                 subTitle=" Let's start your pregnancy journey together."
             />
-            {serverError ?
-                <ServerError error={serverError} />
-                : null}
+            {serverError ? <ServerError error={serverError} /> : null}
             <View style={styles.form}>
                 <FormInput
                     fieldName="title"

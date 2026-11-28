@@ -41,7 +41,7 @@ export default function RegisterScreen() {
             const result = await execute(
                 `${apiPaths.AUTH}/register`,
                 httpMethods.POST,
-                { firstName, lastName, email, password }
+                { firstName, lastName, email, password },
             );
             userAuth(result);
         } catch (err) {
@@ -55,9 +55,7 @@ export default function RegisterScreen() {
                 title="Create account"
                 subTitle="Start your special journey with us."
             />
-            {serverError ?
-                <ServerError error={serverError} />
-                : null}
+            {serverError ? <ServerError error={serverError} /> : null}
             <View style={styles.form}>
                 <FormInput
                     fieldName="firstName"
@@ -108,11 +106,8 @@ export default function RegisterScreen() {
                     />
                 </View>
             </View>
-            <FormFooterContainer
-                text="Already have an account?"
-                link="Login"
-            />
-        </FormWrapper >
+            <FormFooterContainer text="Already have an account?" link="Login" />
+        </FormWrapper>
     );
 }
 

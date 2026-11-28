@@ -11,11 +11,14 @@ export default function BabyScreen({ route }) {
     const isBabyBorn = route.params.isBabyBorn;
 
     return (
-        <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
-            {isBabyBorn ?
-                <BabyProfile babyId={babyId} /> :
+        <View
+            style={[styles.container, { backgroundColor: theme.colors.background }]}
+        >
+            {isBabyBorn ? (
+                <BabyProfile babyId={babyId} />
+            ) : (
                 <BabyOnTheWay diaryId={diaryId} />
-            }
+            )}
         </View>
     );
 }
