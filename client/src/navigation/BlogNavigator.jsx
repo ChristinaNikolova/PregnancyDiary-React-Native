@@ -1,10 +1,13 @@
 import { createStackNavigator } from "@react-navigation/stack";
+import useThemeContext from "../contexts/theme/useThemeContext";
 import BlogScreen from "../screens/BlogScreen";
-import { COLORS, TYPOGRAPHY } from "../theme";
+import { TYPOGRAPHY } from "../theme";
 
 const Stack = createStackNavigator();
 
 export default function BlogNavigator() {
+    const { theme } = useThemeContext();
+
     return (
         <Stack.Navigator
             screenOptions={{
@@ -12,7 +15,7 @@ export default function BlogNavigator() {
                 headerTitleStyle: {
                     fontFamily: TYPOGRAPHY.fontFamily.semiBold,
                     fontSize: TYPOGRAPHY.fontSize.xxl,
-                    color: COLORS.text,
+                    color: theme.colors.text,
                 },
             }}
         >
@@ -22,14 +25,14 @@ export default function BlogNavigator() {
                 options={{
                     title: "Blog",
                     headerStyle: {
-                        backgroundColor: COLORS.background,
+                        backgroundColor: theme.colors.background,
                         borderBottomWidth: 0,
                         elevation: 0,
                         shadowOpacity: 0,
                     },
                     headerTitleStyle: {
                         fontSize: TYPOGRAPHY.fontSize.xxl,
-                        color: COLORS.text,
+                        color: theme.colors.text,
                     },
                 }}
             />

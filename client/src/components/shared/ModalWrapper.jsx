@@ -1,5 +1,5 @@
+import useThemeContext from "../../contexts/theme/useThemeContext";
 import { Modal, Pressable, StyleSheet, View } from "react-native";
-import { COLORS } from "../../theme";
 
 export default function ModalWrapper({
     isVisible,
@@ -8,6 +8,8 @@ export default function ModalWrapper({
     handleClose,
     children,
 }) {
+    const { theme } = useThemeContext();
+
     return (
         <Modal
             visible={isVisible}
@@ -15,7 +17,7 @@ export default function ModalWrapper({
             animationType={animationType}
             onRequestClose={handleClose}
         >
-            <View style={[styles.overlay, overlayStyle]}>
+            <View style={[styles.overlay, overlayStyle, { backgroundColor: theme.colors.greyBackground }]}>
                 <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
                 <View style={styles.content}>{children}</View>
             </View>
@@ -26,7 +28,6 @@ export default function ModalWrapper({
 const styles = StyleSheet.create({
     overlay: {
         flex: 1,
-        backgroundColor: COLORS.greyBackground,
     },
     content: {
         zIndex: 1,

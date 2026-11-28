@@ -1,10 +1,27 @@
+import useThemeContext from "../../contexts/theme/useThemeContext";
 import { StyleSheet, Text, View } from "react-native";
-import { BORDERS, COLORS, SPACING, TYPOGRAPHY } from "../../theme";
+import { BORDERS, SPACING, TYPOGRAPHY } from "../../theme";
 
 export default function Tag({ text, selected = false }) {
+    const { theme } = useThemeContext();
+
     return (
-        <View style={[styles.tagWrapper, selected && styles.selectedTag]}>
-            <Text style={[styles.tagText, selected && styles.selectedTagText]}>
+        <View
+            style={[
+                styles.tagWrapper,
+                {
+                    backgroundColor: selected
+                        ? theme.colors.primary
+                        : theme.colors.secondary,
+                },
+            ]}
+        >
+            <Text
+                style={[
+                    styles.tagText,
+                    { color: selected ? theme.colors.white : theme.colors.text },
+                ]}
+            >
                 {text}
             </Text>
         </View>
@@ -19,17 +36,9 @@ const styles = StyleSheet.create({
         paddingHorizontal: SPACING.lg,
         paddingVertical: SPACING.sm,
         borderRadius: BORDERS.radius.xxl,
-        backgroundColor: COLORS.secondary,
     },
     tagText: {
         fontFamily: TYPOGRAPHY.fontFamily.semiBold,
         fontSize: TYPOGRAPHY.fontSize.xs,
-        color: COLORS.text,
-    },
-    selectedTag: {
-        backgroundColor: COLORS.primary,
-    },
-    selectedTagText: {
-        color: COLORS.white,
     },
 });

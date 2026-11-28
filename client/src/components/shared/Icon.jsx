@@ -1,10 +1,11 @@
+import useThemeContext from "../../contexts/theme/useThemeContext";
 import Ionicons from "@react-native-vector-icons/ionicons";
-import { COLORS, SIZES } from "../../theme";
+import { SIZES } from "../../theme";
 
-export default function Icon({
-    name,
-    size = SIZES.iconDefault,
-    color = COLORS.text,
-}) {
-    return <Ionicons name={name} size={size} color={color} />;
+export default function Icon({ name, size = SIZES.iconDefault, color }) {
+    const { theme } = useThemeContext();
+
+    return (
+        <Ionicons name={name} size={size} color={color ?? theme.colors.text} />
+    );
 }

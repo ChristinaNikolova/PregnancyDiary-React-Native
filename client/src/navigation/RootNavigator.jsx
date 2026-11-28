@@ -1,4 +1,6 @@
 import { createStackNavigator } from "@react-navigation/stack";
+import useAuthContext from "../contexts/auth/useAuthContext";
+import useThemeContext from "../contexts/theme/useThemeContext";
 import TabsNavigator from "./TabsNavigator";
 import AuthNavigator from "./AuthNavigator";
 import WeeksNavigator from "./WeeksNavigator";
@@ -8,14 +10,14 @@ import BabyScreen from "../screens/BabyScreen";
 import BabyFormScreen from "../screens/BabyFormScreen";
 import UpdateProfileScreen from "../screens/UpdateProfileScreen";
 import ArticleDetailsHeader from "../components/blog/ArticleDetailsHeader";
-import useAuthContext from "../contexts/auth/useAuthContext";
-import { COLORS, SPACING, TYPOGRAPHY } from "../theme";
+import { SPACING, TYPOGRAPHY } from "../theme";
 
 const Stack = createStackNavigator();
 
 // TODO reuse Routes contanst
 // todo extract navigators for baby, week, diary?
 export default function RootNavigator() {
+    const { theme } = useThemeContext();
     const { isAuthenticated, isLoaded } = useAuthContext();
 
     if (!isLoaded) {
@@ -28,7 +30,7 @@ export default function RootNavigator() {
                 headerTitleStyle: {
                     fontFamily: TYPOGRAPHY.fontFamily.semiBold,
                     fontSize: TYPOGRAPHY.fontSize.xxl,
-                    color: COLORS.text,
+                    color: theme.colors.text,
                 },
             }}
         >
@@ -66,10 +68,10 @@ export default function RootNavigator() {
                         name="ArticleDetails"
                         component={ArticleDetailsScreen}
                         options={{
-                            headerTintColor: COLORS.text,
+                            headerTintColor: theme.colors.text,
                             headerTitle: "",
                             headerStyle: {
-                                backgroundColor: COLORS.background,
+                                backgroundColor: theme.colors.background,
                                 height: 120,
                             },
                             headerBackTitle: false,

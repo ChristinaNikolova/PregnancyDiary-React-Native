@@ -1,4 +1,5 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import useThemeContext from "../contexts/theme/useThemeContext";
 import HomeNavigator from "./HomeNavigator";
 import BlogNavigator from "./BlogNavigator";
 import DiariesScreen from "../screens/DiariesScreen";
@@ -6,26 +7,28 @@ import AddScreen from "../screens/AddScreen";
 import ProfileScreen from "../screens/ProfileScreen";
 import Icon from "../components/shared/Icon";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
-import { BORDERS, COLORS, TYPOGRAPHY } from "../theme";
+import { BORDERS, TYPOGRAPHY } from "../theme";
 
 const Tabs = createBottomTabNavigator();
 
 export default function TabsNavigator() {
+    const { theme } = useThemeContext();
+
     return (
         <Tabs.Navigator
             screenListeners={{
                 tabPress: () => triggerHaptic(),
             }}
             screenOptions={{
-                tabBarActiveTintColor: COLORS.primary,
-                tabBarInactiveTintColor: COLORS.textSecondary,
+                tabBarActiveTintColor: theme.colors.primary,
+                tabBarInactiveTintColor: theme.colors.textSecondary,
                 tabBarStyle: {
-                    backgroundColor: COLORS.surface,
+                    backgroundColor: theme.colors.surface,
                 },
                 headerTitleStyle: {
                     fontFamily: TYPOGRAPHY.fontFamily.semiBold,
                     fontSize: TYPOGRAPHY.fontSize.xxl,
-                    color: COLORS.text,
+                    color: theme.colors.text,
                 },
             }}
         >
@@ -55,7 +58,7 @@ export default function TabsNavigator() {
                 options={{
                     tabBarLabel: () => null,
                     tabBarIconStyle: {
-                        backgroundColor: COLORS.secondary,
+                        backgroundColor: theme.colors.secondary,
                         width: 40,
                         height: 40,
                         borderRadius: BORDERS.radius.xxl,

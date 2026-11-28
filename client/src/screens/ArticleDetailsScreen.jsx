@@ -1,4 +1,8 @@
 import { useEffect, useState } from "react";
+import useAuthContext from "../contexts/auth/useAuthContext";
+import useFetch from "../hooks/useFetch";
+import useSwipeNavigation from "../hooks/useSwipeNavigation";
+import useThemeContext from "../contexts/theme/useThemeContext";
 import { GestureDetector } from "react-native-gesture-handler";
 import {
     StyleSheet,
@@ -13,19 +17,17 @@ import Icon from "../components/shared/Icon";
 import PressableTag from "../components/shared/PressableTag";
 import ArticleDetailsHeader from "../components/blog/ArticleDetailsHeader";
 import SwipeHint from "../components/shared/SwipeHint";
-import useAuthContext from "../contexts/auth/useAuthContext";
-import useFetch from "../hooks/useFetch";
-import useSwipeNavigation from "../hooks/useSwipeNavigation";
 import { ROUTES } from "../navigation/routes";
 import { httpMethods } from "../utils/constants/global";
 import { apiPaths } from "../utils/constants/api";
-import { COLORS, SIZES, SPACING, TYPOGRAPHY } from "../theme";
+import { SIZES, SPACING, TYPOGRAPHY } from "../theme";
 
 // TODO Share Button
 // TODO remove tabs navigation
 // TODO Rename styles
 export default function ArticleDetails({ navigation, route }) {
     const articleIds = route.params.articleIds;
+    const { theme } = useThemeContext();
 
     const [articleId, setArticleId] = useState(route.params.id);
     const [isChangingArticle, setIsChangingArticle] = useState(false);
@@ -109,7 +111,7 @@ export default function ArticleDetails({ navigation, route }) {
     return (
         <GestureDetector gesture={swipeGesture}>
             <ScrollView
-                style={styles.screen}
+                style={[styles.screen, { backgroundColor: theme.colors.background }]}
                 showsVerticalScrollIndicator={false}
                 refreshControl={
                     <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
@@ -122,28 +124,49 @@ export default function ArticleDetails({ navigation, route }) {
                     length={articleIds.length}
                 />
                 <View style={styles.content}>
-                    <Text style={styles.title}>{article?.title}</Text>
+                    <Text style={[styles.title, { color: theme.colors.text }]}>
+                        {article?.title}
+                    </Text>
                     <View style={styles.metaContainer}>
                         <PressableTag
                             tagText={article?.category}
                             handlePress={handlePress}
                         />
                         <View style={styles.createdAt}>
-                            <Text style={styles.createdAtText}>{article?.createdAt}</Text>
+                            <Text
+                                style={[
+                                    styles.createdAtText,
+                                    { color: theme.colors.textSecondary },
+                                ]}
+                            >
+                                {article?.createdAt}
+                            </Text>
                         </View>
                         <View style={styles.likesContainer}>
                             <Icon
                                 name="heart"
-                                color={COLORS.primary}
+                                color={theme.colors.primary}
                                 size={SIZES.iconMedium}
                             />
-                            <Text style={styles.likesCount}>{article?.likesCount}</Text>
-                            <Text style={styles.likesLabel}>likes</Text>
+                            <Text style={[styles.likesCount, { color: theme.colors.text }]}>
+                                {article?.likesCount}
+                            </Text>
+                            <Text
+                                style={[
+                                    styles.likesLabel,
+                                    { color: theme.colors.textSecondary },
+                                ]}
+                            >
+                                likes
+                            </Text>
                         </View>
                     </View>
                     <View style={styles.articleContent}>
                         {article?.content?.map((paragraph, index) => (
-                            <Text key={index} style={styles.paragraph}>
+                            <Text
+                                key={index}
+                                style={[styles.paragraph, { color: theme.colors.text }]}
+                            >
                                 {paragraph}
                             </Text>
                         ))}
@@ -157,7 +180,6 @@ export default function ArticleDetails({ navigation, route }) {
 const styles = StyleSheet.create({
     screen: {
         flex: 1,
-        backgroundColor: COLORS.background,
     },
     picture: {
         width: "100%",
@@ -174,7 +196,6 @@ const styles = StyleSheet.create({
         fontFamily: TYPOGRAPHY.fontFamily.bold,
         fontSize: TYPOGRAPHY.fontSize.title,
         lineHeight: TYPOGRAPHY.lineHeight.xxl,
-        color: COLORS.text,
     },
     metaContainer: {
         flexDirection: "row",
@@ -190,7 +211,6 @@ const styles = StyleSheet.create({
     createdAtText: {
         fontFamily: TYPOGRAPHY.fontFamily.regular,
         fontSize: TYPOGRAPHY.fontSize.sm,
-        color: COLORS.textSecondary,
     },
     likesContainer: {
         flexDirection: "row",
@@ -201,12 +221,10 @@ const styles = StyleSheet.create({
     likesCount: {
         fontFamily: TYPOGRAPHY.fontFamily.semiBold,
         fontSize: TYPOGRAPHY.fontSize.sm,
-        color: COLORS.text,
     },
     likesLabel: {
         fontFamily: TYPOGRAPHY.fontFamily.regular,
         fontSize: TYPOGRAPHY.fontSize.sm,
-        color: COLORS.textSecondary,
     },
     articleContent: {
         gap: 16,
@@ -215,6 +233,5 @@ const styles = StyleSheet.create({
         fontFamily: TYPOGRAPHY.fontFamily.regular,
         fontSize: TYPOGRAPHY.fontSize.md,
         lineHeight: TYPOGRAPHY.lineHeight.md,
-        color: COLORS.text,
     },
 });

@@ -85,6 +85,7 @@ export default function WeekDetailsScreen({ route, navigation }) {
     });
 
     // todo same for articles!!!
+    // todo pull to refresh
     const nativeGesture = useNativeGesture({});
     const composedGesture = useExclusiveGestures(swipeGesture, nativeGesture);
 
