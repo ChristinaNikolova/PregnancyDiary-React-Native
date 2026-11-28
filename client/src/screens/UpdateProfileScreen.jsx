@@ -1,5 +1,10 @@
 import { useState } from "react";
 import { useNavigation } from "@react-navigation/native";
+import useThemeContext from "../contexts/theme/useThemeContext";
+import useFetch from "../hooks/useFetch";
+import useAuthContext from "../contexts/auth/useAuthContext";
+import useForm from "../hooks/useForm";
+import usePhotoPicker from "../hooks/usePhotoPicker";
 import { View, StyleSheet } from "react-native";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import FormWrapper from "../components/form/FormWrapper";
@@ -7,16 +12,14 @@ import FormInput from "../components/form/FormInput";
 import PressableTag from "../components/shared/PressableTag";
 import ServerError from "../components/shared/ServerError";
 import ProfilePicture from "../components/profile/ProfilePicture";
-import useFetch from "../hooks/useFetch";
-import useAuthContext from "../contexts/auth/useAuthContext";
-import useForm from "../hooks/useForm";
-import usePhotoPicker from "../hooks/usePhotoPicker";
 import { httpMethods } from "../utils/constants/global";
 import { apiPaths } from "../utils/constants/api";
-import { COLORS, SPACING } from "../theme";
+import { SPACING } from "../theme";
 
 // todo fix headers navigatosr + back button
 export default function UpdateProfileScreen() {
+    const { theme } = useThemeContext();
+
     const [profilePicture, setProfilePicture] = useState(null);
     const navigation = useNavigation();
 
@@ -87,7 +90,7 @@ export default function UpdateProfileScreen() {
                                     : require("../assets/images/default_profile_image.png")
                         }
                         iconName="camera"
-                        iconColor={COLORS.white}
+                        iconColor={theme.colors.white}
                         handlePress={handlePress}
                     />
                     {profilePicture && (

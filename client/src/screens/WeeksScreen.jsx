@@ -1,4 +1,6 @@
 import { useState } from "react";
+import useThemeContext from "../contexts/theme/useThemeContext";
+import useFetch from "../hooks/useFetch";
 import {
     Alert,
     FlatList,
@@ -8,14 +10,15 @@ import {
     View,
 } from "react-native";
 import WeekCard from "../components/WeekCard";
-import useFetch from "../hooks/useFetch";
 import { apiPaths } from "../utils/constants/api";
 import { getCurrentWeek, isUpcoming } from "../utils/helpers/pregnancy";
-import { COLORS, SPACING, TYPOGRAPHY } from "../theme";
+import { SPACING, TYPOGRAPHY } from "../theme";
 
 export default function WeeksScreen({ route }) {
     const dueDate = route.params.dueDate;
     const diaryId = route.params.diaryId;
+
+    const { theme } = useThemeContext();
 
     const url = `${apiPaths.DIARIES}/${diaryId}/weeks`;
     const currentWeek = getCurrentWeek(dueDate);
@@ -37,8 +40,10 @@ export default function WeeksScreen({ route }) {
     };
 
     return (
-        <View style={styles.container}>
-            <Text style={styles.title}>
+        <View
+            style={[styles.container, { backgroundColor: theme.colors.background }]}
+        >
+            <Text style={[styles.title, { color: theme.colors.textSecondary }]}>
                 Follow your baby's development week by week.
             </Text>
             <FlatList
@@ -72,7 +77,6 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         paddingHorizontal: SPACING.md,
-        backgroundColor: COLORS.background,
     },
     title: {
         marginBottom: SPACING.xxxl,
@@ -80,7 +84,6 @@ const styles = StyleSheet.create({
         fontSize: TYPOGRAPHY.fontSize.md,
         lineHeight: TYPOGRAPHY.lineHeight.lg,
         textAlign: "center",
-        color: COLORS.textSecondary,
     },
     listContent: {
         paddingBottom: SPACING.xl,
