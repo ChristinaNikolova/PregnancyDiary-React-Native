@@ -16,15 +16,13 @@ export const validator = {
         if (
             touched.firstName &&
             values.firstName &&
-            (
-                values.firstName.length < authModel.NAME_MIN_LEN ||
-                values.firstName.length > authModel.NAME_MAX_LEN
-            )
+            (values.firstName.length < authModel.NAME_MIN_LEN ||
+                values.firstName.length > authModel.NAME_MAX_LEN)
         ) {
             errors["firstName"] = global.REQUIRED_MIN_MAX_LEN(
                 "Firstname",
                 authModel.NAME_MIN_LEN,
-                authModel.NAME_MAX_LEN
+                authModel.NAME_MAX_LEN,
             );
         }
 
@@ -35,15 +33,13 @@ export const validator = {
         if (
             touched.lastName &&
             values.lastName &&
-            (
-                values.lastName.length < authModel.NAME_MIN_LEN ||
-                values.lastName.length > authModel.NAME_MAX_LEN
-            )
+            (values.lastName.length < authModel.NAME_MIN_LEN ||
+                values.lastName.length > authModel.NAME_MAX_LEN)
         ) {
             errors["lastName"] = global.REQUIRED_MIN_MAX_LEN(
                 "lastName",
                 authModel.NAME_MIN_LEN,
-                authModel.NAME_MAX_LEN
+                authModel.NAME_MAX_LEN,
             );
         }
 
@@ -52,7 +48,7 @@ export const validator = {
         }
 
         const emailRegex = new RegExp(
-            "^\\w+([-+.']\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*$"
+            "^\\w+([-+.']\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*$",
         );
 
         if (touched.email && values.email && !emailRegex.test(values.email)) {
@@ -66,15 +62,13 @@ export const validator = {
         if (
             touched.password &&
             values.password &&
-            (
-                values.password.length < authModel.PASSWORD_MIN_LEN ||
-                values.password.length > authModel.PASSWORD_MAX_LEN
-            )
+            (values.password.length < authModel.PASSWORD_MIN_LEN ||
+                values.password.length > authModel.PASSWORD_MAX_LEN)
         ) {
             errors["password"] = global.REQUIRED_MIN_MAX_LEN(
                 "Password",
                 authModel.PASSWORD_MIN_LEN,
-                authModel.PASSWORD_MAX_LEN
+                authModel.PASSWORD_MAX_LEN,
             );
         }
 
@@ -114,15 +108,13 @@ export const validator = {
         if (
             touched.firstName &&
             values.firstName &&
-            (
-                values.firstName.length < authModel.NAME_MIN_LEN ||
-                values.firstName.length > authModel.NAME_MAX_LEN
-            )
+            (values.firstName.length < authModel.NAME_MIN_LEN ||
+                values.firstName.length > authModel.NAME_MAX_LEN)
         ) {
             errors["firstName"] = global.REQUIRED_MIN_MAX_LEN(
                 "Firstname",
                 authModel.NAME_MIN_LEN,
-                authModel.NAME_MAX_LEN
+                authModel.NAME_MAX_LEN,
             );
         }
 
@@ -133,15 +125,13 @@ export const validator = {
         if (
             touched.lastName &&
             values.lastName &&
-            (
-                values.lastName.length < authModel.NAME_MIN_LEN ||
-                values.lastName.length > authModel.NAME_MAX_LEN
-            )
+            (values.lastName.length < authModel.NAME_MIN_LEN ||
+                values.lastName.length > authModel.NAME_MAX_LEN)
         ) {
             errors["lastName"] = global.REQUIRED_MIN_MAX_LEN(
                 "lastName",
                 authModel.NAME_MIN_LEN,
-                authModel.NAME_MAX_LEN
+                authModel.NAME_MAX_LEN,
             );
         }
         return errors;
@@ -157,15 +147,13 @@ export const validator = {
         if (
             touched.title &&
             values.title &&
-            (
-                values.title.length < diaryModel.TITLE_MIN_LEN ||
-                values.title.length > diaryModel.TITLE_MAX_LEN
-            )
+            (values.title.length < diaryModel.TITLE_MIN_LEN ||
+                values.title.length > diaryModel.TITLE_MAX_LEN)
         ) {
             errors["title"] = global.REQUIRED_MIN_MAX_LEN(
                 "Title",
                 diaryModel.TITLE_MIN_LEN,
-                diaryModel.TITLE_MAX_LEN
+                diaryModel.TITLE_MAX_LEN,
             );
         }
 
@@ -176,15 +164,13 @@ export const validator = {
         if (
             touched.description &&
             values.description &&
-            (
-                values.description.length < diaryModel.DESC_MIN_LEN ||
-                values.description.length > diaryModel.DESC_MAX_LEN
-            )
+            (values.description.length < diaryModel.DESC_MIN_LEN ||
+                values.description.length > diaryModel.DESC_MAX_LEN)
         ) {
             errors["description"] = global.REQUIRED_MIN_MAX_LEN(
                 "Description",
                 diaryModel.DESC_MIN_LEN,
-                diaryModel.DESC_MAX_LEN
+                diaryModel.DESC_MAX_LEN,
             );
         }
 
@@ -209,15 +195,13 @@ export const validator = {
         if (
             touched.name &&
             values.name &&
-            (
-                values.name.length < babyModel.NAME_MIN_LEN ||
-                values.name.length > babyModel.NAME_MAX_LEN
-            )
+            (values.name.length < babyModel.NAME_MIN_LEN ||
+                values.name.length > babyModel.NAME_MAX_LEN)
         ) {
             errors["name"] = global.REQUIRED_MIN_MAX_LEN(
                 "Name",
                 babyModel.NAME_MIN_LEN,
-                babyModel.NAME_MAX_LEN
+                babyModel.NAME_MAX_LEN,
             );
         }
 

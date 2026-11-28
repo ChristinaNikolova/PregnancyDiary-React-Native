@@ -15,6 +15,6 @@ export const auth = {
 };
 
 export const baby = {
-    WEIGHT: 'Weight should be a positive number',
-    HEIGHT: 'Height should be a positive number',
+    WEIGHT: "Weight should be a positive number",
+    HEIGHT: "Height should be a positive number",
 };

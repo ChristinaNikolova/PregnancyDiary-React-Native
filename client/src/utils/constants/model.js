@@ -18,4 +18,3 @@ export const baby = {
     HEIGHT_MIN: 0,
     WEIGHT_MIN: 0,
 };
-

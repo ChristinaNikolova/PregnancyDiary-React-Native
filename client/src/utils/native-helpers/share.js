@@ -1,4 +1,4 @@
-import { Share } from "react-native"
+import { Share } from "react-native";
 
 export const triggerShare = async (id, title) => {
     await Share.share({
@@ -6,4 +6,4 @@ export const triggerShare = async (id, title) => {
         message: title,
         url: `https://your-domain.com/articles/${id}`,
     });
-}
+};
