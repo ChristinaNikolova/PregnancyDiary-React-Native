@@ -3,7 +3,11 @@ import useFetch from "../hooks/useFetch";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useSwipeNavigation from "../hooks/useSwipeNavigation";
 import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
-import { GestureDetector } from "react-native-gesture-handler";
+import {
+    GestureDetector,
+    useNativeGesture,
+    useExclusiveGestures,
+} from "react-native-gesture-handler";
 import Icon from "../components/shared/Icon";
 import Tag from "../components/shared/Tag";
 import SwipeableMeasurements from "../components/week/SwipeableMeasurements";
@@ -23,15 +27,14 @@ export default function WeekDetailsScreen({ route }) {
     const [isChangingWeek, setIsChangingWeek] = useState(false);
 
     const url = `${apiPaths.WEEKS}/${id}`;
-    const { values: fetchedWeek, loading } = useFetch(
-        weeks ? null : url
-    );
+    const { values: fetchedWeek, loading } = useFetch(weeks ? null : url);
 
-    const {
-        weekTitles,
-        selectedWeekTitle,
-        week,
-    } = getAvailableWeeks(weeks, dueDate, weekTitle, fetchedWeek);
+    const { weekTitles, selectedWeekTitle, week } = getAvailableWeeks(
+        weeks,
+        dueDate,
+        weekTitle,
+        fetchedWeek,
+    );
 
     const handleWeekChange = (targetTitle) => {
         if (isChangingWeek || !targetTitle) return;
@@ -53,6 +56,10 @@ export default function WeekDetailsScreen({ route }) {
         onChange: handleWeekChange,
     });
 
+    // todo same for articles!!!
+    const nativeGesture = useNativeGesture({});
+    const composedGesture = useExclusiveGestures(swipeGesture, nativeGesture);
+
     const handleEdit = () => {
         triggerHaptic();
         null;
@@ -61,24 +68,19 @@ export default function WeekDetailsScreen({ route }) {
     const image = getWeekImage(week?.title);
 
     return (
-        <GestureDetector gesture={swipeGesture}>
+        <GestureDetector gesture={composedGesture}>
             <ScrollView
                 style={[styles.container, { backgroundColor: theme.colors.background }]}
                 contentContainerStyle={styles.content}
                 showsVerticalScrollIndicator={false}
             >
                 <View style={styles.hero}>
-                    <Image
-                        source={image}
-                        style={styles.image}
-                    />
+                    <Image source={image} style={styles.image} />
                     <View style={styles.weekInfo}>
                         <Text style={[styles.weekTitle, { color: theme.colors.text }]}>
                             Week {week?.title}
                         </Text>
-                        <Tag
-                            text={`${week?.trimester} trimester`}
-                        />
+                        <Tag text={`${week?.trimester} trimester`} />
                         <Text style={[styles.babySize, { color: theme.colors.text }]}>
                             Your baby is the size of {week?.babySize}
                         </Text>
@@ -107,13 +109,28 @@ export default function WeekDetailsScreen({ route }) {
                     <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
                         Baby development
                     </Text>
-                    <Text style={[styles.description, { color: theme.colors.textSecondary }]}>
+                    <Text
+                        style={[styles.description, { color: theme.colors.textSecondary }]}
+                    >
                         {week?.text}
                     </Text>
                 </View>
-                <View style={[styles.section, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }]}>
+                <View
+                    style={[
+                        styles.section,
+                        {
+                            backgroundColor: theme.colors.surface,
+                            borderColor: theme.colors.border,
+                        },
+                    ]}
+                >
                     <View style={styles.sectionHeader}>
-                        <View style={[styles.iconContainer, { backgroundColor: theme.colors.secondary }]}>
+                        <View
+                            style={[
+                                styles.iconContainer,
+                                { backgroundColor: theme.colors.secondary },
+                            ]}
+                        >
                             <Icon
                                 name="heart-outline"
                                 color={theme.colors.primary}
@@ -125,7 +142,12 @@ export default function WeekDetailsScreen({ route }) {
                             <Text style={[styles.cardTitle, { color: theme.colors.text }]}>
                                 My measurements
                             </Text>
-                            <Text style={[styles.cardSubtitle, { color: theme.colors.textSecondary }]}>
+                            <Text
+                                style={[
+                                    styles.cardSubtitle,
+                                    { color: theme.colors.textSecondary },
+                                ]}
+                            >
                                 Your measurements for this week
                             </Text>
                         </View>
@@ -135,7 +157,9 @@ export default function WeekDetailsScreen({ route }) {
                         bellySize={week?.myBellySize}
                         handlePress={handleEdit}
                     />
-                    <Text style={[styles.footerText, { color: theme.colors.textSecondary }]}>
+                    <Text
+                        style={[styles.footerText, { color: theme.colors.textSecondary }]}
+                    >
                         Every little change matters
                     </Text>
                 </View>
