@@ -30,6 +30,8 @@ export default function useForm(callback, validatorName, initialValues) {
     };
 
     const validateHandler = (fieldName) => {
+        if (!validatorName) return;
+
         const newTouched = {
             ...touched,
             [fieldName]: true,
@@ -54,6 +56,7 @@ export default function useForm(callback, validatorName, initialValues) {
 
     return {
         values,
+        setValues,
         errors,
         submitHandler,
         fieldHandler,
