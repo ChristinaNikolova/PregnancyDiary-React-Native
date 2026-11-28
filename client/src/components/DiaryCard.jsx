@@ -1,7 +1,9 @@
 import useThemeContext from "../contexts/theme/useThemeContext";
-import { Pressable, StyleSheet, Switch, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import Icon from "./shared/Icon";
+import Tag from "./shared/Tag";
+import SwitchContainer from "./SwitchContainer";
 import { BORDERS, SPACING, TYPOGRAPHY, SIZES } from "../theme";
 
 export default function DiaryCard({
@@ -22,7 +24,9 @@ export default function DiaryCard({
                     size={SIZES.iconDefault}
                     color={theme.colors.white}
                 />
-                <Text style={styles.actionText}>Edit</Text>
+                <Text style={[styles.actionText, { color: theme.colors.white }]}>
+                    Edit
+                </Text>
             </Pressable>
             <Pressable
                 style={[styles.actionButton, { backgroundColor: theme.colors.error }]}
@@ -32,11 +36,14 @@ export default function DiaryCard({
                     size={SIZES.iconDefault}
                     color={theme.colors.white}
                 />
-                <Text style={styles.actionText}>Delete</Text>
+                <Text style={[styles.actionText, { color: theme.colors.white }]}>
+                    Delete
+                </Text>
             </Pressable>
         </View>
     );
-
+    // todo creane styles
+    // todo add image
     return (
         <ReanimatedSwipeable
             renderRightActions={renderRightActions}
@@ -44,114 +51,65 @@ export default function DiaryCard({
         >
             <View
                 style={[
-                    styles.diaryCard,
+                    styles.container,
                     {
                         backgroundColor: theme.colors.surface,
                         borderColor: theme.colors.border,
                     },
                 ]}
             >
-                <View
-                    style={[
-                        styles.diaryImage,
-                        { backgroundColor: theme.colors.secondary },
-                    ]}
-                >
-                    <Icon
-                        name="heart-outline"
-                        size={SIZES.iconLarge}
-                        color={theme.colors.primary}
-                    />
-                    <Icon
-                        name="baby-outline"
-                        size={SIZES.iconDefault}
-                        color={theme.colors.primary}
-                    />
-                </View>
-
-                <View style={styles.diaryInfo}>
-                    <Text style={[styles.diaryTitle, { color: theme.colors.text }]}>
+                <Image
+                    source={require("../assets/images/welcome.png")}
+                    style={styles.image}
+                    resizeMode="cover"
+                />
+                <View style={styles.info}>
+                    <Text style={[styles.title, { color: theme.colors.text }]}>
                         {title}
                     </Text>
                     <Text
-                        style={[
-                            styles.diarySubtitle,
-                            { color: theme.colors.textSecondary },
-                        ]}
+                        style={[styles.subtitle, { color: theme.colors.textSecondary }]}
                     >
                         {subtitle}
                     </Text>
                     <Text style={[styles.dueDate, { color: theme.colors.textSecondary }]}>
                         {dueDate}
                     </Text>
-
-                    <View
-                        style={[
-                            styles.statusTag,
-                            {
-                                backgroundColor: isActive
-                                    ? theme.colors.secondary
-                                    : theme.colors.background,
-                            },
-                        ]}
-                    >
-                        <View
-                            style={[
-                                styles.statusDot,
-                                {
-                                    backgroundColor: isActive
-                                        ? theme.colors.sage
-                                        : theme.colors.textSecondary,
-                                },
-                            ]}
-                        />
-                        <Text style={[styles.statusText, { color: theme.colors.text }]}>
-                            {isActive ? "Active" : "Inactive"}
-                        </Text>
-                    </View>
+                    <Tag text={isActive ? "Active" : "Inactive"} />
                 </View>
-
-                <Switch
-                    value={isActive}
-                    trackColor={{
-                        false: theme.colors.border,
-                        true: theme.colors.primary,
-                    }}
-                    thumbColor={theme.colors.white}
-                />
+                <View style={styles.switch}>
+                    <SwitchContainer switchValue={isActive} onPress={null} />
+                </View>
             </View>
         </ReanimatedSwipeable>
     );
 }
 
 const styles = StyleSheet.create({
-    diaryCard: {
-        minHeight: 132,
+    container: {
         flexDirection: "row",
         alignItems: "center",
+        gap: SPACING.md,
+        minHeight: 132,
         padding: SPACING.md,
         borderWidth: BORDERS.width.thin,
         borderRadius: BORDERS.radius.xl,
-        gap: SPACING.md,
     },
-    diaryImage: {
-        width: 88,
-        height: 100,
-        borderRadius: BORDERS.radius.lg,
-        alignItems: "center",
-        justifyContent: "center",
-        gap: SPACING.xs,
+    image: {
+        width: "40%",
+        aspectRatio: 1,
+        borderRadius: BORDERS.radius.xl,
     },
-    diaryInfo: {
+    info: {
         flex: 1,
         alignItems: "flex-start",
         gap: SPACING.xs,
     },
-    diaryTitle: {
+    title: {
         fontFamily: TYPOGRAPHY.fontFamily.bold,
         fontSize: TYPOGRAPHY.fontSize.md,
     },
-    diarySubtitle: {
+    subtitle: {
         fontFamily: TYPOGRAPHY.fontFamily.semiBold,
         fontSize: TYPOGRAPHY.fontSize.sm,
     },
@@ -159,23 +117,8 @@ const styles = StyleSheet.create({
         fontFamily: TYPOGRAPHY.fontFamily.regular,
         fontSize: TYPOGRAPHY.fontSize.xs,
     },
-    statusTag: {
-        flexDirection: "row",
-        alignItems: "center",
-        gap: SPACING.xs,
-        paddingHorizontal: SPACING.sm,
-        paddingVertical: SPACING.xs,
-        borderRadius: BORDERS.radius.lg,
-        marginTop: SPACING.xs,
-    },
-    statusDot: {
-        width: 6,
-        height: 6,
-        borderRadius: BORDERS.radius.xs,
-    },
-    statusText: {
-        fontFamily: TYPOGRAPHY.fontFamily.semiBold,
-        fontSize: TYPOGRAPHY.fontSize.xs,
+    switch: {
+        alignSelf: "flex-start",
     },
     actions: {
         flexDirection: "row",
@@ -184,15 +127,14 @@ const styles = StyleSheet.create({
         marginLeft: SPACING.sm,
     },
     actionButton: {
-        width: 68,
         alignItems: "center",
         justifyContent: "center",
         gap: SPACING.xs,
+        width: 68,
         borderRadius: BORDERS.radius.lg,
     },
     actionText: {
         fontFamily: TYPOGRAPHY.fontFamily.semiBold,
         fontSize: TYPOGRAPHY.fontSize.xs,
-        color: "#FFFFFF",
     },
 });
