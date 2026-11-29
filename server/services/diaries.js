@@ -45,9 +45,12 @@ async function create(title, description, dueDate, gender, userId) {
 }
 
 async function all(userId) {
-  return (await Diary.find({ creator: new ObjectId(userId) })).map(
-    diaryViewModel,
-  );
+  return (
+    await Diary.find({ creator: new ObjectId(userId) }).sort({
+      isActive: -1,
+      createdAt: -1,
+    })
+  ).map(diaryViewModel);
 }
 
 async function setActiveDiary(userId, diaryId) {

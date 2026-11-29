@@ -55,8 +55,6 @@ export default function DiariesScreen({ navigation }) {
         await execute(`${url}/${id}`, httpMethods.DELETE);
         await execute(url);
     };
-    // todo sort active
-    // todo sort view newest oldest
     // todo add mode for dieary form
     return (
         <View
