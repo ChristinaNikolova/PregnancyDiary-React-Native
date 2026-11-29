@@ -55,7 +55,7 @@ export default function DiariesScreen({ navigation }) {
         await execute(`${url}/${id}`, httpMethods.DELETE);
         await execute(url);
     };
-    // todo add mode for dieary form
+
     return (
         <View
             style={[styles.container, { backgroundColor: theme.colors.background }]}
@@ -132,7 +132,9 @@ export default function DiariesScreen({ navigation }) {
             <View style={styles.button}>
                 <PrimaryButton
                     buttonText="Create New Diary"
-                    handlePress={() => navigation.navigate("DiaryForm")}
+                    handlePress={() =>
+                        navigation.navigate("DiaryForm", { mode: "create" })
+                    }
                 />
             </View>
         </View>

@@ -10,7 +10,7 @@ export default function JumboStart() {
     const { theme } = useThemeContext();
 
     const handlePress = () => {
-        navigation.navigate("DiaryForm");
+        navigation.navigate("DiaryForm", { mode: "create" });
     };
 
     return (
