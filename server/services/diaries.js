@@ -13,21 +13,25 @@ const {
 } = require("../utils/mapper/diary");
 const { weekDetailsViewModel } = require("../utils/mapper/week");
 const { errors } = require("../utils/constants/global");
-const { subTitle, text, babySize, averageBabyWeight, averageBabyHeight } = require("../utils/constants/week");
+const {
+  subTitle,
+  text,
+  babySize,
+  averageBabyWeight,
+  averageBabyHeight,
+} = require("../utils/constants/week");
 const { getById: getWeekById } = require("./weeks");
 
-async function create(
-  title,
-  description,
-  dueDate,
-  gender,
-  userId
-) {
+async function create(title, description, dueDate, gender, userId) {
   const isDateValid = isDueDateValid(dueDate);
   if (!isDateValid) {
     throw new Error(errors.INVALID_DATE);
   }
   const weeks = await getWeeks();
+  await Diary.updateMany(
+    { creator: userId, isActive: true },
+    { isActive: false },
+  );
   const diary = new Diary({
     title,
     description,
@@ -42,8 +46,25 @@ async function create(
 
 async function all(userId) {
   return (await Diary.find({ creator: new ObjectId(userId) })).map(
-    diaryViewModel
+    diaryViewModel,
   );
+}
+
+async function setActiveDiary(userId, diaryId) {
+  const creatorId = new ObjectId(userId);
+  const targetDiary = await Diary.findOne({
+    _id: diaryId,
+    creator: creatorId,
+  });
+  await Diary.updateMany(
+    {
+      creator: creatorId,
+      _id: { $ne: targetDiary._id },
+    },
+    { isActive: false },
+  );
+  await Diary.updateOne({ _id: targetDiary._id }, { isActive: true });
+  return all(userId);
 }
 
 async function getActive(userId) {
@@ -72,30 +93,24 @@ async function deleteById(id) {
 async function getById(id, hasToMap = false) {
   if (hasToMap) {
     return diaryDetailsViewModel(
-      await Diary.findById(id).populate("weeks").populate("baby")
+      await Diary.findById(id).populate("weeks").populate("baby"),
     );
   }
   return await Diary.findById(id);
 }
 
 async function getWeeksById(id) {
-  const diary = await Diary.findById(id).populate('weeks');
+  const diary = await Diary.findById(id).populate("weeks");
   return diary.weeks.map(weekDetailsViewModel);
 }
 
 async function getWeekByDiaryId(diaryId, weekTitle) {
   const diary = await Diary.findById(diaryId).populate("weeks");
   const week = diary.weeks.find((w) => w.title === weekTitle);
-  return week._id
+  return week._id;
 }
 
-async function update(
-  id,
-  title,
-  description,
-  dueDate,
-  gender
-) {
+async function update(id, title, description, dueDate, gender) {
   const isDateValid = isDueDateValid(dueDate);
   if (!isDateValid) {
     throw new Error(errors.INVALID_DATE);
@@ -137,5 +152,6 @@ module.exports = {
   getById,
   update,
   getWeeksById,
-  getWeekByDiaryId
+  getWeekByDiaryId,
+  setActiveDiary,
 };

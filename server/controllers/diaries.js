@@ -9,6 +9,7 @@ const {
   getActive,
   getWeeksById,
   getWeekByDiaryId,
+  setActiveDiary,
 } = require("../services/diaries");
 const { mapErrors } = require("../utils/parser");
 
@@ -107,6 +108,18 @@ router.put("/:id", hasUser(), async (req, res) => {
       req.body.gender,
     );
     res.json(diary);
+  } catch (error) {
+    const message = mapErrors(error);
+    res.status(400).json({ message });
+  }
+});
+
+router.put("/:id/setActive", hasUser(), async (req, res) => {
+  try {
+    const diaryId = req.params.id;
+    const userId = req.user._id;
+    const diaries = await setActiveDiary(userId, diaryId);
+    res.json(diaries);
   } catch (error) {
     const message = mapErrors(error);
     res.status(400).json({ message });

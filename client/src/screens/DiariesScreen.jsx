@@ -14,7 +14,7 @@ import { SPACING, TYPOGRAPHY } from "../theme";
 import useFetch from "../hooks/useFetch";
 import { apiPaths } from "../utils/constants/api";
 import EmptyState from "../components/shared/EmptyState";
-import { errorMessagesNoItems } from "../utils/constants/global";
+import { errorMessagesNoItems, httpMethods } from "../utils/constants/global";
 import { useState } from "react";
 import RefreshControlWrapper from "../components/shared/RefreshControlWrapper";
 import { getCurrentWeek } from "../utils/helpers/pregnancy";
@@ -25,8 +25,6 @@ export default function DiariesScreen({ navigation }) {
 
     const url = `${apiPaths.DIARIES}`;
     const { values: diaries, execute, loading } = useFetch(url);
-
-    console.log("Diaries", diaries);
 
     const handleRefresh = async () => {
         setRefreshing(true);
@@ -40,6 +38,10 @@ export default function DiariesScreen({ navigation }) {
         }
     };
 
+    const handleToggle = async (id) => {
+        await execute(`${url}/${id}/setActive`, httpMethods.PUT);
+    };
+    // todo synchronise gestures
     const handleEdit = () => {
         triggerHaptic();
         //navigation.navigate("WeekUpdate", { id: currentWeekId.current });
@@ -64,6 +66,7 @@ export default function DiariesScreen({ navigation }) {
                             subtitle={getCurrentWeek(item.dueDate)}
                             dueDate={item.dueDate}
                             isActive={item.isActive}
+                            handleToggle={handleToggle}
                             handleEdit={handleEdit}
                             handleDelete={handleDelete}
                         />

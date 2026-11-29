@@ -13,6 +13,7 @@ export default function DiaryCard({
     subtitle,
     dueDate,
     isActive = false,
+    handleToggle,
     handleEdit,
     handleDelete,
 }) {
@@ -89,7 +90,15 @@ export default function DiaryCard({
                     <Tag text={isActive ? "Active" : "Inactive"} />
                 </View>
                 <View style={styles.switch}>
-                    <SwitchContainer switchValue={isActive} onPress={null} />
+                    <Text
+                        style={[styles.switchLabel, { color: theme.colors.textSecondary }]}
+                    >
+                        {isActive ? "Current" : "Make active"}
+                    </Text>
+                    <SwitchContainer
+                        switchValue={isActive}
+                        onPress={() => handleToggle(id)}
+                    />
                 </View>
             </Pressable>
         </ReanimatedSwipeable>
@@ -132,6 +141,12 @@ const styles = StyleSheet.create({
         fontSize: TYPOGRAPHY.fontSize.xs,
     },
     switch: {
+        alignItems: "flex-start",
         alignSelf: "flex-start",
+        gap: SPACING.xs,
+    },
+    switchLabel: {
+        fontFamily: TYPOGRAPHY.fontFamily.semiBold,
+        fontSize: TYPOGRAPHY.fontSize.xs,
     },
 });
