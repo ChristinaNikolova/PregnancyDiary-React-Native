@@ -2,6 +2,7 @@ import { Alert, FlatList, StyleSheet, Text, View } from "react-native";
 import MomentCard from "../components/MomentCard";
 import EmptyState from "../components/shared/EmptyState";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
+import RefreshControlWrapper from "../components/shared/RefreshControlWrapper";
 import { useState } from "react";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
@@ -9,7 +10,6 @@ import { apiPaths } from "../utils/constants/api";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
 import { errorMessagesNoItems } from "../utils/constants/global";
 import { SPACING, TYPOGRAPHY } from "../theme";
-import RefreshControlWrapper from "../components/shared/RefreshControlWrapper";
 
 // todo sort by date asc/desc
 export default function MomentsScreen({ route }) {
@@ -51,7 +51,17 @@ export default function MomentsScreen({ route }) {
         >
             <FlatList
                 data={moments ?? []}
-                renderItem={({ item }) => <MomentCard moment={item} />}
+                renderItem={({ item }) => (
+                    <MomentCard
+                        id={item.id}
+                        title={item.title}
+                        content={item.content}
+                        date={item.date}
+                        picture={item.picture}
+                        handleEdit={handleEdit}
+                        handleDelete={handleDelete}
+                    />
+                )}
                 keyExtractor={(item) => item.id}
                 contentContainerStyle={styles.content}
                 showsVerticalScrollIndicator={false}

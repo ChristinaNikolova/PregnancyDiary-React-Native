@@ -1,10 +1,18 @@
 import { Image, StyleSheet, Text, View } from "react-native";
-import useThemeContext from "../contexts/theme/useThemeContext";
 import Icon from "./shared/Icon";
-import { BORDERS, SPACING, TYPOGRAPHY } from "../theme";
-// todo diaries list add image for dark mode
-// todo moment list add image for dark mode
-export default function MomentCard({ moment }) {
+import useThemeContext from "../contexts/theme/useThemeContext";
+import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../theme";
+// todo sort correct by date
+// todo show content alll
+export default function MomentCard({
+    id,
+    title,
+    content,
+    picture,
+    date,
+    handleEdit,
+    handleDelete,
+}) {
     const { theme } = useThemeContext();
 
     return (
@@ -18,55 +26,45 @@ export default function MomentCard({ moment }) {
             ]}
         >
             <View style={styles.imageContainer}>
-                {moment?.picture ? (
-                    <Image
-                        source={require("../assets/images/welcome.png")}
-                        style={styles.image}
-                    />
-                ) : (
-                    <View
-                        style={[
-                            styles.imagePlaceholder,
-                            { backgroundColor: theme.colors.background },
-                        ]}
-                    >
-                        <Icon
-                            name="image-outline"
-                            size={28}
-                            color={theme.colors.secondary}
-                        />
-                    </View>
-                )}
+                <Image
+                    source={
+                        picture?.url
+                            ? { uri: picture.url }
+                            : require("../assets/images/welcome.png")
+                    }
+                    style={styles.image}
+                    resizeMode="cover"
+                />
             </View>
-
             <View style={styles.content}>
                 <View style={styles.dateContainer}>
-                    <Icon name="calendar" size={16} color={theme.colors.primary} />
+                    <Icon
+                        name="calendar-outline"
+                        size={SIZES.iconMedium}
+                        color={theme.colors.primary}
+                    />
                     <Text style={[styles.date, { color: theme.colors.textSecondary }]}>
-                        {moment?.date}
+                        {date}
                     </Text>
                 </View>
-
                 <Text
                     style={[styles.title, { color: theme.colors.text }]}
                     numberOfLines={1}
                 >
-                    {moment?.title}
+                    {title}
                 </Text>
-
                 <Text
                     style={[styles.description, { color: theme.colors.textSecondary }]}
                     numberOfLines={2}
                 >
-                    {moment?.content}
+                    {content}
                 </Text>
             </View>
-
-            <Icon name="chevron-right" size={22} color={theme.colors.secondary} />
+            <Icon name="chevron-forward-outline" color={theme.colors.secondary} />
         </View>
     );
 }
-
+// todo cleanup styles
 const styles = StyleSheet.create({
     container: {
         flexDirection: "row",
@@ -86,11 +84,6 @@ const styles = StyleSheet.create({
     image: {
         width: "100%",
         height: "100%",
-    },
-    imagePlaceholder: {
-        flex: 1,
-        alignItems: "center",
-        justifyContent: "center",
     },
     content: {
         flex: 1,
@@ -112,7 +105,7 @@ const styles = StyleSheet.create({
     description: {
         fontFamily: TYPOGRAPHY.fontFamily.regular,
         fontSize: TYPOGRAPHY.fontSize.sm,
-        lineHeight: 20,
+        lineHeight: TYPOGRAPHY.lineHeight.sm,
     },
     actionsContainer: {
         flexDirection: "row",
