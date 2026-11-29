@@ -1,14 +1,4 @@
-// todo cleanyp + better naming
-function weekListViewModel(week) {
-  return {
-    id: week._id,
-    title: week.title,
-    subTitle: week.subTitle,
-    trimester: week.trimester,
-  };
-}
-
-function weekDetailsViewModel(week) {
+function weekViewModel(week) {
   return {
     id: week._id,
     title: week.title,
@@ -24,6 +14,5 @@ function weekDetailsViewModel(week) {
 }
 
 module.exports = {
-  weekListViewModel,
-  weekDetailsViewModel,
+  weekViewModel,
 };

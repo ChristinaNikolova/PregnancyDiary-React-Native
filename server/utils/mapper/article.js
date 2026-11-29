@@ -1,6 +1,5 @@
 const { formatCreatedAt } = require("../parser");
 
-// TODO Clenaup mapper folder + parser
 function articleListViewModel(article) {
   return {
     id: article._id,

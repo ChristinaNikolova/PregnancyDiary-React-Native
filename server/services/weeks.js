@@ -1,9 +1,9 @@
 const Week = require("../models/Week");
-const { weekDetailsViewModel } = require("../utils/mapper/week");
+const { weekViewModel } = require("../utils/mapper/week");
 
 async function getById(id, hasToMap = false) {
   if (hasToMap) {
-    return weekDetailsViewModel(await Week.findById(id));
+    return weekViewModel(await Week.findById(id));
   }
   return await Week.findById(id);
 }
