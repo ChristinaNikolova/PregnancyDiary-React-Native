@@ -17,6 +17,7 @@ import EmptyState from "../components/shared/EmptyState";
 import { errorMessagesNoItems } from "../utils/constants/global";
 import { useState } from "react";
 import RefreshControlWrapper from "../components/shared/RefreshControlWrapper";
+import { getCurrentWeek } from "../utils/helpers/pregnancy";
 
 export default function DiariesScreen({ navigation }) {
     const { theme } = useThemeContext();
@@ -60,7 +61,7 @@ export default function DiariesScreen({ navigation }) {
                         <DiaryCard
                             id={item.id}
                             title={item.title}
-                            subtitle="Week 24"
+                            subtitle={getCurrentWeek(item.dueDate)}
                             dueDate={item.dueDate}
                             isActive={item.isActive}
                             handleEdit={handleEdit}

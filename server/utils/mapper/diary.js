@@ -20,6 +20,7 @@ function diaryViewModel(diary) {
     description: diary.description,
     dueDate: diary.dueDate,
     gender: diary.gender,
+    isActive: diary.isActive,
   };
 }
 

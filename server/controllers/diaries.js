@@ -8,7 +8,7 @@ const {
   update,
   getActive,
   getWeeksById,
-  getWeekByDiaryId
+  getWeekByDiaryId,
 } = require("../services/diaries");
 const { mapErrors } = require("../utils/parser");
 
@@ -20,7 +20,7 @@ router.post("/", hasUser(), async (req, res) => {
       req.body.description,
       req.body.dueDate,
       req.body.gender,
-      userId
+      userId,
     );
     res.json(diary);
   } catch (error) {
@@ -104,7 +104,7 @@ router.put("/:id", hasUser(), async (req, res) => {
       req.body.title,
       req.body.description,
       req.body.dueDate,
-      req.body.gender
+      req.body.gender,
     );
     res.json(diary);
   } catch (error) {

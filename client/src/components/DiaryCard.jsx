@@ -63,7 +63,7 @@ export default function DiaryCard({
                     <Text
                         style={[styles.subtitle, { color: theme.colors.textSecondary }]}
                     >
-                        {subtitle}
+                        Week {subtitle}
                     </Text>
                     <Text style={[styles.dueDate, { color: theme.colors.textSecondary }]}>
                         {dueDate}
