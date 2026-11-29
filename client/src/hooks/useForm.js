@@ -49,8 +49,10 @@ export default function useForm(callback, validatorName, initialValues) {
 
     const disabledForm = () => {
         return (
-            Object.values(values).some((x) => typeof x === "string" && !x) ||
-            Object.keys(errors).length > 0
+            Object.values(values).some(
+                (value) =>
+                    value == null || (typeof value === "string" && !value.trim()),
+            ) || Object.keys(errors).length > 0
         );
     };
 
