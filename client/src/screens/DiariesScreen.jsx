@@ -1,4 +1,5 @@
 import {
+    ActivityIndicator,
     Alert,
     FlatList,
     RefreshControl,
@@ -111,9 +112,13 @@ export default function DiariesScreen({ navigation }) {
                     </>
                 }
                 ListEmptyComponent={
-                    !loading ? (
+                    loading ? (
+                        <View style={styles.loading}>
+                            <ActivityIndicator size="large" color={theme.colors.primary} />
+                        </View>
+                    ) : (
                         <EmptyState text={errorMessagesNoItems.NO_DIARIES} />
-                    ) : null
+                    )
                 }
             />
             <View style={styles.button}>
@@ -172,5 +177,10 @@ const styles = StyleSheet.create({
     },
     button: {
         marginBottom: SPACING.xxxl,
+    },
+    loading: {
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
     },
 });
