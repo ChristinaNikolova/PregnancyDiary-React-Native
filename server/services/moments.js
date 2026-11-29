@@ -1,14 +1,49 @@
 const Moment = require("../models/Moment");
+const Picture = require("../models/Picture");
+const Diary = require("../models/Diary");
+const { momentViewModel } = require("../utils/mapper/moment");
+const { deleteImage } = require("../utils/helpers/cloudinary");
+const { errors } = require("../utils/constants/global");
 
-async function create(date, title, content) {
+async function create(userId, title, content, date) {
   const moment = new Moment({
-    date,
     title,
+    date,
     content,
   });
-  return await moment.save();
+  const result = await moment.save();
+  const diary = await Diary.findOne({
+    creator: userId,
+    isActive: true,
+  });
+  diary.moments.push(result._id);
+  await diary.save();
+  return { ...result.toObject(), diaryId: diary._id };
 }
 
+async function updatePicture(id, url, publicId) {
+  const moment = await getById(id);
+  await moment.populate("picture");
+  const oldPicture = moment.picture;
+  const picture = new Picture({
+    url,
+    publicId,
+  });
+  const result = await picture.save();
+  moment.picture = result._id;
+  await moment.save();
+  await moment.populate("picture");
+  if (oldPicture) {
+    try {
+      await deleteImage(oldPicture.publicId);
+      await Picture.findByIdAndDelete(oldPicture._id);
+    } catch (error) {
+      console.error(errors.NO_PICTURE, error);
+    }
+  }
+  return momentViewModel(moment);
+}
+// todo delete picture
 async function deleteById(id) {
   return Moment.findByIdAndDelete(id);
 }
@@ -16,7 +51,7 @@ async function deleteById(id) {
 async function getById(id) {
   return await Moment.findById(id);
 }
-
+// todo delete picture + check if correct
 async function update(id, date, title, content) {
   const moment = await getById(id);
   moment.date = date;
@@ -31,4 +66,5 @@ module.exports = {
   deleteById,
   getById,
   update,
+  updatePicture,
 };

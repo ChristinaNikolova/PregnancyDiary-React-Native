@@ -20,7 +20,7 @@ import { SPACING } from "../theme";
 export default function MomentFormScreen({ route, navigation }) {
     const { theme } = useThemeContext();
 
-    const { mode, diaryId, moment = {} } = route.params ?? {};
+    const { mode, moment = {} } = route.params ?? {};
     const isEditMode = mode === "update";
 
     const { execute, loading, serverError } = useFetch();
@@ -45,16 +45,11 @@ export default function MomentFormScreen({ route, navigation }) {
     async function handleSubmit(data) {
         try {
             const { title, content, date } = data;
-            const momentData = {
-                title,
-                content,
-                date,
-            };
 
             const result = await execute(
                 isEditMode ? `${apiPaths.MOMENTS}/${moment.id}` : apiPaths.MOMENTS,
                 isEditMode ? httpMethods.PUT : httpMethods.POST,
-                isEditMode ? { ...momentData } : { diaryId, ...momentData },
+                { title, content, date },
             );
 
             if (result && picture) {
@@ -73,9 +68,15 @@ export default function MomentFormScreen({ route, navigation }) {
                 );
             }
 
-            // todo popto, navigate???
-            navigation.navigate("Moments", {
-                diaryId,
+            navigation.getParent().reset({
+                index: 1,
+                routes: [
+                    { name: "MainNavigator" },
+                    {
+                        name: "Moments",
+                        params: { diaryId: result.diaryId },
+                    },
+                ],
             });
         } catch (err) {
             console.error(err.response?.data || err.message);
