@@ -1,23 +1,17 @@
-import {
-    ActivityIndicator,
-    Alert,
-    FlatList,
-    StyleSheet,
-    Text,
-    View,
-} from "react-native";
+import { Alert, FlatList, StyleSheet, Text, View } from "react-native";
 import DiaryCard from "../components/DiaryCard";
 import PrimaryButton from "../components/shared/PrimaryButton";
-import useThemeContext from "../contexts/theme/useThemeContext";
-import { triggerHaptic } from "../utils/native-helpers/haptics";
-import { SPACING, TYPOGRAPHY } from "../theme";
-import useFetch from "../hooks/useFetch";
-import { apiPaths } from "../utils/constants/api";
 import EmptyState from "../components/shared/EmptyState";
-import { errorMessagesNoItems, httpMethods } from "../utils/constants/global";
-import { useState } from "react";
+import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import RefreshControlWrapper from "../components/shared/RefreshControlWrapper";
+import useThemeContext from "../contexts/theme/useThemeContext";
+import { useState } from "react";
+import useFetch from "../hooks/useFetch";
+import { triggerHaptic } from "../utils/native-helpers/haptics";
+import { apiPaths } from "../utils/constants/api";
+import { errorMessagesNoItems, httpMethods } from "../utils/constants/global";
 import { getCurrentWeek } from "../utils/helpers/pregnancy";
+import { SPACING, TYPOGRAPHY } from "../theme";
 
 export default function DiariesScreen({ navigation }) {
     const { theme } = useThemeContext();
@@ -121,9 +115,7 @@ export default function DiariesScreen({ navigation }) {
                 }
                 ListEmptyComponent={
                     loading ? (
-                        <View style={styles.loading}>
-                            <ActivityIndicator size="large" color={theme.colors.primary} />
-                        </View>
+                        <ListActivityIndicator />
                     ) : (
                         <EmptyState text={errorMessagesNoItems.NO_DIARIES} />
                     )
@@ -187,10 +179,5 @@ const styles = StyleSheet.create({
     },
     button: {
         marginBottom: SPACING.xxxl,
-    },
-    loading: {
-        flex: 1,
-        alignItems: "center",
-        justifyContent: "center",
     },
 });

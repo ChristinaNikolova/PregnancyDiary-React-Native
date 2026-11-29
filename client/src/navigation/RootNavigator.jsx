@@ -17,8 +17,7 @@ const Stack = createStackNavigator();
 
 // TODO reuse Routes contanst
 // todo server diesre....
-// todo memories
-// todo extract navigators for baby, week, diary?
+// todo extract navigators for baby, week, moments, diary?
 export default function RootNavigator() {
     const { theme } = useThemeContext();
     const { isAuthenticated, isLoaded } = useAuthContext();

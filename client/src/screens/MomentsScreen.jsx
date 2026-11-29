@@ -1,10 +1,29 @@
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import MomentCard from "../components/MomentCard";
+import EmptyState from "../components/shared/EmptyState";
+import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import useThemeContext from "../contexts/theme/useThemeContext";
+import useFetch from "../hooks/useFetch";
+import { apiPaths } from "../utils/constants/api";
+import { triggerHaptic } from "../utils/native-helpers/haptics";
+import { errorMessagesNoItems } from "../utils/constants/global";
 import { SPACING, TYPOGRAPHY } from "../theme";
 
+// todo pull to refresh
 export default function MomentsScreen() {
     const { theme } = useThemeContext();
+
+    const { values: moments, execute, loading } = useFetch(`${apiPaths.MOMENTS}`);
+
+    const handleEdit = (id) => {
+        triggerHaptic();
+        console.log(id);
+    };
+
+    const handleDelete = async (id) => {
+        triggerHaptic();
+        console.log(id);
+    };
 
     return (
         <View
@@ -19,11 +38,18 @@ export default function MomentsScreen() {
                 </Text>
             </View>
             <FlatList
-                data={[]}
+                data={moments ?? []}
                 renderItem={({ item }) => <MomentCard moment={item} />}
                 keyExtractor={(item) => item.id}
                 contentContainerStyle={styles.list}
                 showsVerticalScrollIndicator={false}
+                ListEmptyComponent={
+                    loading ? (
+                        <ListActivityIndicator />
+                    ) : (
+                        <EmptyState text={errorMessagesNoItems.NO_MOMENTS} />
+                    )
+                }
             />
         </View>
     );

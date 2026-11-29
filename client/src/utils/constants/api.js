@@ -8,4 +8,5 @@ export const apiPaths = {
     BABIES: `${BASE_URL}/babies`,
     USERS: `${BASE_URL}/users`,
     WEEKS: `${BASE_URL}/weeks`,
+    MOMENTS: `${BASE_URL}/moments`,
 };
