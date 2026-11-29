@@ -77,17 +77,24 @@ async function getActive(userId) {
 
 async function deleteById(id) {
   const diary = await getById(id);
-  diary.weeks.forEach(async (weekId) => {
-    const week = await getWeekById(weekId);
-    week.moments.forEach(async (momentId) => {
-      await Moment.findByIdAndDelete(momentId);
-    });
-    await Week.findByIdAndDelete(weekId);
-  });
+  await Promise.all([
+    ...diary.weeks.map((weekId) => Week.findByIdAndDelete(weekId)),
+    ...diary.moments.map((momentId) => Moment.findByIdAndDelete(momentId)),
+  ]);
   if (diary.isBabyBorn) {
     await Baby.findByIdAndDelete(diary.baby);
   }
-  return Diary.findByIdAndDelete(id);
+  await Diary.findByIdAndDelete(id);
+  if (diary.isActive) {
+    const nextDiary = await Diary.findOne({
+      creator: diary.creator,
+      _id: { $ne: diary._id },
+    }).sort({ createdAt: -1 });
+    if (nextDiary) {
+      nextDiary.isActive = true;
+      await nextDiary.save();
+    }
+  }
 }
 
 async function getById(id, hasToMap = false) {

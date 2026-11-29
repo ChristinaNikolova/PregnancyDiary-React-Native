@@ -63,6 +63,11 @@ const diarySchema = new Schema({
     ref: "Week",
     default: [],
   },
+  moments: {
+    type: [ObjectId],
+    ref: "Moment",
+    default: [],
+  },
 });
 
 const Diary = model("Diary", diarySchema);

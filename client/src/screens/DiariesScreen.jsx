@@ -47,9 +47,10 @@ export default function DiariesScreen({ navigation }) {
         //navigation.navigate("WeekUpdate", { id: currentWeekId.current });
     };
 
-    const handleDelete = () => {
+    const handleDelete = async (id) => {
         triggerHaptic();
-        // navigation.navigate("WeekUpdate", { id: currentWeekId.current });
+        await execute(`${url}/${id}`, httpMethods.DELETE);
+        await execute(url);
     };
 
     return (

@@ -30,7 +30,7 @@ export default function DiaryCard({
             <SwipeableAction
                 iconName="trash-outline"
                 progress={progress}
-                handlePress={handleDelete}
+                handlePress={() => handleDelete(id)}
             />
         </>
     );
