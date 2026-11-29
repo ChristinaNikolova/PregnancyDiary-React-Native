@@ -50,7 +50,7 @@ export default function WeeksScreen({ route }) {
                 refreshControl={
                     <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
                 }
-                data={weeks || []}
+                data={weeks ?? []}
                 renderItem={({ item }) => {
                     const status = isUpcoming(item.title, currentWeek);
                     return (

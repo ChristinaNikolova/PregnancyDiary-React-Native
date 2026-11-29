@@ -36,5 +36,6 @@ export const errorMessages = {
 };
 
 export const errorMessagesNoItems = {
-    NO_ARTICLES: "No articles founde",
+    NO_ARTICLES: "No articles found",
+    NO_DIARIES: "No diaries found",
 };

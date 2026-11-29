@@ -1,12 +1,20 @@
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 import DiaryCard from "../components/DiaryCard";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
 import { SPACING, TYPOGRAPHY } from "../theme";
+import useFetch from "../hooks/useFetch";
+import { apiPaths } from "../utils/constants/api";
+import EmptyState from "../components/shared/EmptyState";
+import { errorMessagesNoItems } from "../utils/constants/global";
 // todo pull to refresh
-export default function DiariesScreen() {
+export default function DiariesScreen({ navigation }) {
     const { theme } = useThemeContext();
+
+    const { values: diaries, execute, loading } = useFetch(`${apiPaths.DIARIES}`);
+
+    console.log("Diaries");
 
     const handleEdit = () => {
         triggerHaptic();
@@ -19,71 +27,68 @@ export default function DiariesScreen() {
     };
 
     return (
-        <ScrollView
-            style={[styles.container, { backgroundColor: theme.colors.background }]}
+        <FlatList
+            data={diaries ?? []}
+            renderItem={({ item }) => {
+                return (
+                    <DiaryCard
+                        id={item.id}
+                        title={item.title}
+                        subtitle="Week 24"
+                        dueDate={item.dueDate}
+                        isActive={item.isActive}
+                        handleEdit={handleEdit}
+                        handleDelete={handleDelete}
+                    />
+                );
+            }}
+            keyExtractor={(item) => item.id}
             contentContainerStyle={styles.content}
+            style={{ backgroundColor: theme.colors.background }}
             showsVerticalScrollIndicator={false}
-        >
-            <View style={styles.header}>
-                <View style={styles.headerText}>
-                    <Text style={[styles.title, { color: theme.colors.text }]}>
-                        My Diaries
-                    </Text>
-                    <Text
-                        style={[styles.subtitle, { color: theme.colors.textSecondary }]}
-                    >
-                        Your pregnancy journeys
-                    </Text>
+            ListHeaderComponent={
+                <>
+                    <View style={styles.header}>
+                        <View style={styles.headerText}>
+                            <Text style={[styles.title, { color: theme.colors.text }]}>
+                                My Diaries
+                            </Text>
+                            <Text
+                                style={[styles.subtitle, { color: theme.colors.textSecondary }]}
+                            >
+                                Your pregnancy journeys
+                            </Text>
+                        </View>
+                    </View>
+                    <View style={styles.sectionHeader}>
+                        <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
+                            All diaries
+                        </Text>
+                        <Text
+                            style={[styles.diaryCount, { color: theme.colors.textSecondary }]}
+                        >
+                            {diaries?.length} diaries
+                        </Text>
+                    </View>
+                </>
+            }
+            ListEmptyComponent={<EmptyState text={errorMessagesNoItems.NO_DIARIES} />}
+            ListFooterComponent={
+                <View style={styles.button}>
+                    <PrimaryButton
+                        buttonText="Create New Diary"
+                        handlePress={() => navigation.navigate("CreateDiary")}
+                    />
                 </View>
-            </View>
-            <View style={styles.sectionHeader}>
-                <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
-                    All diaries
-                </Text>
-                <Text
-                    style={[styles.diaryCount, { color: theme.colors.textSecondary }]}
-                >
-                    3 diaries
-                </Text>
-            </View>
-            <View style={styles.diariesList}>
-                <DiaryCard
-                    id="1"
-                    title="Pregnancy Diary"
-                    subtitle="Week 24"
-                    dueDate="Due date: 15 Mar 2027"
-                    isActive
-                    handleEdit={handleEdit}
-                    handleDelete={handleDelete}
-                />
-                <DiaryCard
-                    id="2"
-                    title="Pregnancy Diary"
-                    subtitle="Week 12"
-                    dueDate="Due date: 28 Jun 2027"
-                    handleEdit={handleEdit}
-                    handleDelete={handleDelete}
-                />
-                <DiaryCard
-                    id="3"
-                    title="Pregnancy Diary"
-                    subtitle="Week 8"
-                    dueDate="Due date: 10 Aug 2027"
-                    handleEdit={handleEdit}
-                    handleDelete={handleDelete}
-                />
-            </View>
-            <PrimaryButton buttonText="Create New Diary" />
-        </ScrollView>
+            }
+        />
     );
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-    },
     content: {
         flexGrow: 1,
+        gap: SPACING.md,
         padding: SPACING.md,
         paddingBottom: SPACING.xxl,
     },
@@ -121,8 +126,7 @@ const styles = StyleSheet.create({
         fontFamily: TYPOGRAPHY.fontFamily.regular,
         fontSize: TYPOGRAPHY.fontSize.xs,
     },
-    diariesList: {
-        gap: SPACING.md,
+    button: {
         marginBottom: SPACING.xxxl,
     },
 });

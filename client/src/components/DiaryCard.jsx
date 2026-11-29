@@ -8,6 +8,7 @@ import useSwipeable from "../hooks/useSwipeable";
 import { BORDERS, SPACING, TYPOGRAPHY } from "../theme";
 
 export default function DiaryCard({
+    id,
     title,
     subtitle,
     dueDate,
