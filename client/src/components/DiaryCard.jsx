@@ -13,6 +13,7 @@ export default function DiaryCard({
     title,
     subtitle,
     dueDate,
+    gender,
     isActive = false,
     description,
     handleToggle,
@@ -90,6 +91,11 @@ export default function DiaryCard({
                             style={[styles.dueDate, { color: theme.colors.textSecondary }]}
                         >
                             {dueDate}
+                        </Text>
+                        <Text
+                            style={[styles.gender, { color: theme.colors.textSecondary }]}
+                        >
+                            {gender}
                         </Text>
                         <Tag text={isActive ? "Active" : "Inactive"} />
                     </View>
@@ -179,6 +185,11 @@ const styles = StyleSheet.create({
     dueDate: {
         fontFamily: TYPOGRAPHY.fontFamily.regular,
         fontSize: TYPOGRAPHY.fontSize.xs,
+    },
+    gender: {
+        fontFamily: TYPOGRAPHY.fontFamily.regular,
+        fontSize: TYPOGRAPHY.fontSize.xs,
+        textTransform: "capitalize"
     },
     switch: {
         alignItems: "flex-start",

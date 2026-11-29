@@ -71,6 +71,7 @@ export default function DiariesScreen({ navigation }) {
                             title={item.title}
                             subtitle={getCurrentWeek(item.dueDate)}
                             dueDate={item.dueDate}
+                            gender={item.gender}
                             isActive={item.isActive}
                             description={item.description}
                             handleToggle={handleToggle}
