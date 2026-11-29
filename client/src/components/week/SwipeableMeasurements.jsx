@@ -1,10 +1,10 @@
-import useThemeContext from "../../contexts/theme/useThemeContext";
 import { StyleSheet, View } from "react-native";
 import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import SingleMeasurement from "./SingleMeasurement";
-import { BORDERS, SPACING } from "../../theme";
 import SwipeableAction from "../shared/SwipeableAction";
+import useThemeContext from "../../contexts/theme/useThemeContext";
 import useSwipeable from "../../hooks/useSwipeable";
+import { BORDERS, SPACING } from "../../theme";
 
 export default function SwipeableMeasurements({
     weight,
@@ -15,7 +15,11 @@ export default function SwipeableMeasurements({
     const swipeProps = useSwipeable();
 
     const renderRightActions = (progress) => (
-        <SwipeableAction progress={progress} handlePress={handlePress} />
+        <SwipeableAction
+            iconName="pencil"
+            progress={progress}
+            handlePress={handlePress}
+        />
     );
 
     return (

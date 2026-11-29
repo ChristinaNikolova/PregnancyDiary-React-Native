@@ -1,11 +1,22 @@
-import useThemeContext from "../contexts/theme/useThemeContext";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import DiaryCard from "../components/DiaryCard";
 import PrimaryButton from "../components/shared/PrimaryButton";
+import useThemeContext from "../contexts/theme/useThemeContext";
+import { triggerHaptic } from "../utils/native-helpers/haptics";
 import { SPACING, TYPOGRAPHY } from "../theme";
 // todo pull to refresh
 export default function DiariesScreen() {
     const { theme } = useThemeContext();
+
+    const handleEdit = () => {
+        triggerHaptic();
+        //navigation.navigate("WeekUpdate", { id: currentWeekId.current });
+    };
+
+    const handleDelete = () => {
+        triggerHaptic();
+        // navigation.navigate("WeekUpdate", { id: currentWeekId.current });
+    };
 
     return (
         <ScrollView
@@ -42,18 +53,24 @@ export default function DiariesScreen() {
                     subtitle="Week 24"
                     dueDate="Due date: 15 Mar 2027"
                     isActive
+                    handleEdit={handleEdit}
+                    handleDelete={handleDelete}
                 />
                 <DiaryCard
                     id="2"
                     title="Pregnancy Diary"
                     subtitle="Week 12"
                     dueDate="Due date: 28 Jun 2027"
+                    handleEdit={handleEdit}
+                    handleDelete={handleDelete}
                 />
                 <DiaryCard
                     id="3"
                     title="Pregnancy Diary"
                     subtitle="Week 8"
                     dueDate="Due date: 10 Aug 2027"
+                    handleEdit={handleEdit}
+                    handleDelete={handleDelete}
                 />
             </View>
             <PrimaryButton buttonText="Create New Diary" />

@@ -22,7 +22,7 @@ function ArticleCard({ id, title, picture, articleIds }) {
     return (
         <Pressable
             style={({ pressed }) => [
-                styles.screen,
+                styles.container,
                 { borderBottomColor: theme.colors.border },
                 pressed && { opacity: EFFECTS.opacity },
             ]}
@@ -41,7 +41,7 @@ function ArticleCard({ id, title, picture, articleIds }) {
 export default memo(ArticleCard);
 
 const styles = StyleSheet.create({
-    screen: {
+    container: {
         flexDirection: "row",
         alignItems: "center",
         gap: 16,

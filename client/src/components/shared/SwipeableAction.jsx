@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle } from "react-native-reanimated";
 import Icon from "./Icon";
 import { BORDERS, SIZES, SPACING } from "../../theme";
 
-export default function SwipeableAction({ progress, handlePress }) {
+export default function SwipeableAction({ iconName, progress, handlePress }) {
     const { theme } = useThemeContext();
 
     const animatedStyle = useAnimatedStyle(() => ({
@@ -16,12 +16,17 @@ export default function SwipeableAction({ progress, handlePress }) {
             style={[
                 styles.container,
                 animatedStyle,
-                { backgroundColor: theme.colors.primary },
+                {
+                    backgroundColor:
+                        iconName === "trash-outline"
+                            ? theme.colors.error
+                            : theme.colors.accent,
+                },
             ]}
         >
             <Pressable style={styles.content} onPress={handlePress}>
                 <Icon
-                    name="pencil"
+                    name={iconName}
                     color={theme.colors.white}
                     size={SIZES.iconDefault}
                 />

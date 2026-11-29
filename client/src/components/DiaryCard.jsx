@@ -1,62 +1,54 @@
-import useThemeContext from "../contexts/theme/useThemeContext";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
-import Icon from "./shared/Icon";
 import Tag from "./shared/Tag";
+import SwipeableAction from "./shared/SwipeableAction";
 import SwitchContainer from "./SwitchContainer";
-import { BORDERS, SPACING, TYPOGRAPHY, SIZES } from "../theme";
+import useThemeContext from "../contexts/theme/useThemeContext";
+import useSwipeable from "../hooks/useSwipeable";
+import { BORDERS, SPACING, TYPOGRAPHY } from "../theme";
 
 export default function DiaryCard({
     title,
     subtitle,
     dueDate,
     isActive = false,
+    handleEdit,
+    handleDelete,
 }) {
     const { theme } = useThemeContext();
+    const swipeProps = useSwipeable();
 
-    const renderRightActions = () => (
-        <View style={styles.actions}>
-            <Pressable
-                style={[styles.actionButton, { backgroundColor: theme.colors.accent }]}
-            >
-                <Icon
-                    name="create-outline"
-                    size={SIZES.iconDefault}
-                    color={theme.colors.white}
-                />
-                <Text style={[styles.actionText, { color: theme.colors.white }]}>
-                    Edit
-                </Text>
-            </Pressable>
-            <Pressable
-                style={[styles.actionButton, { backgroundColor: theme.colors.error }]}
-            >
-                <Icon
-                    name="trash-outline"
-                    size={SIZES.iconDefault}
-                    color={theme.colors.white}
-                />
-                <Text style={[styles.actionText, { color: theme.colors.white }]}>
-                    Delete
-                </Text>
-            </Pressable>
-        </View>
+    const renderRightActions = (progress) => (
+        <>
+            <SwipeableAction
+                iconName="pencil"
+                progress={progress}
+                handlePress={handleEdit}
+            />
+            <SwipeableAction
+                iconName="trash-outline"
+                progress={progress}
+                handlePress={handleDelete}
+            />
+        </>
     );
     // todo creane styles
-    // todo add image
     return (
         <ReanimatedSwipeable
             renderRightActions={renderRightActions}
-            overshootRight={false}
+            {...swipeProps}
         >
-            <View
-                style={[
+            <Pressable
+                style={({ pressed }) => [
                     styles.container,
                     {
-                        backgroundColor: theme.colors.surface,
+                        backgroundColor: pressed
+                            ? theme.colors.secondary
+                            : theme.colors.surface,
                         borderColor: theme.colors.border,
                     },
                 ]}
+                onPress={null}
             >
                 <Image
                     source={require("../assets/images/welcome.png")}
@@ -80,7 +72,7 @@ export default function DiaryCard({
                 <View style={styles.switch}>
                     <SwitchContainer switchValue={isActive} onPress={null} />
                 </View>
-            </View>
+            </Pressable>
         </ReanimatedSwipeable>
     );
 }
@@ -119,22 +111,5 @@ const styles = StyleSheet.create({
     },
     switch: {
         alignSelf: "flex-start",
-    },
-    actions: {
-        flexDirection: "row",
-        alignItems: "stretch",
-        gap: SPACING.xs,
-        marginLeft: SPACING.sm,
-    },
-    actionButton: {
-        alignItems: "center",
-        justifyContent: "center",
-        gap: SPACING.xs,
-        width: 68,
-        borderRadius: BORDERS.radius.lg,
-    },
-    actionText: {
-        fontFamily: TYPOGRAPHY.fontFamily.semiBold,
-        fontSize: TYPOGRAPHY.fontSize.xs,
     },
 });
