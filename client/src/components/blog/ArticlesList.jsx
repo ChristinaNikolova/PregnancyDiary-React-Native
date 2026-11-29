@@ -5,6 +5,7 @@ import ArticleCard from "./ArticleCard";
 import EmptyState from "../shared/EmptyState";
 import useAuthContext from "../../contexts/auth/useAuthContext";
 import useFetch from "../../hooks/useFetch";
+import useThemeContext from "../../contexts/theme/useThemeContext";
 import {
     errorMessagesNoItems,
     httpMethods,
@@ -23,6 +24,8 @@ export default function ArticlesList({
     limit = null,
     scrollEnabled = true,
 }) {
+    const { theme } = useThemeContext();
+
     const [refreshing, setRefreshing] = useState(false);
     const isFirstFocus = useRef(true);
 
