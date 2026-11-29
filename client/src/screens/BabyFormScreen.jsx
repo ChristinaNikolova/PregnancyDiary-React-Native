@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigation, useRoute } from "@react-navigation/native";
 import useFetch from "../hooks/useFetch";
 import useForm from "../hooks/useForm";
 import usePhotoPicker from "../hooks/usePhotoPicker";
@@ -18,11 +17,8 @@ import { babyGenderOptions, httpMethods } from "../utils/constants/global";
 import { apiPaths } from "../utils/constants/api";
 import { SPACING } from "../theme";
 
-export default function BabyFormScreen() {
+export default function BabyFormScreen({ navigation, route }) {
     const { theme } = useThemeContext();
-
-    const navigation = useNavigation();
-    const route = useRoute();
 
     const { mode, diaryId, baby = {} } = route.params ?? {};
     const isEditMode = mode === "update";
@@ -71,7 +67,6 @@ export default function BabyFormScreen() {
                 height,
             };
 
-            // todo check ... for create and edit
             const result = await execute(
                 isEditMode ? `${apiPaths.BABIES}/${baby.id}` : apiPaths.BABIES,
                 isEditMode ? httpMethods.PUT : httpMethods.POST,
@@ -109,11 +104,11 @@ export default function BabyFormScreen() {
     return (
         <FormWrapper>
             <FormHeaderContainer
-                title={!isEditMode ? "Create Baby Profile" : "Update Baby Profile"}
+                title={isEditMode ? "Update Baby Profile" : "Create Baby Profile"}
                 subTitle={
-                    !isEditMode
-                        ? "Add your little one's details to your diary."
-                        : "Keep your baby's details up to date."
+                    isEditMode
+                        ? "Keep your baby's details up to date."
+                        : "Add your little one's details to your diary."
                 }
             />
             {serverError ? <ServerError error={serverError} /> : null}
