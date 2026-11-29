@@ -98,16 +98,17 @@ router.delete("/:id", hasUser(), async (req, res) => {
   }
 });
 
-router.get("/:id", hasUser(), async (req, res) => {
-  try {
-    const id = req.params.id;
-    const diary = await getById(id, true);
-    res.json(diary);
-  } catch (error) {
-    const message = mapErrors(error);
-    res.status(400).json({ message });
-  }
-});
+// todo test this
+// router.get("/:id", hasUser(), async (req, res) => {
+//   try {
+//     const id = req.params.id;
+//     const diary = await getById(id, true);
+//     res.json(diary);
+//   } catch (error) {
+//     const message = mapErrors(error);
+//     res.status(400).json({ message });
+//   }
+// });
 
 router.put("/:id", hasUser(), async (req, res) => {
   try {

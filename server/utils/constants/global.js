@@ -2,10 +2,6 @@ const important = {
   SECRET: process.env.JWT_SECRET,
 };
 
-const emails = {
-  ADMIN: "admin@pregnancy-diary.com",
-};
-
 const messages = {
   REST_STARTED: "REST service started",
   REST_OPERATED: "REST service operational",
@@ -40,7 +36,6 @@ const date = {
 
 module.exports = {
   important,
-  emails,
   messages,
   errors,
   date,

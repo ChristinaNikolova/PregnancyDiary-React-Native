@@ -1,16 +1,4 @@
-const { emails, errors } = require("../utils/constants/global");
-const { mapErrors } = require("../utils/parser");
-
-function isAdmin() {
-  return (req, res, next) => {
-    if (req.user && req.user.email === emails.ADMIN) {
-      next();
-    } else {
-      const message = mapErrors({ message: errors.NOT_LOGGED_IN });
-      res.status(401).json({ message });
-    }
-  };
-}
+const { errors } = require("../utils/constants/global");
 
 function hasUser() {
   return (req, res, next) => {

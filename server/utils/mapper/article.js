@@ -1,6 +1,6 @@
 const { formatCreatedAt } = require("../parser");
 
-// TODO Clenaup
+// TODO Clenaup mapper folder + parser
 function articleListViewModel(article) {
   return {
     id: article._id,
@@ -8,15 +8,6 @@ function articleListViewModel(article) {
     picture: article.picture,
     categoryId: article.category._id,
     likes: article.likes,
-  };
-}
-
-function articleAdminViewModel(article) {
-  return {
-    id: article._id,
-    title: article.title,
-    category: article.category.name,
-    likes: article.likes.length,
   };
 }
 
@@ -52,6 +43,5 @@ function splitContentIntoArray(content) {
 
 module.exports = {
   articleListViewModel,
-  articleAdminViewModel,
   articleDetailsViewModel,
 };

@@ -1,6 +1,5 @@
 const Moment = require("../models/Moment");
 
-// todo check if week cleanup correctly
 async function create(date, title, content) {
   const moment = new Moment({
     date,
