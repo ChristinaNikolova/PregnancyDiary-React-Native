@@ -1,4 +1,11 @@
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import {
+    Alert,
+    FlatList,
+    RefreshControl,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 import DiaryCard from "../components/DiaryCard";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import useThemeContext from "../contexts/theme/useThemeContext";
@@ -8,13 +15,28 @@ import useFetch from "../hooks/useFetch";
 import { apiPaths } from "../utils/constants/api";
 import EmptyState from "../components/shared/EmptyState";
 import { errorMessagesNoItems } from "../utils/constants/global";
-// todo pull to refresh
+import { useState } from "react";
+// todo refresh contorl colors
 export default function DiariesScreen({ navigation }) {
     const { theme } = useThemeContext();
+    const [refreshing, setRefreshing] = useState(false);
 
-    const { values: diaries, execute, loading } = useFetch(`${apiPaths.DIARIES}`);
+    const url = `${apiPaths.DIARIES}`;
+    const { values: diaries, execute, loading } = useFetch(url);
 
-    console.log("Diaries");
+    console.log("Diaries", diaries);
+
+    const handleRefresh = async () => {
+        setRefreshing(true);
+
+        try {
+            await execute(url);
+        } catch (error) {
+            Alert.alert("Error", error.message);
+        } finally {
+            setRefreshing(false);
+        }
+    };
 
     const handleEdit = () => {
         triggerHaptic();
@@ -27,65 +49,87 @@ export default function DiariesScreen({ navigation }) {
     };
 
     return (
-        <FlatList
-            data={diaries ?? []}
-            renderItem={({ item }) => {
-                return (
-                    <DiaryCard
-                        id={item.id}
-                        title={item.title}
-                        subtitle="Week 24"
-                        dueDate={item.dueDate}
-                        isActive={item.isActive}
-                        handleEdit={handleEdit}
-                        handleDelete={handleDelete}
+        <View
+            style={[styles.container, { backgroundColor: theme.colors.background }]}
+        >
+            <FlatList
+                data={diaries ?? []}
+                renderItem={({ item }) => {
+                    return (
+                        <DiaryCard
+                            id={item.id}
+                            title={item.title}
+                            subtitle="Week 24"
+                            dueDate={item.dueDate}
+                            isActive={item.isActive}
+                            handleEdit={handleEdit}
+                            handleDelete={handleDelete}
+                        />
+                    );
+                }}
+                keyExtractor={(item) => item.id}
+                contentContainerStyle={styles.content}
+                showsVerticalScrollIndicator={false}
+                refreshControl={
+                    <RefreshControl
+                        refreshing={refreshing}
+                        onRefresh={handleRefresh}
+                        colors={[theme.colors.primary]}
+                        tintColor={theme.colors.primary}
                     />
-                );
-            }}
-            keyExtractor={(item) => item.id}
-            contentContainerStyle={styles.content}
-            style={{ backgroundColor: theme.colors.background }}
-            showsVerticalScrollIndicator={false}
-            ListHeaderComponent={
-                <>
-                    <View style={styles.header}>
-                        <View style={styles.headerText}>
-                            <Text style={[styles.title, { color: theme.colors.text }]}>
-                                My Diaries
+                }
+                ListHeaderComponent={
+                    <>
+                        <View style={styles.header}>
+                            <View style={styles.headerText}>
+                                <Text style={[styles.title, { color: theme.colors.text }]}>
+                                    My Diaries
+                                </Text>
+                                <Text
+                                    style={[
+                                        styles.subtitle,
+                                        { color: theme.colors.textSecondary },
+                                    ]}
+                                >
+                                    Your pregnancy journeys
+                                </Text>
+                            </View>
+                        </View>
+                        <View style={styles.sectionHeader}>
+                            <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
+                                All diaries
                             </Text>
                             <Text
-                                style={[styles.subtitle, { color: theme.colors.textSecondary }]}
+                                style={[
+                                    styles.diaryCount,
+                                    { color: theme.colors.textSecondary },
+                                ]}
                             >
-                                Your pregnancy journeys
+                                {diaries?.length ?? 0} diaries
                             </Text>
                         </View>
-                    </View>
-                    <View style={styles.sectionHeader}>
-                        <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
-                            All diaries
-                        </Text>
-                        <Text
-                            style={[styles.diaryCount, { color: theme.colors.textSecondary }]}
-                        >
-                            {diaries?.length} diaries
-                        </Text>
-                    </View>
-                </>
-            }
-            ListEmptyComponent={<EmptyState text={errorMessagesNoItems.NO_DIARIES} />}
-            ListFooterComponent={
-                <View style={styles.button}>
-                    <PrimaryButton
-                        buttonText="Create New Diary"
-                        handlePress={() => navigation.navigate("CreateDiary")}
-                    />
-                </View>
-            }
-        />
+                    </>
+                }
+                ListEmptyComponent={
+                    !loading ? (
+                        <EmptyState text={errorMessagesNoItems.NO_DIARIES} />
+                    ) : null
+                }
+            />
+            <View style={styles.button}>
+                <PrimaryButton
+                    buttonText="Create New Diary"
+                    handlePress={() => navigation.navigate("CreateDiary")}
+                />
+            </View>
+        </View>
     );
 }
 
 const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+    },
     content: {
         flexGrow: 1,
         gap: SPACING.md,
