@@ -14,4 +14,13 @@ export const formHelpers = {
     trimValue: (value) => {
         return typeof value === "string" ? value.trim() : value;
     },
+
+    handleDateChange: (fieldHandler, fieldName, value) => {
+        fieldHandler(fieldName).onChange(value);
+        fieldHandler(fieldName).onBlur();
+    },
+
+    handleDateBlur: (fieldHandler, fieldName) => {
+        fieldHandler(fieldName).onBlur();
+    },
 };

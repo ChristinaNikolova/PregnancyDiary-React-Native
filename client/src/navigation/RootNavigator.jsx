@@ -1,16 +1,17 @@
 import { createStackNavigator } from "@react-navigation/stack";
-import useAuthContext from "../contexts/auth/useAuthContext";
-import useThemeContext from "../contexts/theme/useThemeContext";
 import TabsNavigator from "./TabsNavigator";
 import AuthNavigator from "./AuthNavigator";
 import WeeksNavigator from "./WeeksNavigator";
 import ArticleDetailsScreen from "../screens/ArticleDetailsScreen";
 import DiaryFormScreen from "../screens/DiaryFormScreen";
 import MomentsScreen from "../screens/MomentsScreen";
+import MomentFormScreen from "../screens/MomentFormScreen";
 import BabyScreen from "../screens/BabyScreen";
 import BabyFormScreen from "../screens/BabyFormScreen";
 import UpdateProfileScreen from "../screens/UpdateProfileScreen";
 import ArticleDetailsHeader from "../components/blog/ArticleDetailsHeader";
+import useAuthContext from "../contexts/auth/useAuthContext";
+import useThemeContext from "../contexts/theme/useThemeContext";
 import { SPACING, TYPOGRAPHY } from "../theme";
 
 const Stack = createStackNavigator();
@@ -58,6 +59,7 @@ export default function RootNavigator() {
                     />
                     <Stack.Screen name="DiaryForm" component={DiaryFormScreen} />
                     <Stack.Screen name="Moments" component={MomentsScreen} />
+                    <Stack.Screen name="MomentForm" component={MomentFormScreen} />
                     <Stack.Screen name="UpdateProfile" component={UpdateProfileScreen} />
                     <Stack.Screen name="Baby" component={BabyScreen} />
                     <Stack.Screen

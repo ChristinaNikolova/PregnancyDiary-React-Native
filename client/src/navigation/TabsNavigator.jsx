@@ -3,7 +3,7 @@ import useThemeContext from "../contexts/theme/useThemeContext";
 import HomeNavigator from "./HomeNavigator";
 import BlogNavigator from "./BlogNavigator";
 import DiariesScreen from "../screens/DiariesScreen";
-import AddScreen from "../screens/AddScreen";
+import MomentFormScreen from "../screens/MomentFormScreen";
 import ProfileScreen from "../screens/ProfileScreen";
 import Icon from "../components/shared/Icon";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
@@ -53,8 +53,8 @@ export default function TabsNavigator() {
                 }}
             />
             <Tabs.Screen
-                name="Add"
-                component={AddScreen}
+                name="AddMoment"
+                component={MomentFormScreen}
                 options={{
                     tabBarLabel: () => null,
                     tabBarIconStyle: {

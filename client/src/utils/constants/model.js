@@ -18,3 +18,10 @@ export const baby = {
     HEIGHT_MIN: 0,
     WEIGHT_MIN: 0,
 };
+
+export const moment = {
+    TITLE_MIN_LEN: 3,
+    TITLE_MAX_LEN: 100,
+    CONTENT_MIN_LEN: 10,
+    CONTENT_MAX_LEN: 1000,
+};

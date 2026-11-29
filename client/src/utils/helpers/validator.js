@@ -3,6 +3,7 @@ import {
     auth as authModel,
     diary as diaryModel,
     baby as babyModel,
+    moment as momentModel,
 } from "../constants/model";
 
 export const validator = {
@@ -239,6 +240,50 @@ export const validator = {
 
         if (touched.gender && !values.gender) {
             errors["gender"] = global.REQUIRED_INPUT;
+        }
+
+        return errors;
+    },
+
+    moment: (values, touched) => {
+        const errors = {};
+
+        if (touched.title && !values.title) {
+            errors["title"] = global.REQUIRED_INPUT;
+        }
+
+        if (
+            touched.title &&
+            values.title &&
+            (values.title.length < momentModel.TITLE_MIN_LEN ||
+                values.title.length > momentModel.TITLE_MAX_LEN)
+        ) {
+            errors["title"] = global.REQUIRED_MIN_MAX_LEN(
+                "Title",
+                momentModel.TITLE_MIN_LEN,
+                momentModel.TITLE_MAX_LEN,
+            );
+        }
+
+        if (touched.content && !values.content) {
+            errors["content"] = global.REQUIRED_INPUT;
+        }
+
+        if (
+            touched.content &&
+            values.content &&
+            (values.content.length < momentModel.CONTENT_MIN_LEN ||
+                values.content.length > momentModel.CONTENT_MAX_LEN)
+        ) {
+            errors["content"] = global.REQUIRED_MIN_MAX_LEN(
+                "Content",
+                momentModel.CONTENT_MIN_LEN,
+                momentModel.CONTENT_MAX_LEN,
+            );
+        }
+
+        if (touched.date && !values.date) {
+            errors["date"] = global.REQUIRED_INPUT;
         }
 
         return errors;
