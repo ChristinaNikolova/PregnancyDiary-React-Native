@@ -4,6 +4,11 @@ function momentViewModel(moment) {
     date: moment.date,
     title: moment.title,
     content: moment.content,
+    picture: moment.picture
+      ? {
+        url: moment.picture.url,
+      }
+      : null,
   };
 }
 

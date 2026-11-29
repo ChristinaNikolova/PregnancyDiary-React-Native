@@ -10,10 +10,17 @@ import { errorMessagesNoItems } from "../utils/constants/global";
 import { SPACING, TYPOGRAPHY } from "../theme";
 
 // todo pull to refresh
-export default function MomentsScreen() {
+export default function MomentsScreen({ route }) {
+    const diaryId = route.params.diaryId;
     const { theme } = useThemeContext();
 
-    const { values: moments, execute, loading } = useFetch(`${apiPaths.MOMENTS}`);
+    const {
+        values: moments,
+        execute,
+        loading,
+    } = useFetch(`${apiPaths.DIARIES}/${diaryId}/moments`);
+
+    console.log(moments);
 
     const handleEdit = (id) => {
         triggerHaptic();
@@ -29,20 +36,24 @@ export default function MomentsScreen() {
         <View
             style={[styles.container, { backgroundColor: theme.colors.background }]}
         >
-            <View style={styles.header}>
-                <Text style={[styles.title, { color: theme.colors.text }]}>
-                    My Moments ♡
-                </Text>
-                <Text style={[styles.subtitle, { color: theme.colors.textSecondary }]}>
-                    Your special pregnancy memories
-                </Text>
-            </View>
             <FlatList
                 data={moments ?? []}
                 renderItem={({ item }) => <MomentCard moment={item} />}
                 keyExtractor={(item) => item.id}
                 contentContainerStyle={styles.list}
                 showsVerticalScrollIndicator={false}
+                ListHeaderComponent={
+                    <View style={styles.header}>
+                        <Text style={[styles.title, { color: theme.colors.text }]}>
+                            My Moments ♡
+                        </Text>
+                        <Text
+                            style={[styles.subtitle, { color: theme.colors.textSecondary }]}
+                        >
+                            Your special pregnancy memories
+                        </Text>
+                    </View>
+                }
                 ListEmptyComponent={
                     loading ? (
                         <ListActivityIndicator />

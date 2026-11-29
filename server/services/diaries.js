@@ -13,6 +13,7 @@ const {
 } = require("../utils/mapper/diary");
 const { weekDetailsViewModel } = require("../utils/mapper/week");
 const { errors } = require("../utils/constants/global");
+const { momentViewModel } = require("../utils/mapper/moment");
 const {
   subTitle,
   text,
@@ -113,6 +114,11 @@ async function getWeeksById(id) {
   return diary.weeks.map(weekDetailsViewModel);
 }
 
+async function getMomentsById(id) {
+  const diary = await Diary.findById(id).populate("moments");
+  return diary.weeks.map(momentViewModel);
+}
+
 async function getWeekByDiaryId(diaryId, weekTitle) {
   const diary = await Diary.findById(diaryId).populate("weeks");
   const week = diary.weeks.find((w) => w.title === weekTitle);
@@ -163,4 +169,5 @@ module.exports = {
   getWeeksById,
   getWeekByDiaryId,
   setActiveDiary,
+  getMomentsById,
 };
