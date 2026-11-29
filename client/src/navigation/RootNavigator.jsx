@@ -5,7 +5,7 @@ import TabsNavigator from "./TabsNavigator";
 import AuthNavigator from "./AuthNavigator";
 import WeeksNavigator from "./WeeksNavigator";
 import ArticleDetailsScreen from "../screens/ArticleDetailsScreen";
-import CreateDiaryScreen from "../screens/CreateDiaryScreen";
+import DiaryFormScreen from "../screens/DiaryFormScreen";
 import BabyScreen from "../screens/BabyScreen";
 import BabyFormScreen from "../screens/BabyFormScreen";
 import UpdateProfileScreen from "../screens/UpdateProfileScreen";
@@ -54,7 +54,7 @@ export default function RootNavigator() {
                         component={WeeksNavigator}
                         options={{ headerShown: false }}
                     />
-                    <Stack.Screen name="CreateDiary" component={CreateDiaryScreen} />
+                    <Stack.Screen name="DiaryForm" component={DiaryFormScreen} />
                     <Stack.Screen name="UpdateProfile" component={UpdateProfileScreen} />
                     <Stack.Screen name="Baby" component={BabyScreen} />
                     <Stack.Screen

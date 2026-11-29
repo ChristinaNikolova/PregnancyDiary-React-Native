@@ -13,18 +13,21 @@ import { ROUTES } from "../navigation/routes";
 import { babyGenderOptions, httpMethods } from "../utils/constants/global";
 import { SPACING } from "../theme";
 
-const initialValues = {
-    title: "",
-    description: "",
-    dueDate: "",
-    gender: "",
-};
+export default function DiaryFormScreen({ navigation, route }) {
+    const { mode, diary = {} } = route.params ?? {};
+    const isEditMode = mode === "update";
 
-export default function CreateDiaryScreen({ navigation }) {
     const { execute, loading, serverError } = useFetch();
 
+    const initialValues = {
+        title: diary?.title,
+        description: diary?.description,
+        dueDate: diary?.dueDate,
+        gender: diary?.gender,
+    };
+
     const { values, fieldHandler, submitHandler, errors, disabledForm } = useForm(
-        handleCreate,
+        handleSubmit,
         "diary",
         initialValues,
     );
@@ -38,17 +41,29 @@ export default function CreateDiaryScreen({ navigation }) {
         fieldHandler(fieldName).onBlur();
     };
 
-    async function handleCreate(data) {
+    async function handleSubmit(data) {
         try {
             const { title, description, dueDate, gender } = data;
-            await execute(apiPaths.DIARIES, httpMethods.POST, {
+            const diaryData = {
                 title,
                 description,
                 dueDate,
                 gender,
-            });
-            // todo navigate to details
-            navigation.navigate(ROUTES.MAIN);
+            };
+
+            await execute(
+                isEditMode ? `${apiPaths.DIARIES}/${diary.id}` : `${apiPaths.DIARIES}`,
+                isEditMode ? httpMethods.PUT : httpMethods.POST,
+                diaryData,
+            );
+
+            if (isEditMode) {
+                navigation.navigate(ROUTES.MAIN, {
+                    screen: "Diaries",
+                });
+            } else {
+                navigation.navigate(ROUTES.MAIN);
+            }
         } catch (err) {
             console.error(err.response?.data || err.message);
         }
@@ -57,8 +72,12 @@ export default function CreateDiaryScreen({ navigation }) {
     return (
         <FormWrapper>
             <FormHeaderContainer
-                title="Create your diary"
-                subTitle=" Let's start your pregnancy journey together."
+                title={isEditMode ? "Edit your diary" : "Create your diary"}
+                subTitle={
+                    isEditMode
+                        ? "Update your diary details and keep your pregnancy journey up to date."
+                        : "Let's start your pregnancy journey together."
+                }
             />
             {serverError ? <ServerError error={serverError} /> : null}
             <View style={styles.form}>
@@ -97,7 +116,7 @@ export default function CreateDiaryScreen({ navigation }) {
             </View>
             <View style={styles.button}>
                 <PrimaryButton
-                    buttonText="Create"
+                    buttonText="Save"
                     disabled={disabledForm()}
                     handlePress={submitHandler}
                 />

@@ -41,10 +41,13 @@ export default function DiariesScreen({ navigation }) {
     const handleToggle = async (id) => {
         await execute(`${url}/${id}/setActive`, httpMethods.PUT);
     };
-    // todo synchronise gestures
-    const handleEdit = () => {
+
+    const handleEdit = (id) => {
         triggerHaptic();
-        //navigation.navigate("WeekUpdate", { id: currentWeekId.current });
+        navigation.navigate("DiaryForm", {
+            diary: diaries.find((d) => d.id === id),
+            mode: "update",
+        });
     };
 
     const handleDelete = async (id) => {
@@ -52,7 +55,9 @@ export default function DiariesScreen({ navigation }) {
         await execute(`${url}/${id}`, httpMethods.DELETE);
         await execute(url);
     };
-
+    // todo sort active
+    // todo sort view newest oldest
+    // todo add mode for dieary form
     return (
         <View
             style={[styles.container, { backgroundColor: theme.colors.background }]}
@@ -128,7 +133,7 @@ export default function DiariesScreen({ navigation }) {
             <View style={styles.button}>
                 <PrimaryButton
                     buttonText="Create New Diary"
-                    handlePress={() => navigation.navigate("CreateDiary")}
+                    handlePress={() => navigation.navigate("DiaryForm")}
                 />
             </View>
         </View>

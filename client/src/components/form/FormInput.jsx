@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
     },
     multilineContainer: {
         alignItems: "flex-start",
-        height: 120,
+        height: 170,
         paddingVertical: SPACING.md,
     },
     input: {
