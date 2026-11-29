@@ -5,7 +5,7 @@ import SwipeableAction from "./shared/SwipeableAction";
 import SwitchContainer from "./SwitchContainer";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useSwipeable from "../hooks/useSwipeable";
-import { BORDERS, SPACING, TYPOGRAPHY } from "../theme";
+import { BORDERS, EFFECTS, SPACING, TYPOGRAPHY } from "../theme";
 
 export default function DiaryCard({
     id,
@@ -33,7 +33,7 @@ export default function DiaryCard({
             />
         </>
     );
-    // todo creane styles
+
     return (
         <ReanimatedSwipeable
             renderRightActions={renderRightActions}
@@ -45,23 +45,41 @@ export default function DiaryCard({
                     {
                         backgroundColor: pressed
                             ? theme.colors.secondary
-                            : theme.colors.surface,
-                        borderColor: theme.colors.border,
+                            : isActive
+                                ? theme.colors.surface
+                                : theme.colors.background,
+                        borderColor: isActive ? theme.colors.primary : theme.colors.border,
                     },
                 ]}
                 onPress={null}
             >
                 <Image
                     source={require("../assets/images/welcome.png")}
-                    style={styles.image}
+                    style={[styles.image, !isActive && styles.inactiveImage]}
                     resizeMode="cover"
                 />
                 <View style={styles.info}>
-                    <Text style={[styles.title, { color: theme.colors.text }]}>
+                    <Text
+                        style={[
+                            styles.title,
+                            {
+                                color: isActive
+                                    ? theme.colors.text
+                                    : theme.colors.textSecondary,
+                            },
+                        ]}
+                    >
                         {title}
                     </Text>
                     <Text
-                        style={[styles.subtitle, { color: theme.colors.textSecondary }]}
+                        style={[
+                            styles.subtitle,
+                            {
+                                color: isActive
+                                    ? theme.colors.text
+                                    : theme.colors.textSecondary,
+                            },
+                        ]}
                     >
                         Week {subtitle}
                     </Text>
@@ -92,6 +110,9 @@ const styles = StyleSheet.create({
         width: "30%",
         aspectRatio: 1,
         borderRadius: BORDERS.radius.xl,
+    },
+    inactiveImage: {
+        opacity: EFFECTS.disabledOpacity,
     },
     info: {
         flex: 1,
