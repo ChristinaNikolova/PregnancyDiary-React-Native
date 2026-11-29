@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import * as Clipboard from "expo-clipboard";
 import useAuthContext from "../contexts/auth/useAuthContext";
 import useFetch from "../hooks/useFetch";
 import useSwipeNavigation from "../hooks/useSwipeNavigation";
@@ -8,6 +9,7 @@ import { StyleSheet, ScrollView, Text, Image, View, Alert } from "react-native";
 import Icon from "../components/shared/Icon";
 import PressableTag from "../components/shared/PressableTag";
 import ArticleDetailsHeader from "../components/blog/ArticleDetailsHeader";
+import PressableIcon from "../components/shared/PressableIcon";
 import SwipeHint from "../components/shared/SwipeHint";
 import { ROUTES } from "../navigation/routes";
 import { httpMethods } from "../utils/constants/global";
@@ -66,6 +68,11 @@ export default function ArticleDetails({ navigation, route }) {
             setIsChangingArticle(false);
         }
     }, [loading]);
+
+    const handleCopy = async () => {
+        const content = article.content.join("\n\n");
+        await Clipboard.setStringAsync(content);
+    };
 
     const handleRefresh = async () => {
         setRefreshing(true);
@@ -156,6 +163,7 @@ export default function ArticleDetails({ navigation, route }) {
                                 likes
                             </Text>
                         </View>
+                        <PressableIcon iconName="copy-outline" handlePress={handleCopy} />
                     </View>
                     <View style={styles.articleContent}>
                         {article?.content?.map((paragraph, index) => (
