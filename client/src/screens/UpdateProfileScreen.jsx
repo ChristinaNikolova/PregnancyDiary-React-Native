@@ -120,8 +120,9 @@ export default function UpdateProfileScreen() {
                     />
                 </View>
                 <PrimaryButton
-                    buttonText="Update"
-                    disabled={disabledForm()}
+                    buttonText="Save"
+                    disabled={disabledForm() || loading}
+                    loading={loading}
                     handlePress={submitHandler}
                 />
             </View>

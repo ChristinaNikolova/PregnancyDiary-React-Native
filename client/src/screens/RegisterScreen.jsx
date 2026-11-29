@@ -101,7 +101,8 @@ export default function RegisterScreen() {
                 <View style={styles.button}>
                     <PrimaryButton
                         buttonText="Register"
-                        disabled={disabledForm()}
+                        disabled={disabledForm() || loading}
+                        loading={loading}
                         handlePress={submitHandler}
                     />
                 </View>

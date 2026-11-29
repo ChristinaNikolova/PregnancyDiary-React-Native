@@ -36,7 +36,6 @@ export default function MomentFormScreen({ route, navigation }) {
         onChange: setPicture,
     });
 
-    // todo reuse formhelpers
     const { values, fieldHandler, submitHandler, errors, disabledForm } = useForm(
         handleSubmit,
         "moment",
@@ -83,7 +82,6 @@ export default function MomentFormScreen({ route, navigation }) {
         }
     }
 
-    // todo add loading to all save buttons
     return (
         <FormWrapper>
             <FormHeaderContainer

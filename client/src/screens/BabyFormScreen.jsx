@@ -183,7 +183,8 @@ export default function BabyFormScreen({ navigation, route }) {
             <View style={styles.button}>
                 <PrimaryButton
                     buttonText="Save"
-                    disabled={disabledForm()}
+                    disabled={disabledForm() || loading}
+                    loading={loading}
                     handlePress={submitHandler}
                 />
             </View>

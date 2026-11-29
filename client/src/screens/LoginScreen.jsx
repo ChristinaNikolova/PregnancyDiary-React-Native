@@ -69,7 +69,8 @@ export default function LoginScreen() {
                 <View style={styles.button}>
                     <PrimaryButton
                         buttonText="Login"
-                        disabled={disabledForm()}
+                        disabled={disabledForm() || loading}
+                        loading={loading}
                         handlePress={submitHandler}
                     />
                 </View>
