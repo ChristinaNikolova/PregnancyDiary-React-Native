@@ -160,11 +160,7 @@ export default function WeekDetailsScreen({ route, navigation }) {
                                 { backgroundColor: theme.colors.secondary },
                             ]}
                         >
-                            <Icon
-                                name="heart-outline"
-                                color={theme.colors.primary}
-                                size={SIZES.iconDefault}
-                            />
+                            <Icon name="heart-outline" color={theme.colors.primary} />
                         </View>
                         <View style={styles.headerText}>
                             <Text style={[styles.cardTitle, { color: theme.colors.text }]}>

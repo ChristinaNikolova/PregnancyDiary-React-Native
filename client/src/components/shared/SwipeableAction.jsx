@@ -25,11 +25,7 @@ export default function SwipeableAction({ iconName, progress, handlePress }) {
             ]}
         >
             <Pressable style={styles.content} onPress={handlePress}>
-                <Icon
-                    name={iconName}
-                    color={theme.colors.white}
-                    size={SIZES.iconDefault}
-                />
+                <Icon name={iconName} color={theme.colors.white} />
             </Pressable>
         </Animated.View>
     );

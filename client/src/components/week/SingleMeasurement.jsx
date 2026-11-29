@@ -18,7 +18,6 @@ export default function SingleMeasurement({
             <Icon
                 name={iconName}
                 color={theme.colors.primary}
-                size={SIZES.iconDefault}
             />
             <Text style={[styles.label, { color: theme.colors.textSecondary }]}>
                 {label}
