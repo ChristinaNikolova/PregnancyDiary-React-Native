@@ -116,7 +116,9 @@ async function getWeeksById(id) {
 
 async function getMomentsById(id) {
   const diary = await Diary.findById(id).populate("moments");
-  return diary.weeks.map(momentViewModel);
+  return diary.moments
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map(momentViewModel);
 }
 
 async function getWeekByDiaryId(diaryId, weekTitle) {

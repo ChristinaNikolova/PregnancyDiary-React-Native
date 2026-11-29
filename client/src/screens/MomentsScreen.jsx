@@ -10,6 +10,7 @@ import { errorMessagesNoItems } from "../utils/constants/global";
 import { SPACING, TYPOGRAPHY } from "../theme";
 
 // todo pull to refresh
+// todo sort by date asc/desc
 export default function MomentsScreen({ route }) {
     const diaryId = route.params.diaryId;
     const { theme } = useThemeContext();

@@ -10,7 +10,7 @@ const momentSchema = new Schema({
   date: {
     type: String,
     required: [true, "Date is required"],
-    match: [date.DATE_PATTERN, "Date should be in format DD.MM.YYYY"],
+    match: [date.DATE_PATTERN, "Date should be in format YYYY-MM-DD"],
   },
   title: {
     type: String,
