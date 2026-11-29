@@ -13,7 +13,7 @@ export default function DateTimePickerContainer({
 }) {
     return (
         <DateTimePicker
-            value={value}
+            value={value ? new Date(value) : new Date()}
             mode={mode}
             is24Hour={is24Hour}
             display={display}
