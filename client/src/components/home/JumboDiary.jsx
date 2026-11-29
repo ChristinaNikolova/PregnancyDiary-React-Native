@@ -30,7 +30,7 @@ export default function JumboDiary({ id, title, dueDate, gender }) {
     return (
         <JumboWrapper
             title={title}
-            buttonText="Open Diary"
+            buttonText="My Pregnancy"
             handlePress={handlePress}
         >
             <View
