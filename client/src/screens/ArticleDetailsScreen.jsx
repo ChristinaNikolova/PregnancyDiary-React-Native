@@ -4,15 +4,7 @@ import useFetch from "../hooks/useFetch";
 import useSwipeNavigation from "../hooks/useSwipeNavigation";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import { GestureDetector } from "react-native-gesture-handler";
-import {
-    StyleSheet,
-    ScrollView,
-    Text,
-    Image,
-    View,
-    Alert,
-    RefreshControl,
-} from "react-native";
+import { StyleSheet, ScrollView, Text, Image, View, Alert } from "react-native";
 import Icon from "../components/shared/Icon";
 import PressableTag from "../components/shared/PressableTag";
 import ArticleDetailsHeader from "../components/blog/ArticleDetailsHeader";
@@ -21,6 +13,7 @@ import { ROUTES } from "../navigation/routes";
 import { httpMethods } from "../utils/constants/global";
 import { apiPaths } from "../utils/constants/api";
 import { SIZES, SPACING, TYPOGRAPHY } from "../theme";
+import RefreshControlWrapper from "../components/shared/RefreshControlWrapper";
 
 // TODO Share Button
 // TODO remove tabs navigation
@@ -114,7 +107,10 @@ export default function ArticleDetails({ navigation, route }) {
                 style={[styles.screen, { backgroundColor: theme.colors.background }]}
                 showsVerticalScrollIndicator={false}
                 refreshControl={
-                    <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
+                    <RefreshControlWrapper
+                        refreshing={refreshing}
+                        onRefresh={handleRefresh}
+                    />
                 }
             >
                 <Image source={{ uri: article?.picture }} style={styles.picture} />

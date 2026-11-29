@@ -2,7 +2,6 @@ import {
     ActivityIndicator,
     Alert,
     FlatList,
-    RefreshControl,
     StyleSheet,
     Text,
     View,
@@ -17,7 +16,8 @@ import { apiPaths } from "../utils/constants/api";
 import EmptyState from "../components/shared/EmptyState";
 import { errorMessagesNoItems } from "../utils/constants/global";
 import { useState } from "react";
-// todo refresh contorl colors
+import RefreshControlWrapper from "../components/shared/RefreshControlWrapper";
+
 export default function DiariesScreen({ navigation }) {
     const { theme } = useThemeContext();
     const [refreshing, setRefreshing] = useState(false);
@@ -72,11 +72,9 @@ export default function DiariesScreen({ navigation }) {
                 contentContainerStyle={styles.content}
                 showsVerticalScrollIndicator={false}
                 refreshControl={
-                    <RefreshControl
+                    <RefreshControlWrapper
                         refreshing={refreshing}
                         onRefresh={handleRefresh}
-                        colors={[theme.colors.primary]}
-                        tintColor={theme.colors.primary}
                     />
                 }
                 ListHeaderComponent={

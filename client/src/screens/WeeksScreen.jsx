@@ -1,18 +1,12 @@
 import { useState } from "react";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
-import {
-    Alert,
-    FlatList,
-    RefreshControl,
-    StyleSheet,
-    Text,
-    View,
-} from "react-native";
-import WeekCard from "../components/WeekCard";
+import { Alert, FlatList, StyleSheet, Text, View } from "react-native";
+import WeekCard from "../components/week/WeekCard";
 import { apiPaths } from "../utils/constants/api";
 import { getCurrentWeek, isUpcoming } from "../utils/helpers/pregnancy";
 import { SPACING, TYPOGRAPHY } from "../theme";
+import RefreshControlWrapper from "../components/shared/RefreshControlWrapper";
 
 export default function WeeksScreen({ route }) {
     const dueDate = route.params.dueDate;
@@ -48,7 +42,10 @@ export default function WeeksScreen({ route }) {
             </Text>
             <FlatList
                 refreshControl={
-                    <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
+                    <RefreshControlWrapper
+                        refreshing={refreshing}
+                        onRefresh={handleRefresh}
+                    />
                 }
                 data={weeks ?? []}
                 renderItem={({ item }) => {

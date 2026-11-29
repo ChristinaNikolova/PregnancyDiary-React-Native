@@ -1,13 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
-import {
-    Alert,
-    RefreshControl,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
-} from "react-native";
+import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
 import ProfilePicture from "../profile/ProfilePicture";
 import BabyProfileRow from "../profile/BabyProfileRow";
 import useFetch from "../../hooks/useFetch";
@@ -15,6 +8,7 @@ import useThemeContext from "../../contexts/theme/useThemeContext";
 import { apiPaths } from "../../utils/constants/api";
 import { httpMethods } from "../../utils/constants/global";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
+import RefreshControlWrapper from "../shared/RefreshControlWrapper";
 
 export default function BabyProfile({ babyId }) {
     const { theme } = useThemeContext();
@@ -60,7 +54,10 @@ export default function BabyProfile({ babyId }) {
             style={styles.container}
             showsVerticalScrollIndicator={false}
             refreshControl={
-                <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
+                <RefreshControlWrapper
+                    refreshing={refreshing}
+                    onRefresh={handleRefresh}
+                />
             }
         >
             <View style={styles.profile}>
