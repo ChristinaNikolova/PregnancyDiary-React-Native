@@ -27,7 +27,11 @@ export default function JumboWrapper({
                     {title}
                 </Text>
                 {children}
-                <PrimaryButton buttonText={buttonText} handlePress={handlePress} />
+                <PrimaryButton
+                    buttonText={buttonText}
+                    handlePress={handlePress}
+                    numberOfLines={1}
+                />
             </View>
         </ImageBackground>
     );
@@ -37,7 +41,7 @@ const styles = StyleSheet.create({
     content: {
         alignSelf: "flex-end",
         justifyContent: "center",
-        width: "70%",
+        width: "73%",
         paddingHorizontal: SPACING.lg,
         paddingVertical: SPACING.xl,
     },

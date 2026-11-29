@@ -1,11 +1,20 @@
 import { useRef, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import {
+    Pressable,
+    StyleSheet,
+    Text,
+    View,
+    useWindowDimensions,
+} from "react-native";
 import Icon from "../shared/Icon";
 import ModalWrapper from "../shared/ModalWrapper";
 import FormInputOption from "./FormInputOption";
 import ClientError from "../shared/ClientError";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
+
+const OPTION_HEIGHT = SPACING.lg * 2 + TYPOGRAPHY.fontSize.md * 1.4;
+const MAX_DROPDOWN_HEIGHT = 240;
 
 export default function FormSelectInput({
     fieldName,
@@ -17,22 +26,44 @@ export default function FormSelectInput({
 }) {
     const inputRef = useRef(null);
     const [isVisible, setIsVisible] = useState(false);
-    const [dropdownTop, setDropdownTop] = useState(0);
+    const [dropdownPosition, setDropdownPosition] = useState({
+        top: 0,
+        maxHeight: MAX_DROPDOWN_HEIGHT,
+    });
+
+    const { height: windowHeight } = useWindowDimensions();
     const { theme } = useThemeContext();
 
     const { value, onChange, onBlur } = fieldHandler(fieldName);
-
     const selectedOption = options.find((option) => option.value === value);
 
     const handleOpen = () => {
         inputRef.current?.measureInWindow((x, y, width, height) => {
-            setDropdownTop(y + height + SPACING.sm);
+            const dropdownHeight = Math.min(
+                options.length * OPTION_HEIGHT + SPACING.md * 2,
+                MAX_DROPDOWN_HEIGHT,
+            );
+
+            const spaceBelow = windowHeight - (y + height);
+            const spaceAbove = y;
+
+            const openUp = spaceBelow < dropdownHeight && spaceAbove > spaceBelow;
+
+            setDropdownPosition({
+                top: openUp
+                    ? Math.max(y - dropdownHeight - SPACING.sm, SPACING.md)
+                    : y + height + SPACING.sm,
+                maxHeight: openUp
+                    ? Math.min(dropdownHeight, spaceAbove - SPACING.md)
+                    : Math.min(dropdownHeight, spaceBelow - SPACING.md),
+            });
+
             setIsVisible(true);
         });
     };
 
-    const handleSelect = (value) => {
-        onChange(value);
+    const handleSelect = (selectedValue) => {
+        onChange(selectedValue);
         onBlur();
         setIsVisible(false);
     };
@@ -54,7 +85,6 @@ export default function FormSelectInput({
                     size={SIZES.iconSmall}
                     color={theme.colors.textSecondary}
                 />
-
                 <Text
                     style={[
                         selectedOption ? styles.value : styles.placeholder,
@@ -80,9 +110,10 @@ export default function FormSelectInput({
             >
                 <View
                     style={[
-                        styles.content,
+                        styles.dropdown,
                         {
-                            top: dropdownTop,
+                            top: dropdownPosition.top,
+                            maxHeight: dropdownPosition.maxHeight,
                             backgroundColor: theme.colors.surface,
                             borderColor: theme.colors.border,
                         },
@@ -123,12 +154,13 @@ const styles = StyleSheet.create({
         fontFamily: TYPOGRAPHY.fontFamily.regular,
         fontSize: TYPOGRAPHY.fontSize.md,
     },
-    content: {
+    dropdown: {
         position: "absolute",
         left: SPACING.xl,
         right: SPACING.xl,
         padding: SPACING.md,
         borderWidth: BORDERS.width.thin,
         borderRadius: BORDERS.radius,
+        overflow: "scroll",
     },
 });

@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
     },
     buttonText: {
         fontFamily: TYPOGRAPHY.fontFamily.medium,
-        fontSize: TYPOGRAPHY.fontSize.md,
+        fontSize: TYPOGRAPHY.fontSize.sm,
         textTransform: "capitalize",
     },
     disabledButton: {
