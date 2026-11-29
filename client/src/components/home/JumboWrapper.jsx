@@ -1,7 +1,7 @@
 import { ImageBackground, StyleSheet, Text, View } from "react-native";
-import PrimaryButton from "../shared/PrimaryButton";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import { SPACING, TYPOGRAPHY } from "../../theme";
+import PrimaryButton from "../shared/PrimaryButton";
 
 export default function JumboWrapper({
     title,

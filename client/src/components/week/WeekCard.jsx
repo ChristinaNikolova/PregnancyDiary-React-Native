@@ -1,9 +1,9 @@
-import useThemeContext from "../../contexts/theme/useThemeContext";
 import { useNavigation } from "@react-navigation/native";
-import { Pressable, View, Image, StyleSheet } from "react-native";
+import { Image, Pressable, StyleSheet, View } from "react-native";
+import useThemeContext from "../../contexts/theme/useThemeContext";
+import { BORDERS, EFFECTS } from "../../theme";
 import { getWeekImage } from "../../utils/helpers/image";
 import { triggerHaptic } from "../../utils/native-helpers/haptics";
-import { BORDERS, EFFECTS } from "../../theme";
 
 export default function WeekCard({ id, title, dueDate, weeks, disabled }) {
     const { theme } = useThemeContext();

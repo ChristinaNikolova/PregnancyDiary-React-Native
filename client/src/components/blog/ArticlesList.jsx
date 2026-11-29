@@ -1,17 +1,17 @@
-import { useCallback, useMemo, useRef, useState } from "react";
 import { useFocusEffect } from "@react-navigation/native";
-import { StyleSheet, FlatList, Alert, RefreshControl } from "react-native";
-import ArticleCard from "./ArticleCard";
-import EmptyState from "../shared/EmptyState";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { Alert, FlatList, RefreshControl, StyleSheet } from "react-native";
 import useAuthContext from "../../contexts/auth/useAuthContext";
-import useFetch from "../../hooks/useFetch";
 import useThemeContext from "../../contexts/theme/useThemeContext";
+import useFetch from "../../hooks/useFetch";
+import { SPACING } from "../../theme";
+import { apiPaths } from "../../utils/constants/api";
 import {
     errorMessagesNoItems,
     httpMethods,
 } from "../../utils/constants/global";
-import { apiPaths } from "../../utils/constants/api";
-import { SPACING } from "../../theme";
+import EmptyState from "../shared/EmptyState";
+import ArticleCard from "./ArticleCard";
 
 // TODO: RefreshCotroll
 // TODO: Extrach shared logic (fresh)

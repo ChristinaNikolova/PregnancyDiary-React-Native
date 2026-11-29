@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Keyboard } from "react-native";
-import { validator } from "../utils/helpers/validator";
 import { formHelpers } from "../utils/helpers/form";
+import { validator } from "../utils/helpers/validator";
 
 export default function useForm(callback, validatorName, initialValues) {
     const [values, setValues] = useState(initialValues);

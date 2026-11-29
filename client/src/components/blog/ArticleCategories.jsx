@@ -1,8 +1,8 @@
 import { ScrollView, StyleSheet } from "react-native";
-import PressableTag from "../shared/PressableTag";
 import useFetch from "../../hooks/useFetch";
-import { apiPaths } from "../../utils/constants/api";
 import { SPACING } from "../../theme";
+import { apiPaths } from "../../utils/constants/api";
+import PressableTag from "../shared/PressableTag";
 
 export default function ArticleCategories({ selectedId, handlePress }) {
     const { values: categories } = useFetch(`${apiPaths.CATEGORIES}`);

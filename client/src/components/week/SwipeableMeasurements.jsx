@@ -1,10 +1,10 @@
 import { StyleSheet, View } from "react-native";
 import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
-import SingleMeasurement from "./SingleMeasurement";
-import SwipeableAction from "../shared/SwipeableAction";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import useSwipeable from "../../hooks/useSwipeable";
 import { BORDERS, SPACING } from "../../theme";
+import SwipeableAction from "../shared/SwipeableAction";
+import SingleMeasurement from "./SingleMeasurement";
 
 export default function SwipeableMeasurements({
     weight,

@@ -1,7 +1,7 @@
 import { Image, StyleSheet, Text, View } from "react-native";
-import Icon from "./shared/Icon";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../theme";
+import Icon from "./shared/Icon";
 // todo show content alll
 export default function MomentCard({
     id,

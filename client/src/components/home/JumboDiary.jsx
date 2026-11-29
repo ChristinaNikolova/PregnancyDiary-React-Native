@@ -1,13 +1,13 @@
 import { useNavigation } from "@react-navigation/native";
-import useFetch from "../../hooks/useFetch";
-import useThemeContext from "../../contexts/theme/useThemeContext";
 import { StyleSheet, Text, View } from "react-native";
+import useThemeContext from "../../contexts/theme/useThemeContext";
+import useFetch from "../../hooks/useFetch";
+import { SIZES, SPACING, TYPOGRAPHY } from "../../theme";
+import { apiPaths } from "../../utils/constants/api";
+import { getGenderLabel } from "../../utils/helpers/gender";
+import { getCurrentWeek } from "../../utils/helpers/pregnancy";
 import Icon from "../shared/Icon";
 import JumboWrapper from "./JumboWrapper";
-import { getGenderLabel } from "../../utils/helpers/gender";
-import { apiPaths } from "../../utils/constants/api";
-import { getCurrentWeek } from "../../utils/helpers/pregnancy";
-import { SIZES, SPACING, TYPOGRAPHY } from "../../theme";
 
 export default function JumboDiary({ id, title, dueDate, gender }) {
     const navigation = useNavigation();

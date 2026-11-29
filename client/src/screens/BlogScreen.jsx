@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import useThemeContext from "../contexts/theme/useThemeContext";
 import { StyleSheet, View } from "react-native";
+import ArticleCategories from "../components/blog/ArticleCategories";
 import ArticleSearch from "../components/blog/ArticleSearch";
 import ArticlesList from "../components/blog/ArticlesList";
-import ArticleCategories from "../components/blog/ArticleCategories";
 import ClearButton from "../components/shared/ClearButton";
+import useThemeContext from "../contexts/theme/useThemeContext";
 import { SPACING } from "../theme";
 
 // TODO Scroll Content

@@ -1,8 +1,8 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import Icon from "../shared/Icon";
-import SwitchContainer from "../SwitchContainer";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
+import Icon from "../shared/Icon";
+import SwitchContainer from "../SwitchContainer";
 
 export default function ProfileRow({
     id,

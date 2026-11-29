@@ -1,5 +1,5 @@
-import useThemeContext from "../../contexts/theme/useThemeContext";
 import { StyleSheet, Text, View } from "react-native";
+import useThemeContext from "../../contexts/theme/useThemeContext";
 import { BORDERS, SPACING, TYPOGRAPHY } from "../../theme";
 
 export default function Tag({ text, selected = false }) {

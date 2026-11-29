@@ -1,11 +1,11 @@
-import { memo } from "react";
 import { useNavigation } from "@react-navigation/native";
+import { memo } from "react";
+import { Image, Pressable, StyleSheet, Text } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
-import { StyleSheet, Image, Text, Pressable } from "react-native";
-import Icon from "../shared/Icon";
-import { triggerHaptic } from "../../utils/native-helpers/haptics";
 import { ROUTES } from "../../navigation/routes";
 import { BORDERS, EFFECTS, SPACING, TYPOGRAPHY } from "../../theme";
+import { triggerHaptic } from "../../utils/native-helpers/haptics";
+import Icon from "../shared/Icon";
 
 function ArticleCard({ id, title, picture, articleIds }) {
     const { theme } = useThemeContext();

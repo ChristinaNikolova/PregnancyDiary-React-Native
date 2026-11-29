@@ -1,8 +1,8 @@
-import { StyleSheet, Text } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import JumboWrapper from "./JumboWrapper";
+import { StyleSheet, Text } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import { SPACING, TYPOGRAPHY } from "../../theme";
+import JumboWrapper from "./JumboWrapper";
 
 // todo constants
 export default function JumboStart() {

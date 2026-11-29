@@ -1,5 +1,5 @@
+import { StyleSheet, Text, View } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
-import { StyleSheet, View, Text } from "react-native";
 import { TYPOGRAPHY } from "../../theme";
 
 export default function EmptyState({ text }) {

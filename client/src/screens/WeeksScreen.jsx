@@ -1,6 +1,4 @@
 import { useState } from "react";
-import useThemeContext from "../contexts/theme/useThemeContext";
-import useFetch from "../hooks/useFetch";
 import {
     Alert,
     FlatList,
@@ -10,9 +8,11 @@ import {
     View,
 } from "react-native";
 import WeekCard from "../components/week/WeekCard";
+import useThemeContext from "../contexts/theme/useThemeContext";
+import useFetch from "../hooks/useFetch";
+import { SPACING, TYPOGRAPHY } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { getCurrentWeek, isUpcoming } from "../utils/helpers/pregnancy";
-import { SPACING, TYPOGRAPHY } from "../theme";
 
 export default function WeeksScreen({ route }) {
     const dueDate = route.params.dueDate;

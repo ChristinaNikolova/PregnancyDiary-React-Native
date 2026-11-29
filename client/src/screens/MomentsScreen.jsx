@@ -1,14 +1,21 @@
-import { Alert, FlatList, RefreshControl, StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import {
+    Alert,
+    FlatList,
+    RefreshControl,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 import MomentCard from "../components/MomentCard";
 import EmptyState from "../components/shared/EmptyState";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
-import { useState } from "react";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
-import { apiPaths } from "../utils/constants/api";
-import { triggerHaptic } from "../utils/native-helpers/haptics";
-import { errorMessagesNoItems } from "../utils/constants/global";
 import { SPACING, TYPOGRAPHY } from "../theme";
+import { apiPaths } from "../utils/constants/api";
+import { errorMessagesNoItems } from "../utils/constants/global";
+import { triggerHaptic } from "../utils/native-helpers/haptics";
 
 // todo sort by date asc/desc
 export default function MomentsScreen({ route }) {

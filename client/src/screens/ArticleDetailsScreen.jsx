@@ -1,20 +1,28 @@
-import { useEffect, useState } from "react";
 import * as Clipboard from "expo-clipboard";
+import { useEffect, useState } from "react";
+import {
+    Alert,
+    Image,
+    RefreshControl,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
+import { GestureDetector } from "react-native-gesture-handler";
+import ArticleDetailsHeader from "../components/blog/ArticleDetailsHeader";
+import Icon from "../components/shared/Icon";
+import PressableIcon from "../components/shared/PressableIcon";
+import PressableTag from "../components/shared/PressableTag";
+import SwipeHint from "../components/shared/SwipeHint";
 import useAuthContext from "../contexts/auth/useAuthContext";
+import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
 import useSwipeNavigation from "../hooks/useSwipeNavigation";
-import useThemeContext from "../contexts/theme/useThemeContext";
-import { GestureDetector } from "react-native-gesture-handler";
-import { StyleSheet, ScrollView, Text, Image, View, Alert, RefreshControl } from "react-native";
-import Icon from "../components/shared/Icon";
-import PressableTag from "../components/shared/PressableTag";
-import ArticleDetailsHeader from "../components/blog/ArticleDetailsHeader";
-import PressableIcon from "../components/shared/PressableIcon";
-import SwipeHint from "../components/shared/SwipeHint";
 import { ROUTES } from "../navigation/routes";
-import { httpMethods } from "../utils/constants/global";
-import { apiPaths } from "../utils/constants/api";
 import { SIZES, SPACING, TYPOGRAPHY } from "../theme";
+import { apiPaths } from "../utils/constants/api";
+import { httpMethods } from "../utils/constants/global";
 
 // TODO Share Button
 // TODO remove tabs navigation

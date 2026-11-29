@@ -1,8 +1,8 @@
 import { Pressable, StyleSheet } from "react-native";
-import Icon from "../shared/Icon";
 import useThemeContext from "../../contexts/theme/useThemeContext";
-import { hitSlop } from "../../utils/constants/global";
 import { SIZES } from "../../theme";
+import { hitSlop } from "../../utils/constants/global";
+import Icon from "../shared/Icon";
 
 export default function FormPasswordIconInput({ showPassword, handlePress }) {
     const { theme } = useThemeContext();

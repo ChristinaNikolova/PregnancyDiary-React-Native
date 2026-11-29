@@ -1,25 +1,25 @@
+import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, Image, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useFocusEffect } from "@react-navigation/native";
 import {
     GestureDetector,
-    useNativeGesture,
     useExclusiveGestures,
+    useNativeGesture,
 } from "react-native-gesture-handler";
-import useFetch from "../hooks/useFetch";
-import useThemeContext from "../contexts/theme/useThemeContext";
-import useSwipeNavigation from "../hooks/useSwipeNavigation";
 import Icon from "../components/shared/Icon";
-import Tag from "../components/shared/Tag";
-import SwipeableMeasurements from "../components/week/SwipeableMeasurements";
-import BabySingleMeasurement from "../components/week/BabySingleMeasurement";
 import SwipeHint from "../components/shared/SwipeHint";
+import Tag from "../components/shared/Tag";
+import BabySingleMeasurement from "../components/week/BabySingleMeasurement";
+import SwipeableMeasurements from "../components/week/SwipeableMeasurements";
+import useThemeContext from "../contexts/theme/useThemeContext";
+import useFetch from "../hooks/useFetch";
+import useSwipeNavigation from "../hooks/useSwipeNavigation";
+import { BORDERS, SPACING, TYPOGRAPHY } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { httpMethods } from "../utils/constants/global";
 import { getWeekImage } from "../utils/helpers/image";
-import { triggerHaptic } from "../utils/native-helpers/haptics";
 import { getAvailableWeeks } from "../utils/helpers/pregnancy";
-import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../theme";
+import { triggerHaptic } from "../utils/native-helpers/haptics";
 
 export default function WeekDetailsScreen({ route, navigation }) {
     const { id, title, dueDate, weeks } = route.params;

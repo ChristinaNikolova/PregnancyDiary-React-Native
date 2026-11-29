@@ -1,22 +1,22 @@
-import { View, StyleSheet } from "react-native";
-import FormWrapper from "../components/form/FormWrapper";
-import FormInput from "../components/form/FormInput";
-import PrimaryButton from "../components/shared/PrimaryButton";
-import FormSelectInput from "../components/form/FormSelectInput";
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
 import FormDatePickerInput from "../components/form/FormDatePickerInput";
 import FormHeaderContainer from "../components/form/FormHeaderContainer";
-import ServerError from "../components/shared/ServerError";
+import FormInput from "../components/form/FormInput";
+import FormSelectInput from "../components/form/FormSelectInput";
+import FormWrapper from "../components/form/FormWrapper";
 import ProfilePicture from "../components/profile/ProfilePicture";
 import PressableTag from "../components/shared/PressableTag";
-import { useState } from "react";
+import PrimaryButton from "../components/shared/PrimaryButton";
+import ServerError from "../components/shared/ServerError";
+import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
 import useForm from "../hooks/useForm";
 import usePhotoPicker from "../hooks/usePhotoPicker";
-import useThemeContext from "../contexts/theme/useThemeContext";
+import { SPACING } from "../theme";
+import { apiPaths } from "../utils/constants/api";
 import { babyGenderOptions, httpMethods } from "../utils/constants/global";
 import { formHelpers } from "../utils/helpers/form";
-import { apiPaths } from "../utils/constants/api";
-import { SPACING } from "../theme";
 
 export default function BabyFormScreen({ navigation, route }) {
     const { theme } = useThemeContext();

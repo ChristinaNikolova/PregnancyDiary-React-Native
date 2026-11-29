@@ -1,8 +1,8 @@
-import useThemeContext from "../../contexts/theme/useThemeContext";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import Icon from "./Icon";
-import { triggerHaptic } from "../../utils/native-helpers/haptics";
+import useThemeContext from "../../contexts/theme/useThemeContext";
 import { BORDERS, EFFECTS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
+import { triggerHaptic } from "../../utils/native-helpers/haptics";
+import Icon from "./Icon";
 
 export default function ShortcutIcon({ title, iconName, handlePress }) {
     const { theme } = useThemeContext();

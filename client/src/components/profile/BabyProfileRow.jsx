@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
-import Icon from "../shared/Icon";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import { SIZES, SPACING, TYPOGRAPHY } from "../../theme";
+import Icon from "../shared/Icon";
 
 export default function BabyProfileRow({ iconName, label, value }) {
     const { theme } = useThemeContext();

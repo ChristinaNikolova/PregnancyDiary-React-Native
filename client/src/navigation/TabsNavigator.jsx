@@ -1,13 +1,13 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import Icon from "../components/shared/Icon";
 import useThemeContext from "../contexts/theme/useThemeContext";
-import HomeNavigator from "./HomeNavigator";
-import BlogNavigator from "./BlogNavigator";
 import DiariesScreen from "../screens/DiariesScreen";
 import MomentFormScreen from "../screens/MomentFormScreen";
 import ProfileScreen from "../screens/ProfileScreen";
-import Icon from "../components/shared/Icon";
-import { triggerHaptic } from "../utils/native-helpers/haptics";
 import { BORDERS, TYPOGRAPHY } from "../theme";
+import { triggerHaptic } from "../utils/native-helpers/haptics";
+import BlogNavigator from "./BlogNavigator";
+import HomeNavigator from "./HomeNavigator";
 
 const Tabs = createBottomTabNavigator();
 

@@ -1,7 +1,7 @@
-import { AuthContext } from "./AuthContext";
-import usePersistedState from "../../hooks/usePersistedState";
 import api from "../../api/api";
+import usePersistedState from "../../hooks/usePersistedState";
 import { apiPaths } from "../../utils/constants/api";
+import { AuthContext } from "./AuthContext";
 
 export default function AuthProvider({ children }) {
     const [authToken, setAuthToken, authTokenLoaded] = usePersistedState(

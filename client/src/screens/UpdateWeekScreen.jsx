@@ -1,15 +1,15 @@
 import { useEffect } from "react";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+import FormHeaderContainer from "../components/form/FormHeaderContainer";
+import FormInput from "../components/form/FormInput";
+import FormWrapper from "../components/form/FormWrapper";
+import PrimaryButton from "../components/shared/PrimaryButton";
+import ServerError from "../components/shared/ServerError";
 import useFetch from "../hooks/useFetch";
 import useForm from "../hooks/useForm";
-import { ActivityIndicator, StyleSheet, View } from "react-native";
-import FormWrapper from "../components/form/FormWrapper";
-import ServerError from "../components/shared/ServerError";
-import FormInput from "../components/form/FormInput";
-import PrimaryButton from "../components/shared/PrimaryButton";
-import FormHeaderContainer from "../components/form/FormHeaderContainer";
+import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { httpMethods } from "../utils/constants/global";
-import { SPACING } from "../theme";
 
 export default function UpdateWeekScreen({ route, navigation }) {
     const id = route.params.id;

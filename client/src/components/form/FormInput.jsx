@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
-import Icon from "../shared/Icon";
-import ClientError from "../shared/ClientError";
-import FormPasswordIconInput from "./FormPasswordIconInput";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
+import ClientError from "../shared/ClientError";
+import Icon from "../shared/Icon";
+import FormPasswordIconInput from "./FormPasswordIconInput";
 
 export default function FormInput({
     fieldName,

@@ -1,10 +1,10 @@
 import { StyleSheet, View } from "react-native";
-import PressableIcon from "../shared/PressableIcon";
-import { triggerShare } from "../../utils/native-helpers/share";
 import useFetch from "../../hooks/useFetch";
-import { httpMethods } from "../../utils/constants/global";
-import { apiPaths } from "../../utils/constants/api";
 import { SPACING } from "../../theme";
+import { apiPaths } from "../../utils/constants/api";
+import { httpMethods } from "../../utils/constants/global";
+import { triggerShare } from "../../utils/native-helpers/share";
+import PressableIcon from "../shared/PressableIcon";
 
 // TODO add correct url after deploy
 // TODO Pressable Components -> dynamic styles!!!

@@ -1,12 +1,12 @@
+import { useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
-import Tag from "./shared/Tag";
-import SwipeableAction from "./shared/SwipeableAction";
-import SwitchContainer from "./SwitchContainer";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useSwipeable from "../hooks/useSwipeable";
 import { BORDERS, EFFECTS, SPACING, TYPOGRAPHY } from "../theme";
-import { useState } from "react";
+import SwipeableAction from "./shared/SwipeableAction";
+import Tag from "./shared/Tag";
+import SwitchContainer from "./SwitchContainer";
 
 export default function DiaryCard({
     id,
@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
     gender: {
         fontFamily: TYPOGRAPHY.fontFamily.regular,
         fontSize: TYPOGRAPHY.fontSize.xs,
-        textTransform: "capitalize"
+        textTransform: "capitalize",
     },
     switch: {
         alignItems: "flex-start",

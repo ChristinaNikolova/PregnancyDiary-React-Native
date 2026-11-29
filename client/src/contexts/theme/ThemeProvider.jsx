@@ -1,8 +1,8 @@
-import { useMemo, useState, useEffect } from "react";
-import { useColorScheme } from "react-native";
-import { setBackgroundColorAsync } from "expo-system-ui";
-import { DefaultTheme, DarkTheme } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { DarkTheme, DefaultTheme } from "@react-navigation/native";
+import { setBackgroundColorAsync } from "expo-system-ui";
+import { useEffect, useMemo, useState } from "react";
+import { useColorScheme } from "react-native";
 import { ThemeContext } from "./ThemeContext.js";
 // todo add constants
 // todo check if all styles are existing in the files (.lg, ...)

@@ -1,8 +1,8 @@
-import useThemeContext from "../../contexts/theme/useThemeContext";
 import { Pressable, StyleSheet } from "react-native";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
+import useThemeContext from "../../contexts/theme/useThemeContext";
+import { BORDERS, SPACING } from "../../theme";
 import Icon from "./Icon";
-import { BORDERS, SIZES, SPACING } from "../../theme";
 
 export default function SwipeableAction({ iconName, progress, handlePress }) {
     const { theme } = useThemeContext();

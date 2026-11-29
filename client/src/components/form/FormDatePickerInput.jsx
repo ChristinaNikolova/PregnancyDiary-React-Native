@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { Platform, Pressable, StyleSheet, Text } from "react-native";
-import Icon from "../shared/Icon";
-import ClientError from "../shared/ClientError";
-import DateTimePickerContainer from "./DateTimePickerContainer";
-import IOSModal from "./IOSModal";
 import useThemeContext from "../../contexts/theme/useThemeContext";
+import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
 import {
     formatDate,
-    parseDate,
     formatTime,
+    parseDate,
     parseTime,
 } from "../../utils/helpers/date";
-import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
+import ClientError from "../shared/ClientError";
+import Icon from "../shared/Icon";
+import DateTimePickerContainer from "./DateTimePickerContainer";
+import IOSModal from "./IOSModal";
 
 export default function FormDatePickerInput({
     value,

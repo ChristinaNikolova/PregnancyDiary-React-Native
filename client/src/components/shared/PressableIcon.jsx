@@ -1,7 +1,7 @@
 import { Pressable } from "react-native";
-import Icon from "./Icon";
-import { triggerHaptic } from "../../utils/native-helpers/haptics";
 import { EFFECTS } from "../../theme";
+import { triggerHaptic } from "../../utils/native-helpers/haptics";
+import Icon from "./Icon";
 
 export default function PressableIcon({
     iconName,

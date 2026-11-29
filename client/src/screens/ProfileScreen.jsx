@@ -1,4 +1,4 @@
-import { Image, StyleSheet, View, Text, ScrollView } from "react-native";
+import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
 import ProfileRow from "../components/profile/ProfileRow";
 import useAuthContext from "../contexts/auth/useAuthContext";
 import useThemeContext from "../contexts/theme/useThemeContext";

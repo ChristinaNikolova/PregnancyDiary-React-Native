@@ -1,16 +1,23 @@
-import { Alert, FlatList, RefreshControl, StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import {
+    Alert,
+    FlatList,
+    RefreshControl,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 import DiaryCard from "../components/DiaryCard";
-import PrimaryButton from "../components/shared/PrimaryButton";
 import EmptyState from "../components/shared/EmptyState";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
+import PrimaryButton from "../components/shared/PrimaryButton";
 import useThemeContext from "../contexts/theme/useThemeContext";
-import { useState } from "react";
 import useFetch from "../hooks/useFetch";
-import { triggerHaptic } from "../utils/native-helpers/haptics";
+import { SPACING, TYPOGRAPHY } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { errorMessagesNoItems, httpMethods } from "../utils/constants/global";
 import { getCurrentWeek } from "../utils/helpers/pregnancy";
-import { SPACING, TYPOGRAPHY } from "../theme";
+import { triggerHaptic } from "../utils/native-helpers/haptics";
 
 export default function DiariesScreen({ navigation }) {
     const { theme } = useThemeContext();

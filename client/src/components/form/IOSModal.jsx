@@ -1,8 +1,8 @@
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
-import { Pressable, StyleSheet, View, Text } from "react-native";
-import DateTimePickerContainer from "./DateTimePickerContainer";
-import ModalWrapper from "../shared/ModalWrapper";
 import { BORDERS, SPACING, TYPOGRAPHY } from "../../theme";
+import ModalWrapper from "../shared/ModalWrapper";
+import DateTimePickerContainer from "./DateTimePickerContainer";
 
 export default function IOSModal({
     isVisible,

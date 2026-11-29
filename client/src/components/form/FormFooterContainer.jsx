@@ -1,5 +1,5 @@
-import { StyleSheet, Text, View } from "react-native";
 import { Link } from "@react-navigation/native";
+import { StyleSheet, Text, View } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import { SPACING, TYPOGRAPHY } from "../../theme";
 

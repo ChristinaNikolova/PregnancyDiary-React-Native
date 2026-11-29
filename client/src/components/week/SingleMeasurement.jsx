@@ -1,7 +1,7 @@
-import useThemeContext from "../../contexts/theme/useThemeContext";
 import { StyleSheet, Text, View } from "react-native";
+import useThemeContext from "../../contexts/theme/useThemeContext";
+import { BORDERS, SPACING, TYPOGRAPHY } from "../../theme";
 import Icon from "../shared/Icon";
-import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
 
 export default function SingleMeasurement({
     label,
@@ -15,10 +15,7 @@ export default function SingleMeasurement({
         <View
             style={[styles.container, { backgroundColor: theme.colors.background }]}
         >
-            <Icon
-                name={iconName}
-                color={theme.colors.primary}
-            />
+            <Icon name={iconName} color={theme.colors.primary} />
             <Text style={[styles.label, { color: theme.colors.textSecondary }]}>
                 {label}
             </Text>

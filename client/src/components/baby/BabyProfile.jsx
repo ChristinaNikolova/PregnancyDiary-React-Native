@@ -1,13 +1,20 @@
-import { useCallback, useRef, useState } from "react";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
-import { Alert, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
-import ProfilePicture from "../profile/ProfilePicture";
-import BabyProfileRow from "../profile/BabyProfileRow";
-import useFetch from "../../hooks/useFetch";
+import { useCallback, useRef, useState } from "react";
+import {
+    Alert,
+    RefreshControl,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
+import useFetch from "../../hooks/useFetch";
+import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
 import { apiPaths } from "../../utils/constants/api";
 import { httpMethods } from "../../utils/constants/global";
-import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
+import BabyProfileRow from "../profile/BabyProfileRow";
+import ProfilePicture from "../profile/ProfilePicture";
 
 export default function BabyProfile({ babyId }) {
     const { theme } = useThemeContext();

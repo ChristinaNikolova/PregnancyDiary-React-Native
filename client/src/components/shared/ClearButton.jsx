@@ -1,7 +1,7 @@
-import useThemeContext from "../../contexts/theme/useThemeContext";
 import { StyleSheet, Text, View } from "react-native";
-import PressableIcon from "./PressableIcon";
+import useThemeContext from "../../contexts/theme/useThemeContext";
 import { BORDERS, SPACING, TYPOGRAPHY } from "../../theme";
+import PressableIcon from "./PressableIcon";
 
 export default function ClearButton({ handlePress }) {
     const { theme } = useThemeContext();

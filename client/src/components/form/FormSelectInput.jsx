@@ -6,12 +6,12 @@ import {
     View,
     useWindowDimensions,
 } from "react-native";
+import useThemeContext from "../../contexts/theme/useThemeContext";
+import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
+import ClientError from "../shared/ClientError";
 import Icon from "../shared/Icon";
 import ModalWrapper from "../shared/ModalWrapper";
 import FormInputOption from "./FormInputOption";
-import ClientError from "../shared/ClientError";
-import useThemeContext from "../../contexts/theme/useThemeContext";
-import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
 
 const OPTION_HEIGHT = SPACING.lg * 2 + TYPOGRAPHY.fontSize.md * 1.4;
 const MAX_DROPDOWN_HEIGHT = 240;

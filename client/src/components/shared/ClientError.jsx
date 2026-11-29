@@ -1,5 +1,5 @@
-import useThemeContext from "../../contexts/theme/useThemeContext";
 import { StyleSheet, Text } from "react-native";
+import useThemeContext from "../../contexts/theme/useThemeContext";
 import { SPACING, TYPOGRAPHY } from "../../theme";
 
 export default function ClientError({ error }) {

@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
-import { triggerHaptic } from "../../utils/native-helpers/haptics";
 import { BORDERS, EFFECTS, SPACING, TYPOGRAPHY } from "../../theme";
+import { triggerHaptic } from "../../utils/native-helpers/haptics";
 
 export default function PrimaryButton({
     buttonText,

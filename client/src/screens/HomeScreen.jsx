@@ -1,23 +1,23 @@
-import { useCallback, useRef } from "react";
 import { useFocusEffect } from "@react-navigation/native";
+import { useCallback, useRef } from "react";
 import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import JumboStart from "../components/home/JumboStart";
-import JumboDiary from "../components/home/JumboDiary";
 import ArticlesList from "../components/blog/ArticlesList";
-import ShortcutIcon from "../components/shared/ShortcutIcon";
+import JumboDiary from "../components/home/JumboDiary";
+import JumboStart from "../components/home/JumboStart";
 import Icon from "../components/shared/Icon";
-import useFetch from "../hooks/useFetch";
+import ShortcutIcon from "../components/shared/ShortcutIcon";
 import useAuthContext from "../contexts/auth/useAuthContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
+import useFetch from "../hooks/useFetch";
+import { ROUTES } from "../navigation/routes";
+import { SIZES, SPACING, TYPOGRAPHY } from "../theme";
+import { apiPaths } from "../utils/constants/api";
 import {
     homeMessages,
     httpMethods,
     shortcutsTiles,
 } from "../utils/constants/global";
-import { ROUTES } from "../navigation/routes";
-import { apiPaths } from "../utils/constants/api";
-import { SIZES, SPACING, TYPOGRAPHY } from "../theme";
 // todo test usefocus!!!
 export default function HomeScreen({ navigation }) {
     const isFirstFocus = useRef(true);

@@ -1,7 +1,7 @@
-import useThemeContext from "../../contexts/theme/useThemeContext";
 import { StyleSheet, Text, View } from "react-native";
-import Icon from "../shared/Icon";
+import useThemeContext from "../../contexts/theme/useThemeContext";
 import { SPACING, TYPOGRAPHY } from "../../theme";
+import Icon from "../shared/Icon";
 
 export default function BabySingleMeasurement({ iconName, measurement, unit }) {
     const { theme } = useThemeContext();
