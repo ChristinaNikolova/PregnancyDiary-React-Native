@@ -1,8 +1,7 @@
-import { Alert, FlatList, StyleSheet, Text, View } from "react-native";
+import { Alert, FlatList, RefreshControl, StyleSheet, Text, View } from "react-native";
 import MomentCard from "../components/MomentCard";
 import EmptyState from "../components/shared/EmptyState";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
-import RefreshControlWrapper from "../components/shared/RefreshControlWrapper";
 import { useState } from "react";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
@@ -66,9 +65,11 @@ export default function MomentsScreen({ route }) {
                 contentContainerStyle={styles.content}
                 showsVerticalScrollIndicator={false}
                 refreshControl={
-                    <RefreshControlWrapper
+                    <RefreshControl
                         refreshing={refreshing}
                         onRefresh={handleRefresh}
+                        colors={[theme.colors.primary]}
+                        tintColor={theme.colors.primary}
                     />
                 }
                 ListHeaderComponent={

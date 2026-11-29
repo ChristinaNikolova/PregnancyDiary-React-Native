@@ -1,9 +1,8 @@
-import { Alert, FlatList, StyleSheet, Text, View } from "react-native";
+import { Alert, FlatList, RefreshControl, StyleSheet, Text, View } from "react-native";
 import DiaryCard from "../components/DiaryCard";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import EmptyState from "../components/shared/EmptyState";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
-import RefreshControlWrapper from "../components/shared/RefreshControlWrapper";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import { useState } from "react";
 import useFetch from "../hooks/useFetch";
@@ -76,9 +75,11 @@ export default function DiariesScreen({ navigation }) {
                 contentContainerStyle={styles.content}
                 showsVerticalScrollIndicator={false}
                 refreshControl={
-                    <RefreshControlWrapper
+                    <RefreshControl
                         refreshing={refreshing}
                         onRefresh={handleRefresh}
+                        colors={[theme.colors.primary]}
+                        tintColor={theme.colors.primary}
                     />
                 }
                 ListHeaderComponent={

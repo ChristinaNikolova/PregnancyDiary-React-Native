@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useFocusEffect } from "@react-navigation/native";
-import { StyleSheet, FlatList, Alert } from "react-native";
+import { StyleSheet, FlatList, Alert, RefreshControl } from "react-native";
 import ArticleCard from "./ArticleCard";
 import EmptyState from "../shared/EmptyState";
 import useAuthContext from "../../contexts/auth/useAuthContext";
@@ -11,7 +11,6 @@ import {
 } from "../../utils/constants/global";
 import { apiPaths } from "../../utils/constants/api";
 import { SPACING } from "../../theme";
-import RefreshControlWrapper from "../shared/RefreshControlWrapper";
 
 // TODO: RefreshCotroll
 // TODO: Extrach shared logic (fresh)
@@ -82,9 +81,11 @@ export default function ArticlesList({
     return (
         <FlatList
             refreshControl={
-                <RefreshControlWrapper
+                <RefreshControl
                     refreshing={refreshing}
                     onRefresh={handleRefresh}
+                    colors={[theme.colors.primary]}
+                    tintColor={theme.colors.primary}
                 />
             }
             data={filteredArticles}
