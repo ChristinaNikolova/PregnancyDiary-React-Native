@@ -80,7 +80,7 @@ export default function ArticleDetails({ navigation, route }) {
     };
 
     const handlePress = () => {
-        navigation.popTo(ROUTES.MAIN, {
+        navigation.popTo(ROUTES.MAIN_NAVIGATOR, {
             screen: ROUTES.BLOG_TAB,
             params: {
                 screen: ROUTES.BLOG,

@@ -17,7 +17,7 @@ export const homeMessages = {
 
 export const shortcutsTiles = {
     WEEKS: "Weeks",
-    MEMORIES: "Memories",
+    MOMENTS: "Moments",
     BABY: "Baby",
     FAVOURITES: "Favourites",
 };

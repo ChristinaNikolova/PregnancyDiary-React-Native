@@ -56,7 +56,7 @@ export default function DiaryCard({
                     },
                 ]}
             >
-                <View style={styles.mainContent}>
+                <View style={styles.content}>
                     <Image
                         source={require("../assets/images/welcome.png")}
                         style={[styles.image, !isActive && styles.inactiveImage]}
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
         borderWidth: BORDERS.width.thin,
         borderRadius: BORDERS.radius.xl,
     },
-    mainContent: {
+    content: {
         flexDirection: "row",
         alignItems: "center",
         gap: SPACING.md,

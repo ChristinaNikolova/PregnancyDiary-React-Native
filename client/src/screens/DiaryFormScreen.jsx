@@ -58,11 +58,11 @@ export default function DiaryFormScreen({ navigation, route }) {
             );
 
             if (isEditMode) {
-                navigation.navigate(ROUTES.MAIN, {
+                navigation.navigate(ROUTES.MAIN_NAVIGATOR, {
                     screen: "Diaries",
                 });
             } else {
-                navigation.navigate(ROUTES.MAIN);
+                navigation.navigate(ROUTES.MAIN_NAVIGATOR);
             }
         } catch (err) {
             console.error(err.response?.data || err.message);

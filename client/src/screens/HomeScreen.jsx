@@ -57,10 +57,10 @@ export default function HomeScreen({ navigation }) {
                 }),
         },
         {
-            id: "memories",
-            title: shortcutsTiles.MEMORIES,
+            id: "moments",
+            title: shortcutsTiles.MOMENTS,
             icon: "reader-outline",
-            handlePress: () => navigation.navigate("Memories"),
+            handlePress: () => navigation.navigate("Moments"),
         },
         {
             id: "baby",
