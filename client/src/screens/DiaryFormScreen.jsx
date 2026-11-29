@@ -11,6 +11,7 @@ import useForm from "../hooks/useForm";
 import { apiPaths } from "../utils/constants/api";
 import { ROUTES } from "../navigation/routes";
 import { babyGenderOptions, httpMethods } from "../utils/constants/global";
+import { formHelpers } from "../utils/helpers/form";
 import { SPACING } from "../theme";
 
 export default function DiaryFormScreen({ navigation, route }) {
@@ -31,15 +32,6 @@ export default function DiaryFormScreen({ navigation, route }) {
         "diary",
         initialValues,
     );
-
-    const handleDateChange = (fieldName, value) => {
-        fieldHandler(fieldName).onChange(value);
-        fieldHandler(fieldName).onBlur();
-    };
-
-    const handleDateBlur = (fieldName) => {
-        fieldHandler(fieldName).onBlur();
-    };
 
     async function handleSubmit(data) {
         try {
@@ -102,8 +94,10 @@ export default function DiaryFormScreen({ navigation, route }) {
                     placeholder="Select your due date"
                     minimumDate={new Date()}
                     error={errors.dueDate}
-                    onChange={(value) => handleDateChange("dueDate", value)}
-                    onBlur={() => handleDateBlur("dueDate")}
+                    onChange={(value) =>
+                        formHelpers.handleDateChange(fieldHandler, "dueDate", value)
+                    }
+                    onBlur={() => formHelpers.handleDateBlur(fieldHandler, "dueDate")}
                 />
                 <FormSelectInput
                     fieldName="gender"

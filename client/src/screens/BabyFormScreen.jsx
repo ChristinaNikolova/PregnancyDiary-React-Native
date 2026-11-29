@@ -1,8 +1,3 @@
-import { useState } from "react";
-import useFetch from "../hooks/useFetch";
-import useForm from "../hooks/useForm";
-import usePhotoPicker from "../hooks/usePhotoPicker";
-import useThemeContext from "../contexts/theme/useThemeContext";
 import { View, StyleSheet } from "react-native";
 import FormWrapper from "../components/form/FormWrapper";
 import FormInput from "../components/form/FormInput";
@@ -13,7 +8,13 @@ import FormHeaderContainer from "../components/form/FormHeaderContainer";
 import ServerError from "../components/shared/ServerError";
 import ProfilePicture from "../components/profile/ProfilePicture";
 import PressableTag from "../components/shared/PressableTag";
+import { useState } from "react";
+import useFetch from "../hooks/useFetch";
+import useForm from "../hooks/useForm";
+import usePhotoPicker from "../hooks/usePhotoPicker";
+import useThemeContext from "../contexts/theme/useThemeContext";
 import { babyGenderOptions, httpMethods } from "../utils/constants/global";
+import { formHelpers } from "../utils/helpers/form";
 import { apiPaths } from "../utils/constants/api";
 import { SPACING } from "../theme";
 
@@ -44,15 +45,6 @@ export default function BabyFormScreen({ navigation, route }) {
         "baby",
         initialValues,
     );
-
-    const handleDateChange = (fieldName, value) => {
-        fieldHandler(fieldName).onChange(value);
-        fieldHandler(fieldName).onBlur();
-    };
-
-    const handleDateBlur = (fieldName) => {
-        fieldHandler(fieldName).onBlur();
-    };
 
     async function handleSubmit(data) {
         try {
@@ -146,16 +138,20 @@ export default function BabyFormScreen({ navigation, route }) {
                     placeholder="Select date of birth"
                     maximumDate={new Date()}
                     error={errors.birthDate}
-                    onChange={(value) => handleDateChange("birthDate", value)}
-                    onBlur={() => handleDateBlur("birthDate")}
+                    onChange={(value) =>
+                        formHelpers.handleDateChange(fieldHandler, "birthDate", value)
+                    }
+                    onBlur={() => formHelpers.handleDateBlur(fieldHandler, "birthDate")}
                 />
                 <FormDatePickerInput
                     value={values.birthTime}
                     placeholder="Select time of the birth"
                     mode="time"
                     error={errors.birthTime}
-                    onChange={(value) => handleDateChange("birthTime", value)}
-                    onBlur={() => handleDateBlur("birthTime")}
+                    onChange={(value) =>
+                        formHelpers.handleDateChange(fieldHandler, "birthTime", value)
+                    }
+                    onBlur={() => formHelpers.handleDateBlur(fieldHandler, "birthTime")}
                 />
                 <FormSelectInput
                     fieldName="gender"
