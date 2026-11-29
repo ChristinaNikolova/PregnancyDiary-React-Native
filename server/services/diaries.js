@@ -20,7 +20,6 @@ const {
   averageBabyWeight,
   averageBabyHeight,
 } = require("../utils/constants/week");
-const { getById: getWeekById } = require("./weeks");
 
 async function create(title, description, dueDate, gender, userId) {
   const isDateValid = isDueDateValid(dueDate);

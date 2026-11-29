@@ -1,9 +1,5 @@
 export const global = {
     REQUIRED_INPUT: "Input is required",
-    // todo do we need this?
-    REQUIRED_MAX_LEN(name, max) {
-        return `${name} should be at most ${max} characters`;
-    },
     REQUIRED_MIN_MAX_LEN(name, min, max) {
         return `${name} should be between ${min} and ${max} characters`;
     },

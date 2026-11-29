@@ -7,7 +7,6 @@ const {
 } = require("../services/articles");
 const { mapErrors } = require("../utils/parser");
 
-// TODO hasUser
 router.get("/", hasUser(), async (req, res) => {
   try {
     const { limit } = req.query;
