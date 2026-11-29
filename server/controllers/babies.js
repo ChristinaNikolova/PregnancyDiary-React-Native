@@ -2,7 +2,12 @@ const router = require("express").Router();
 const { hasUser } = require("../middlewares/guards");
 const upload = require("../middlewares/upload");
 const { validatePicture } = require("../middlewares/validatePicture");
-const { create, getById, update, updatePicture } = require("../services/babies");
+const {
+  create,
+  getById,
+  update,
+  updatePicture,
+} = require("../services/babies");
 const { uploadImage } = require("../utils/helpers/cloudinary");
 const { mapErrors } = require("../utils/parser");
 
@@ -23,29 +28,6 @@ router.post("/", hasUser(), async (req, res) => {
     res.status(400).json({ message });
   }
 });
-
-router.put(
-  "/:id/picture",
-  hasUser(),
-  upload.single("picture"),
-  validatePicture,
-  async (req, res) => {
-    try {
-      const result = await uploadImage(
-        req.file.buffer,
-        "pregnancy-diary/baby-pictures"
-      );
-      const baby = await updatePicture(
-        req.params.id,
-        result.secure_url,
-        result.public_id
-      );
-      res.json(baby);
-    } catch (error) {
-      const message = mapErrors(error);
-      res.status(400).json({ message });
-    }
-  });
 
 router.get("/:id", hasUser(), async (req, res) => {
   try {
@@ -76,5 +58,29 @@ router.put("/:id", hasUser(), async (req, res) => {
     res.status(400).json({ message });
   }
 });
+
+router.put(
+  "/:id/picture",
+  hasUser(),
+  upload.single("picture"),
+  validatePicture,
+  async (req, res) => {
+    try {
+      const result = await uploadImage(
+        req.file.buffer,
+        "pregnancy-diary/baby-pictures",
+      );
+      const baby = await updatePicture(
+        req.params.id,
+        result.secure_url,
+        result.public_id,
+      );
+      res.json(baby);
+    } catch (error) {
+      const message = mapErrors(error);
+      res.status(400).json({ message });
+    }
+  },
+);
 
 module.exports = router;

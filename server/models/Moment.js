@@ -1,4 +1,8 @@
-const { Schema, model } = require("mongoose");
+const {
+  Schema,
+  model,
+  Types: { ObjectId },
+} = require("mongoose");
 const { moment } = require("../utils/constants/model");
 const { date } = require("../utils/constants/global");
 
@@ -31,6 +35,11 @@ const momentSchema = new Schema({
       moment.CONTENT_MAX_LEN,
       `Content should be maximal ${moment.CONTENT_MAX_LEN} characters long`,
     ],
+  },
+  picture: {
+    type: ObjectId,
+    ref: "Picture",
+    default: null,
   },
 });
 
