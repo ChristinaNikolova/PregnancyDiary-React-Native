@@ -6,6 +6,7 @@ import SwitchContainer from "./SwitchContainer";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useSwipeable from "../hooks/useSwipeable";
 import { BORDERS, EFFECTS, SPACING, TYPOGRAPHY } from "../theme";
+import { useState } from "react";
 
 export default function DiaryCard({
     id,
@@ -13,12 +14,15 @@ export default function DiaryCard({
     subtitle,
     dueDate,
     isActive = false,
+    description,
     handleToggle,
     handleEdit,
     handleDelete,
 }) {
     const { theme } = useThemeContext();
     const swipeProps = useSwipeable();
+
+    const [expanded, setExpanded] = useState(false);
 
     const renderRightActions = (progress) => (
         <>
@@ -40,80 +44,116 @@ export default function DiaryCard({
             renderRightActions={renderRightActions}
             {...swipeProps}
         >
-            <Pressable
-                style={({ pressed }) => [
+            <View
+                style={[
                     styles.container,
                     {
-                        backgroundColor: pressed
-                            ? theme.colors.secondary
-                            : isActive
-                                ? theme.colors.surface
-                                : theme.colors.background,
+                        backgroundColor: isActive
+                            ? theme.colors.surface
+                            : theme.colors.background,
                         borderColor: isActive ? theme.colors.primary : theme.colors.border,
                     },
                 ]}
-                onPress={null}
             >
-                <Image
-                    source={require("../assets/images/welcome.png")}
-                    style={[styles.image, !isActive && styles.inactiveImage]}
-                    resizeMode="cover"
-                />
-                <View style={styles.info}>
-                    <Text
-                        style={[
-                            styles.title,
-                            {
-                                color: isActive
-                                    ? theme.colors.text
-                                    : theme.colors.textSecondary,
-                            },
-                        ]}
-                    >
-                        {title}
-                    </Text>
-                    <Text
-                        style={[
-                            styles.subtitle,
-                            {
-                                color: isActive
-                                    ? theme.colors.text
-                                    : theme.colors.textSecondary,
-                            },
-                        ]}
-                    >
-                        Week {subtitle}
-                    </Text>
-                    <Text style={[styles.dueDate, { color: theme.colors.textSecondary }]}>
-                        {dueDate}
-                    </Text>
-                    <Tag text={isActive ? "Active" : "Inactive"} />
-                </View>
-                <View style={styles.switch}>
-                    <Text
-                        style={[styles.switchLabel, { color: theme.colors.textSecondary }]}
-                    >
-                        {isActive ? "Current" : "Make active"}
-                    </Text>
-                    <SwitchContainer
-                        switchValue={isActive}
-                        onPress={() => handleToggle(id)}
+                <View style={styles.mainContent}>
+                    <Image
+                        source={require("../assets/images/welcome.png")}
+                        style={[styles.image, !isActive && styles.inactiveImage]}
+                        resizeMode="cover"
                     />
+                    <View style={styles.info}>
+                        <Text
+                            style={[
+                                styles.title,
+                                {
+                                    color: isActive
+                                        ? theme.colors.text
+                                        : theme.colors.textSecondary,
+                                },
+                            ]}
+                        >
+                            {title}
+                        </Text>
+                        <Text
+                            style={[
+                                styles.subtitle,
+                                {
+                                    color: isActive
+                                        ? theme.colors.text
+                                        : theme.colors.textSecondary,
+                                },
+                            ]}
+                        >
+                            Week {subtitle}
+                        </Text>
+                        <Text
+                            style={[styles.dueDate, { color: theme.colors.textSecondary }]}
+                        >
+                            {dueDate}
+                        </Text>
+                        <Tag text={isActive ? "Active" : "Inactive"} />
+                    </View>
+                    <View style={styles.switch}>
+                        <Text
+                            style={[
+                                styles.switchLabel,
+                                { color: theme.colors.textSecondary },
+                            ]}
+                        >
+                            {isActive ? "Current" : "Make active"}
+                        </Text>
+                        <SwitchContainer
+                            switchValue={isActive}
+                            onPress={() => handleToggle(id)}
+                        />
+                    </View>
                 </View>
-            </Pressable>
+                <View style={styles.descriptionSection}>
+                    <Pressable onPress={() => setExpanded((prev) => !prev)}>
+                        <Text
+                            style={[
+                                styles.descriptionAction,
+                                { color: theme.colors.primary },
+                            ]}
+                        >
+                            {expanded ? "Hide description" : "Show description"}
+                        </Text>
+                    </Pressable>
+                    {expanded ? (
+                        <View
+                            style={[
+                                styles.descriptionContainer,
+                                { backgroundColor: theme.colors.background },
+                            ]}
+                        >
+                            <Text
+                                style={[
+                                    styles.description,
+                                    { color: theme.colors.textSecondary },
+                                ]}
+                            >
+                                {description}
+                            </Text>
+                        </View>
+                    ) : null}
+                </View>
+            </View>
         </ReanimatedSwipeable>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
-        flexDirection: "row",
-        alignItems: "center",
         gap: SPACING.md,
         minHeight: 132,
         padding: SPACING.md,
         borderWidth: BORDERS.width.thin,
         borderRadius: BORDERS.radius.xl,
+    },
+    mainContent: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: SPACING.md,
     },
     image: {
         width: "30%",
@@ -148,5 +188,21 @@ const styles = StyleSheet.create({
     switchLabel: {
         fontFamily: TYPOGRAPHY.fontFamily.semiBold,
         fontSize: TYPOGRAPHY.fontSize.xs,
+    },
+    descriptionSection: {
+        gap: SPACING.sm,
+    },
+    descriptionContainer: {
+        padding: SPACING.md,
+        borderRadius: BORDERS.radius.md,
+    },
+    description: {
+        fontFamily: TYPOGRAPHY.fontFamily.regular,
+        fontSize: TYPOGRAPHY.fontSize.sm,
+        lineHeight: TYPOGRAPHY.lineHeight.sm,
+    },
+    descriptionAction: {
+        fontFamily: TYPOGRAPHY.fontFamily.semiBold,
+        fontSize: TYPOGRAPHY.fontSize.sm,
     },
 });
