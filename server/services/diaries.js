@@ -70,7 +70,7 @@ async function setActiveDiary(userId, diaryId) {
   return all(userId);
 }
 
-async function getActive(userId) {
+async function getActiveDiary(userId) {
   const diary = await Diary.findOne({
     creator: new ObjectId(userId),
     isActive: true,
@@ -168,7 +168,7 @@ async function getWeeks() {
 
 module.exports = {
   create,
-  getActive,
+  getActiveDiary,
   all,
   deleteById,
   getById,

@@ -4,9 +4,8 @@ const {
   create,
   all,
   deleteById,
-  getById,
   update,
-  getActive,
+  getActiveDiary,
   getWeeksById,
   getWeekByDiaryId,
   getMomentsById,
@@ -45,7 +44,7 @@ router.get("/", hasUser(), async (req, res) => {
 router.get("/active", hasUser(), async (req, res) => {
   try {
     const userId = req.user._id;
-    const diary = await getActive(userId);
+    const diary = await getActiveDiary(userId);
     res.json(diary);
   } catch (error) {
     const message = mapErrors(error);
@@ -97,18 +96,6 @@ router.delete("/:id", hasUser(), async (req, res) => {
     res.status(400).json({ message });
   }
 });
-
-// todo test this
-// router.get("/:id", hasUser(), async (req, res) => {
-//   try {
-//     const id = req.params.id;
-//     const diary = await getById(id, true);
-//     res.json(diary);
-//   } catch (error) {
-//     const message = mapErrors(error);
-//     res.status(400).json({ message });
-//   }
-// });
 
 router.put("/:id", hasUser(), async (req, res) => {
   try {
