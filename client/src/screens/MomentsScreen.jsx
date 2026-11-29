@@ -1,25 +1,37 @@
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { Alert, FlatList, StyleSheet, Text, View } from "react-native";
 import MomentCard from "../components/MomentCard";
 import EmptyState from "../components/shared/EmptyState";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
+import { useState } from "react";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
 import { apiPaths } from "../utils/constants/api";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
 import { errorMessagesNoItems } from "../utils/constants/global";
 import { SPACING, TYPOGRAPHY } from "../theme";
+import RefreshControlWrapper from "../components/shared/RefreshControlWrapper";
 
-// todo pull to refresh
 // todo sort by date asc/desc
 export default function MomentsScreen({ route }) {
     const diaryId = route.params.diaryId;
-    const { theme } = useThemeContext();
 
-    const {
-        values: moments,
-        execute,
-        loading,
-    } = useFetch(`${apiPaths.DIARIES}/${diaryId}/moments`);
+    const { theme } = useThemeContext();
+    const [refreshing, setRefreshing] = useState(false);
+
+    const url = `${apiPaths.DIARIES}/${diaryId}/moments`;
+    const { values: moments, execute, loading } = useFetch(url);
+
+    const handleRefresh = async () => {
+        setRefreshing(true);
+
+        try {
+            await execute(url);
+        } catch (error) {
+            Alert.alert("Error", error.message);
+        } finally {
+            setRefreshing(false);
+        }
+    };
 
     console.log(moments);
 
@@ -41,8 +53,14 @@ export default function MomentsScreen({ route }) {
                 data={moments ?? []}
                 renderItem={({ item }) => <MomentCard moment={item} />}
                 keyExtractor={(item) => item.id}
-                contentContainerStyle={styles.list}
+                contentContainerStyle={styles.content}
                 showsVerticalScrollIndicator={false}
+                refreshControl={
+                    <RefreshControlWrapper
+                        refreshing={refreshing}
+                        onRefresh={handleRefresh}
+                    />
+                }
                 ListHeaderComponent={
                     <View style={styles.header}>
                         <Text style={[styles.title, { color: theme.colors.text }]}>
@@ -86,7 +104,7 @@ const styles = StyleSheet.create({
         fontFamily: TYPOGRAPHY.fontFamily.regular,
         fontSize: TYPOGRAPHY.fontSize.sm,
     },
-    list: {
+    content: {
         gap: SPACING.md,
         paddingBottom: SPACING.md,
     },

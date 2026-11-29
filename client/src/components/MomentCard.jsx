@@ -4,7 +4,7 @@ import Icon from "./shared/Icon";
 import { BORDERS, SPACING, TYPOGRAPHY } from "../theme";
 // todo diaries list add image for dark mode
 // todo moment list add image for dark mode
-export default function MomentCard() {
+export default function MomentCard({ moment }) {
     const { theme } = useThemeContext();
 
     return (
@@ -18,7 +18,7 @@ export default function MomentCard() {
             ]}
         >
             <View style={styles.imageContainer}>
-                {moment.picture ? (
+                {moment?.picture ? (
                     <Image
                         source={require("../assets/images/welcome.png")}
                         style={styles.image}
@@ -43,7 +43,7 @@ export default function MomentCard() {
                 <View style={styles.dateContainer}>
                     <Icon name="calendar" size={16} color={theme.colors.primary} />
                     <Text style={[styles.date, { color: theme.colors.textSecondary }]}>
-                        {moment.date}
+                        {moment?.date}
                     </Text>
                 </View>
 
@@ -51,14 +51,14 @@ export default function MomentCard() {
                     style={[styles.title, { color: theme.colors.text }]}
                     numberOfLines={1}
                 >
-                    {moment.title}
+                    {moment?.title}
                 </Text>
 
                 <Text
                     style={[styles.description, { color: theme.colors.textSecondary }]}
                     numberOfLines={2}
                 >
-                    {moment.content}
+                    {moment?.content}
                 </Text>
             </View>
 

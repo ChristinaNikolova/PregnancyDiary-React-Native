@@ -21,7 +21,6 @@ function isGuest() {
 }
 
 module.exports = {
-  isAdmin,
   hasUser,
   isGuest,
 };
