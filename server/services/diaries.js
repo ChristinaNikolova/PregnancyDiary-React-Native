@@ -115,7 +115,12 @@ async function getWeeksById(id) {
 }
 
 async function getMomentsById(id) {
-  const diary = await Diary.findById(id).populate("moments");
+  const diary = await Diary.findById(id).populate({
+    path: "moments",
+    populate: {
+      path: "picture",
+    },
+  });
   return diary.moments
     .sort((a, b) => b.date.localeCompare(a.date))
     .map(momentViewModel);
