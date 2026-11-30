@@ -23,7 +23,7 @@ export default function UpdateProfileScreen() {
     const [profilePicture, setProfilePicture] = useState(null);
     const navigation = useNavigation();
 
-    const { showPickerOptions } = usePhotoPicker({
+    const { showPickerOptions, isPicking } = usePhotoPicker({
         onChange: setProfilePicture,
     });
 
@@ -76,9 +76,10 @@ export default function UpdateProfileScreen() {
 
     const handlePress = showPickerOptions;
 
-    // todo add loading while open gallery/camera
+    const isLoading = loading || isPicking;
+
     return (
-        <FormWrapper>
+        <FormWrapper loading={isLoading}>
             <View style={styles.container}>
                 <View style={styles.picture}>
                     <ProfilePicture
@@ -121,8 +122,7 @@ export default function UpdateProfileScreen() {
                 </View>
                 <PrimaryButton
                     buttonText="Save"
-                    disabled={disabledForm() || loading}
-                    loading={loading}
+                    disabled={disabledForm() || isLoading}
                     handlePress={submitHandler}
                 />
             </View>

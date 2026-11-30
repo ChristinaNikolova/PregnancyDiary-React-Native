@@ -53,7 +53,7 @@ export default function UpdateWeekScreen({ route, navigation }) {
     }
 
     return (
-        <FormWrapper>
+        <FormWrapper loading={loading}>
             <FormHeaderContainer
                 title="Update Measurements"
                 subTitle={data?.title + " week"}
@@ -82,7 +82,11 @@ export default function UpdateWeekScreen({ route, navigation }) {
                         />
                     </View>
                     <View style={styles.button}>
-                        <PrimaryButton buttonText="Save" handlePress={submitHandler} />
+                        <PrimaryButton
+                            buttonText="Save"
+                            disabled={loading}
+                            handlePress={submitHandler}
+                        />
                     </View>
                 </>
             ) : null}

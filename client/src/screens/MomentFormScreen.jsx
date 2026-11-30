@@ -154,7 +154,6 @@ export default function MomentFormScreen({ route, navigation }) {
                 <PrimaryButton
                     buttonText="Save"
                     disabled={disabledForm() || isLoading}
-                    loading={loading}
                     handlePress={submitHandler}
                 />
             </View>

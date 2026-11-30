@@ -62,7 +62,7 @@ export default function DiaryFormScreen({ navigation, route }) {
     }
     // todo constants
     return (
-        <FormWrapper>
+        <FormWrapper loading={loading}>
             <FormHeaderContainer
                 title={isEditMode ? "Edit your diary" : "Create your diary"}
                 subTitle={
@@ -112,7 +112,6 @@ export default function DiaryFormScreen({ navigation, route }) {
                 <PrimaryButton
                     buttonText="Save"
                     disabled={disabledForm() || loading}
-                    loading={loading}
                     handlePress={submitHandler}
                 />
             </View>

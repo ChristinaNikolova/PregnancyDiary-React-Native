@@ -36,7 +36,7 @@ export default function BabyFormScreen({ navigation, route }) {
     };
 
     const [babyPicture, setBabyPicture] = useState(null);
-    const { showPickerOptions } = usePhotoPicker({
+    const { showPickerOptions, isPicking } = usePhotoPicker({
         onChange: setBabyPicture,
     });
 
@@ -92,9 +92,10 @@ export default function BabyFormScreen({ navigation, route }) {
             console.error(err.response?.data || err.message);
         }
     }
+    const isLoading = loading || isPicking;
 
     return (
-        <FormWrapper>
+        <FormWrapper loading={isLoading}>
             <FormHeaderContainer
                 title={isEditMode ? "Update Baby Profile" : "Create Baby Profile"}
                 subTitle={
@@ -183,8 +184,7 @@ export default function BabyFormScreen({ navigation, route }) {
             <View style={styles.button}>
                 <PrimaryButton
                     buttonText="Save"
-                    disabled={disabledForm() || loading}
-                    loading={loading}
+                    disabled={disabledForm() || isLoading}
                     handlePress={submitHandler}
                 />
             </View>

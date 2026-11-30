@@ -12,18 +12,18 @@ import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { httpMethods } from "../utils/constants/global";
 
-const initialValues = {
-    firstName: "",
-    lastName: "",
-    email: "",
-    password: "",
-    rePass: "",
-};
-
 export default function RegisterScreen() {
     const { userAuth } = useAuthContext();
 
     const { execute, loading, serverError } = useFetch();
+
+    const initialValues = {
+        firstName: "",
+        lastName: "",
+        email: "",
+        password: "",
+        rePass: "",
+    };
 
     const { fieldHandler, submitHandler, errors, disabledForm } = useForm(
         handleRegister,
@@ -50,7 +50,7 @@ export default function RegisterScreen() {
     }
 
     return (
-        <FormWrapper>
+        <FormWrapper loading={loading}>
             <FormHeaderContainer
                 title="Create account"
                 subTitle="Start your special journey with us."
@@ -102,7 +102,6 @@ export default function RegisterScreen() {
                     <PrimaryButton
                         buttonText="Register"
                         disabled={disabledForm() || loading}
-                        loading={loading}
                         handlePress={submitHandler}
                     />
                 </View>

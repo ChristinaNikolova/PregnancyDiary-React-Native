@@ -12,15 +12,15 @@ import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { httpMethods } from "../utils/constants/global";
 
-const initialValues = {
-    email: "",
-    password: "",
-};
-
 export default function LoginScreen() {
     const { userAuth } = useAuthContext();
 
     const { execute, loading, serverError } = useFetch();
+
+    const initialValues = {
+        email: "",
+        password: "",
+    };
 
     const { fieldHandler, submitHandler, errors, disabledForm } = useForm(
         handleLogin,
@@ -42,7 +42,7 @@ export default function LoginScreen() {
     }
 
     return (
-        <FormWrapper>
+        <FormWrapper loading={loading}>
             <FormHeaderContainer
                 title="Login"
                 subTitle="Welcome back! Your journey continues here."
@@ -70,7 +70,6 @@ export default function LoginScreen() {
                     <PrimaryButton
                         buttonText="Login"
                         disabled={disabledForm() || loading}
-                        loading={loading}
                         handlePress={submitHandler}
                     />
                 </View>
