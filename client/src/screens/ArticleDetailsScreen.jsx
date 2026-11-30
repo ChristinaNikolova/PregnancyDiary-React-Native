@@ -1,4 +1,3 @@
-import * as Clipboard from "expo-clipboard";
 import { useEffect, useState } from "react";
 import {
     Alert,
@@ -17,6 +16,7 @@ import PressableTag from "../components/shared/PressableTag";
 import SwipeHint from "../components/shared/SwipeHint";
 import useAuthContext from "../contexts/auth/useAuthContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
+import useClipboard from "../hooks/useClipboard";
 import useFetch from "../hooks/useFetch";
 import useSwipeNavigation from "../hooks/useSwipeNavigation";
 import { ROUTES } from "../navigation/routes";
@@ -30,6 +30,7 @@ import { httpMethods } from "../utils/constants/global";
 export default function ArticleDetails({ navigation, route }) {
     const articleIds = route.params.articleIds;
     const { theme } = useThemeContext();
+    const { copyToClipboard, isCopied } = useClipboard();
 
     const [articleId, setArticleId] = useState(route.params.id);
     const [isChangingArticle, setIsChangingArticle] = useState(false);
@@ -76,9 +77,8 @@ export default function ArticleDetails({ navigation, route }) {
         }
     }, [loading]);
 
-    const handleCopy = async () => {
-        const content = article.content.join("\n\n");
-        await Clipboard.setStringAsync(content);
+    const handleCopy = () => {
+        copyToClipboard(article.content.join("\n\n"));
     };
 
     const handleRefresh = async () => {
@@ -172,7 +172,10 @@ export default function ArticleDetails({ navigation, route }) {
                                 likes
                             </Text>
                         </View>
-                        <PressableIcon iconName="copy-outline" handlePress={handleCopy} />
+                        <PressableIcon
+                            iconName={isCopied ? "checkmark" : "copy-outline"}
+                            handlePress={handleCopy}
+                        />
                     </View>
                     <View style={styles.articleContent}>
                         {article?.content?.map((paragraph, index) => (
