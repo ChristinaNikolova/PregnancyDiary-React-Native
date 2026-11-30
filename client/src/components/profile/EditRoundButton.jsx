@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
-import { BORDERS } from "../../theme";
+import { BORDERS, SPACING } from "../../theme";
 import PressableIcon from "../shared/PressableIcon";
 
 export default function EditRoundButton({
@@ -28,10 +28,10 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         position: "absolute",
-        right: 0,
-        bottom: 0,
-        width: 36,
-        height: 36,
+        right: SPACING.xs,
+        bottom: SPACING.xs,
+        width: SPACING.xxxl,
+        height: SPACING.xxxl,
         borderRadius: BORDERS.radius.round,
     },
 });
