@@ -7,11 +7,13 @@ import {
     useNativeGesture,
 } from "react-native-gesture-handler";
 import Icon from "../components/shared/Icon";
+import PressableIcon from "../components/shared/PressableIcon";
 import SwipeHint from "../components/shared/SwipeHint";
 import Tag from "../components/shared/Tag";
 import BabySingleMeasurement from "../components/week/BabySingleMeasurement";
 import SwipeableMeasurements from "../components/week/SwipeableMeasurements";
 import useThemeContext from "../contexts/theme/useThemeContext";
+import useClipboard from "../hooks/useClipboard";
 import useFetch from "../hooks/useFetch";
 import useSwipeNavigation from "../hooks/useSwipeNavigation";
 import { BORDERS, SPACING, TYPOGRAPHY } from "../theme";
@@ -24,6 +26,7 @@ import { triggerHaptic } from "../utils/native-helpers/haptics";
 export default function WeekDetailsScreen({ route, navigation }) {
     const { id, title, dueDate, weeks } = route.params;
     const { theme } = useThemeContext();
+    const { copyToClipboard, isCopied } = useClipboard();
 
     const isFirstFocus = useRef(true);
     const currentWeekId = useRef(id);
@@ -89,6 +92,10 @@ export default function WeekDetailsScreen({ route, navigation }) {
     const nativeGesture = useNativeGesture({});
     const composedGesture = useExclusiveGestures(swipeGesture, nativeGesture);
 
+    const handleCopy = () => {
+        copyToClipboard(week.text);
+    };
+
     const handleEdit = () => {
         triggerHaptic();
         navigation.navigate("WeekUpdate", { id: currentWeekId.current });
@@ -135,9 +142,15 @@ export default function WeekDetailsScreen({ route, navigation }) {
                     />
                 )}
                 <View style={styles.development}>
-                    <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
-                        Baby development
-                    </Text>
+                    <View style={styles.sectionTitleWrapper}>
+                        <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
+                            Baby development
+                        </Text>
+                        <PressableIcon
+                            iconName={isCopied ? "checkmark" : "copy-outline"}
+                            handlePress={handleCopy}
+                        />
+                    </View>
                     <Text
                         style={[styles.description, { color: theme.colors.textSecondary }]}
                     >
@@ -241,6 +254,10 @@ const styles = StyleSheet.create({
     development: {
         gap: SPACING.md,
         marginVertical: SPACING.xl,
+    },
+    sectionTitleWrapper: {
+        flexDirection: "row",
+        gap: SPACING.md,
     },
     sectionTitle: {
         fontFamily: TYPOGRAPHY.fontFamily.bold,
