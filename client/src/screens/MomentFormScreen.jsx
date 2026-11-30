@@ -4,7 +4,7 @@ import FormDatePickerInput from "../components/form/FormDatePickerInput";
 import FormHeaderContainer from "../components/form/FormHeaderContainer";
 import FormInput from "../components/form/FormInput";
 import FormWrapper from "../components/form/FormWrapper";
-import ProfilePicture from "../components/profile/ProfilePicture";
+import FormPicture from "../components/MomentPicture";
 import PressableTag from "../components/shared/PressableTag";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import ServerError from "../components/shared/ServerError";
@@ -96,7 +96,7 @@ export default function MomentFormScreen({ route, navigation }) {
             {serverError ? <ServerError error={serverError} /> : null}
             <View style={styles.form}>
                 <View style={styles.picture}>
-                    <ProfilePicture
+                    <FormPicture
                         image={
                             picture
                                 ? { uri: picture }
