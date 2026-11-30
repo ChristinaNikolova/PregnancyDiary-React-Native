@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { StyleSheet, View } from "react-native";
 import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import useThemeContext from "../../contexts/theme/useThemeContext";
@@ -14,16 +15,24 @@ export default function SwipeableMeasurements({
     const { theme } = useThemeContext();
     const swipeProps = useSwipeable();
 
+    const swipeableRef = useRef(null);
+
+    const handleEditPress = () => {
+        swipeableRef.current?.close();
+        handlePress();
+    };
+
     const renderRightActions = (progress) => (
         <SwipeableAction
             iconName="pencil"
             progress={progress}
-            handlePress={handlePress}
+            handlePress={handleEditPress}
         />
     );
 
     return (
         <ReanimatedSwipeable
+            ref={swipeableRef}
             renderRightActions={renderRightActions}
             {...swipeProps}
         >

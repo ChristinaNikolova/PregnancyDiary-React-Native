@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import useThemeContext from "../contexts/theme/useThemeContext";
@@ -18,23 +19,36 @@ export default function MomentCard({
     const { theme } = useThemeContext();
     const swipeProps = useSwipeable();
 
+    const swipeableRef = useRef(null);
+
+    const handleEditPress = () => {
+        swipeableRef.current?.close();
+        handleEdit(id);
+    };
+
+    const handleDeletePress = () => {
+        swipeableRef.current?.close();
+        handleDelete(id);
+    };
+
     const renderRightActions = (progress) => (
         <>
             <SwipeableAction
                 iconName="pencil"
                 progress={progress}
-                handlePress={() => handleEdit(id)}
+                handlePress={handleEditPress}
             />
             <SwipeableAction
                 iconName="trash-outline"
                 progress={progress}
-                handlePress={() => handleDelete(id)}
+                handlePress={handleDeletePress}
             />
         </>
     );
 
     return (
         <ReanimatedSwipeable
+            ref={swipeableRef}
             renderRightActions={renderRightActions}
             {...swipeProps}
         >
