@@ -18,7 +18,12 @@ import { errorMessagesNoItems, httpMethods } from "../utils/constants/global";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
 
 // todo sort by date asc/desc
-export default function MomentsScreen({ route }) {
+// todo swipe
+// todo click on moment card
+// todo finish edit
+// todo details view
+// todo clipboard
+export default function MomentsScreen({ route, navigation }) {
     const diaryId = route.params.diaryId;
 
     const { theme } = useThemeContext();
@@ -41,7 +46,10 @@ export default function MomentsScreen({ route }) {
 
     const handleEdit = (id) => {
         triggerHaptic();
-        console.log(id);
+        navigation.navigate("MomentForm", {
+            moment: moments.find((m) => m.id === id),
+            mode: "update",
+        });
     };
 
     const handleDelete = async (id) => {
@@ -91,13 +99,10 @@ export default function MomentsScreen({ route }) {
                     </View>
                 }
                 ListEmptyComponent={
-                    loading ? (
-                        <ListActivityIndicator />
-                    ) : (
-                        <EmptyState text={errorMessagesNoItems.NO_MOMENTS} />
-                    )
+                    <EmptyState text={errorMessagesNoItems.NO_MOMENTS} />
                 }
             />
+            {loading && <ListActivityIndicator overlay />}
         </View>
     );
 }

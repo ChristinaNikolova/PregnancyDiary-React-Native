@@ -32,7 +32,7 @@ export default function MomentFormScreen({ route, navigation }) {
     };
 
     const [picture, setPicture] = useState(null);
-    const { showPickerOptions } = usePhotoPicker({
+    const { showPickerOptions, isPicking } = usePhotoPicker({
         onChange: setPicture,
     });
 
@@ -68,23 +68,31 @@ export default function MomentFormScreen({ route, navigation }) {
                 );
             }
 
-            navigation.getParent().reset({
-                index: 1,
-                routes: [
-                    { name: "MainNavigator" },
-                    {
-                        name: "Moments",
-                        params: { diaryId: result.diaryId },
-                    },
-                ],
-            });
+            if (isEditMode) {
+                // todo navihate to details
+                navigation.goBack();
+            } else {
+                // todo navihate to details
+                navigation.getParent().reset({
+                    index: 1,
+                    routes: [
+                        { name: "MainNavigator" },
+                        {
+                            name: "Moments",
+                            params: { diaryId: result.diaryId },
+                        },
+                    ],
+                });
+            }
         } catch (err) {
             console.error(err.response?.data || err.message);
         }
     }
 
+    const isLoading = loading || isPicking;
+
     return (
-        <FormWrapper>
+        <FormWrapper loading={isLoading}>
             <FormHeaderContainer
                 title={isEditMode ? "Edit your moment" : "Create a moment"}
                 subTitle={
@@ -145,7 +153,7 @@ export default function MomentFormScreen({ route, navigation }) {
             <View style={styles.button}>
                 <PrimaryButton
                     buttonText="Save"
-                    disabled={disabledForm() || loading}
+                    disabled={disabledForm() || isLoading}
                     loading={loading}
                     handlePress={submitHandler}
                 />
