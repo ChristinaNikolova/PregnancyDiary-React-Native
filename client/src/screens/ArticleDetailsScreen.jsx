@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
         flexWrap: "wrap",
         alignItems: "center",
         alignContent: "center",
-        gap: 10,
+        gap: SPACING.sm,
         marginBottom: SPACING.xxl,
     },
     createdAt: {
@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
     likesContainer: {
         flexDirection: "row",
         alignItems: "center",
-        gap: 3,
+        gap: SPACING.xs,
         marginBottom: SPACING.xxl,
     },
     likesCount: {
@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
         fontSize: TYPOGRAPHY.fontSize.sm,
     },
     articleContent: {
-        gap: 16,
+        gap: SPACING.lg,
     },
     paragraph: {
         fontFamily: TYPOGRAPHY.fontFamily.regular,
