@@ -38,10 +38,10 @@ const styles = StyleSheet.create({
     container: {
         flexDirection: "row",
         alignItems: "center",
+        height: 48,
         marginHorizontal: SPACING.lg,
         marginBottom: SPACING.lg,
         paddingHorizontal: SPACING.lg,
-        height: 48,
         borderRadius: BORDERS.radius.xxl,
         borderWidth: BORDERS.width.thin,
     },

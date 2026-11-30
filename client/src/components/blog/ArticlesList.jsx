@@ -14,7 +14,6 @@ import EmptyState from "../shared/EmptyState";
 import ArticleCard from "./ArticleCard";
 
 // TODO: RefreshCotroll
-// TODO: Extrach shared logic (fresh)
 // TODO Loading State
 // todo add alert, loading comonents
 export default function ArticlesList({

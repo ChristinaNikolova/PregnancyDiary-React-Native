@@ -30,9 +30,9 @@ export default function Tag({ text, selected = false }) {
 
 const styles = StyleSheet.create({
     tagWrapper: {
-        minHeight: 32,
         alignSelf: "flex-start",
         justifyContent: "center",
+        minHeight: 32,
         paddingHorizontal: SPACING.lg,
         paddingVertical: SPACING.sm,
         borderRadius: BORDERS.radius.xxl,

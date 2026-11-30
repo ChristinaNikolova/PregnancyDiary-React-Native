@@ -20,7 +20,6 @@ import { triggerHaptic } from "../utils/native-helpers/haptics";
 // todo sort by date asc/desc
 // todo swipe
 // todo click on moment card
-// todo finish edit
 // todo details view
 // todo clipboard
 export default function MomentsScreen({ route, navigation }) {

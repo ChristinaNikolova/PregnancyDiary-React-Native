@@ -22,11 +22,11 @@ export default function ServerError({ error }) {
 
 const styles = StyleSheet.create({
     errorContainer: {
-        borderWidth: BORDERS.width.thin,
-        borderRadius: BORDERS.radius.md,
         padding: SPACING.md,
         marginTop: SPACING.sm,
         marginBottom: SPACING.md,
+        borderWidth: BORDERS.width.thin,
+        borderRadius: BORDERS.radius.md,
     },
     error: {
         fontFamily: TYPOGRAPHY.fontFamily.medium,

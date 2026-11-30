@@ -31,8 +31,8 @@ const styles = StyleSheet.create({
         flexGrow: 0,
     },
     container: {
+        gap: SPACING.sm,
         paddingHorizontal: SPACING.lg,
         paddingBottom: SPACING.lg,
-        gap: 8,
     },
 });

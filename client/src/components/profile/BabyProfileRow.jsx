@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
     },
     info: {
         flex: 1,
-        gap: 2,
+        gap: SPACING.xs,
     },
     label: {
         fontFamily: TYPOGRAPHY.fontFamily.semiBold,

@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     container: {
         flexDirection: "row",
         alignItems: "center",
-        gap: 16,
+        gap: SPACING.lg,
         paddingVertical: SPACING.md,
         paddingHorizontal: SPACING.xl,
         borderBottomWidth: BORDERS.width.thin,
