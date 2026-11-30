@@ -42,15 +42,16 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         alignSelf: "center",
-        width: "70%",
+        width: "75%",
         paddingVertical: SPACING.lg,
         paddingHorizontal: SPACING.xxl,
         borderRadius: BORDERS.radius.round,
     },
     buttonText: {
         fontFamily: TYPOGRAPHY.fontFamily.medium,
-        fontSize: TYPOGRAPHY.fontSize.sm,
+        fontSize: TYPOGRAPHY.fontSize.md,
         textTransform: "capitalize",
+        textAlign: "center",
     },
     disabledButton: {
         opacity: EFFECTS.disabledOpacity,
