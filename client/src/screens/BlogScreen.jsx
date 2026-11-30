@@ -18,7 +18,6 @@ export default function BlogScreen({ navigation, route }) {
     const [pressedTagId, setPressedTagId] = useState(categoryId || "");
     const [showFavourites, setShowFavourites] = useState(false);
 
-    // TODO try not to use useEffect in the components!!!!
     useEffect(() => {
         if (categoryId) {
             setPressedTagId(categoryId);
@@ -44,7 +43,11 @@ export default function BlogScreen({ navigation, route }) {
 
     return (
         <View style={[styles.screen, { backgroundColor: theme.colors.background }]}>
-            <ArticleSearch searchQuery={searchQuery} handleSearch={handleSearch} />
+            <ArticleSearch
+                searchQuery={searchQuery}
+                handleSearch={handleSearch}
+                placeholder="Search articles..."
+            />
             <ArticleCategories selectedId={pressedTagId} handlePress={handlePress} />
             {showFavourites && <ClearButton handlePress={handleClearFavourites} />}
             <ArticlesList

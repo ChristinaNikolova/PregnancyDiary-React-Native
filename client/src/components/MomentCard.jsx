@@ -1,9 +1,10 @@
 import { useRef } from "react";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useSwipeable from "../hooks/useSwipeable";
-import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../theme";
+import { BORDERS, EFFECTS, SIZES, SPACING, TYPOGRAPHY } from "../theme";
+import { triggerHaptic } from "../utils/native-helpers/haptics";
 import Icon from "./shared/Icon";
 import SwipeableAction from "./shared/SwipeableAction";
 
@@ -31,6 +32,11 @@ export default function MomentCard({
         handleDelete(id);
     };
 
+    const handlePress = () => {
+        triggerHaptic();
+        console.log(id);
+    };
+
     const renderRightActions = (progress) => (
         <>
             <SwipeableAction
@@ -52,14 +58,13 @@ export default function MomentCard({
             renderRightActions={renderRightActions}
             {...swipeProps}
         >
-            <View
-                style={[
+            <Pressable
+                style={({ pressed }) => [
                     styles.container,
-                    {
-                        backgroundColor: theme.colors.surface,
-                        borderColor: theme.colors.border,
-                    },
+                    { borderBottomColor: theme.colors.border },
+                    pressed && { opacity: EFFECTS.opacity },
                 ]}
+                onPress={handlePress}
             >
                 <View style={styles.imageContainer}>
                     <Image
@@ -97,7 +102,7 @@ export default function MomentCard({
                     </Text>
                 </View>
                 <Icon name="chevron-forward-outline" color={theme.colors.secondary} />
-            </View>
+            </Pressable>
         </ReanimatedSwipeable>
     );
 }
@@ -109,8 +114,7 @@ const styles = StyleSheet.create({
         gap: SPACING.md,
         padding: SPACING.sm,
         minHeight: 120,
-        borderWidth: BORDERS.width.thin,
-        borderRadius: BORDERS.radius.xl,
+        borderBottomWidth: BORDERS.width.thin,
     },
     imageContainer: {
         width: 104,

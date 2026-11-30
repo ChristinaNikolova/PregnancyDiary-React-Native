@@ -4,7 +4,11 @@ import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
 import Icon from "../shared/Icon";
 // TODO UseMemo/UseCallback/useOptimistics/Reducer
 // todo moments swipe -><-
-export default function ArticleSearch({ searchQuery, handleSearch }) {
+export default function ArticleSearch({
+    searchQuery,
+    handleSearch,
+    placeholder,
+}) {
     const { theme } = useThemeContext();
 
     return (
@@ -25,7 +29,7 @@ export default function ArticleSearch({ searchQuery, handleSearch }) {
             <TextInput
                 returnKeyType="search"
                 value={searchQuery}
-                placeholder="Search articles..."
+                placeholder={placeholder}
                 style={[styles.input, { color: theme.colors.text }]}
                 placeholderTextColor={theme.colors.textSecondary}
                 onChangeText={handleSearch}

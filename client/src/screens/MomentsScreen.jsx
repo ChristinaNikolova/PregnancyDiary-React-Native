@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
     Alert,
     FlatList,
@@ -7,6 +7,7 @@ import {
     Text,
     View,
 } from "react-native";
+import ArticleSearch from "../components/blog/ArticleSearch";
 import MomentCard from "../components/MomentCard";
 import EmptyState from "../components/shared/EmptyState";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
@@ -19,17 +20,26 @@ import { triggerHaptic } from "../utils/native-helpers/haptics";
 
 // todo sort by date asc/desc
 // todo swipe
-// todo click on moment card
 // todo details view
 // todo clipboard
 export default function MomentsScreen({ route, navigation }) {
     const diaryId = route.params.diaryId;
 
     const { theme } = useThemeContext();
+
     const [refreshing, setRefreshing] = useState(false);
+    const [searchQuery, setSearchQuery] = useState("");
 
     const url = `${apiPaths.DIARIES}/${diaryId}/moments`;
     const { values: moments, execute, loading } = useFetch(url);
+
+    const filteredMoments = useMemo(() => {
+        const query = searchQuery.trim().toLowerCase();
+
+        return (moments ?? []).filter((moment) =>
+            moment.title.toLowerCase().includes(query),
+        );
+    }, [moments, searchQuery]);
 
     const handleRefresh = async () => {
         setRefreshing(true);
@@ -41,6 +51,10 @@ export default function MomentsScreen({ route, navigation }) {
         } finally {
             setRefreshing(false);
         }
+    };
+
+    const handleSearch = (text) => {
+        setSearchQuery(text);
     };
 
     const handleEdit = (id) => {
@@ -56,13 +70,14 @@ export default function MomentsScreen({ route, navigation }) {
         await execute(`${apiPaths.MOMENTS}/${id}`, httpMethods.DELETE);
         await execute(url);
     };
+    // todo const articleIds = filteredArticles.map((article) => article.id);
 
     return (
         <View
             style={[styles.container, { backgroundColor: theme.colors.background }]}
         >
             <FlatList
-                data={moments ?? []}
+                data={filteredMoments ?? []}
                 renderItem={({ item }) => (
                     <MomentCard
                         id={item.id}
@@ -95,6 +110,11 @@ export default function MomentsScreen({ route, navigation }) {
                         >
                             Your special pregnancy memories
                         </Text>
+                        <ArticleSearch
+                            searchQuery={searchQuery}
+                            handleSearch={handleSearch}
+                            placeholder="Search moments..."
+                        />
                     </View>
                 }
                 ListEmptyComponent={
