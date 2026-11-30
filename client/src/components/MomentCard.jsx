@@ -1,8 +1,11 @@
 import { Image, StyleSheet, Text, View } from "react-native";
+import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import useThemeContext from "../contexts/theme/useThemeContext";
+import useSwipeable from "../hooks/useSwipeable";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../theme";
 import Icon from "./shared/Icon";
-// todo show content alll
+import SwipeableAction from "./shared/SwipeableAction";
+
 export default function MomentCard({
     id,
     title,
@@ -13,57 +16,78 @@ export default function MomentCard({
     handleDelete,
 }) {
     const { theme } = useThemeContext();
+    const swipeProps = useSwipeable();
+
+    const renderRightActions = (progress) => (
+        <>
+            <SwipeableAction
+                iconName="pencil"
+                progress={progress}
+                handlePress={() => handleEdit(id)}
+            />
+            <SwipeableAction
+                iconName="trash-outline"
+                progress={progress}
+                handlePress={() => handleDelete(id)}
+            />
+        </>
+    );
 
     return (
-        <View
-            style={[
-                styles.container,
-                {
-                    backgroundColor: theme.colors.surface,
-                    borderColor: theme.colors.border,
-                },
-            ]}
+        <ReanimatedSwipeable
+            renderRightActions={renderRightActions}
+            {...swipeProps}
         >
-            <View style={styles.imageContainer}>
-                <Image
-                    source={
-                        picture?.url
-                            ? { uri: picture.url }
-                            : require("../assets/images/welcome.png")
-                    }
-                    style={styles.image}
-                    resizeMode="cover"
-                />
-            </View>
-            <View style={styles.content}>
-                <View style={styles.dateContainer}>
-                    <Icon
-                        name="calendar-outline"
-                        size={SIZES.iconMedium}
-                        color={theme.colors.primary}
+            <View
+                style={[
+                    styles.container,
+                    {
+                        backgroundColor: theme.colors.surface,
+                        borderColor: theme.colors.border,
+                    },
+                ]}
+            >
+                <View style={styles.imageContainer}>
+                    <Image
+                        source={
+                            picture?.url
+                                ? { uri: picture.url }
+                                : require("../assets/images/welcome.png")
+                        }
+                        style={styles.image}
+                        resizeMode="cover"
                     />
-                    <Text style={[styles.date, { color: theme.colors.textSecondary }]}>
-                        {date}
+                </View>
+                <View style={styles.content}>
+                    <View style={styles.dateContainer}>
+                        <Icon
+                            name="calendar-outline"
+                            size={SIZES.iconMedium}
+                            color={theme.colors.primary}
+                        />
+                        <Text style={[styles.date, { color: theme.colors.textSecondary }]}>
+                            {date}
+                        </Text>
+                    </View>
+                    <Text
+                        style={[styles.title, { color: theme.colors.text }]}
+                        numberOfLines={1}
+                    >
+                        {title}
+                    </Text>
+                    <Text
+                        style={[styles.description, { color: theme.colors.textSecondary }]}
+                        numberOfLines={2}
+                    >
+                        {content}
                     </Text>
                 </View>
-                <Text
-                    style={[styles.title, { color: theme.colors.text }]}
-                    numberOfLines={1}
-                >
-                    {title}
-                </Text>
-                <Text
-                    style={[styles.description, { color: theme.colors.textSecondary }]}
-                    numberOfLines={2}
-                >
-                    {content}
-                </Text>
+                <Icon name="chevron-forward-outline" color={theme.colors.secondary} />
             </View>
-            <Icon name="chevron-forward-outline" color={theme.colors.secondary} />
-        </View>
+        </ReanimatedSwipeable>
     );
 }
-// todo cleanup styles
+
 const styles = StyleSheet.create({
     container: {
         flexDirection: "row",
@@ -105,28 +129,5 @@ const styles = StyleSheet.create({
         fontFamily: TYPOGRAPHY.fontFamily.regular,
         fontSize: TYPOGRAPHY.fontSize.sm,
         lineHeight: TYPOGRAPHY.lineHeight.sm,
-    },
-    actionsContainer: {
-        flexDirection: "row",
-        alignItems: "stretch",
-    },
-    editAction: {
-        width: 76,
-        alignItems: "center",
-        justifyContent: "center",
-        gap: SPACING.xs,
-    },
-    deleteAction: {
-        width: 76,
-        alignItems: "center",
-        justifyContent: "center",
-        gap: SPACING.xs,
-        borderTopRightRadius: BORDERS.radius.xl,
-        borderBottomRightRadius: BORDERS.radius.xl,
-    },
-    actionText: {
-        color: "#FFFFFF",
-        fontFamily: TYPOGRAPHY.fontFamily.medium,
-        fontSize: TYPOGRAPHY.fontSize.xs,
     },
 });

@@ -43,8 +43,19 @@ async function updatePicture(id, url, publicId) {
   }
   return momentViewModel(moment);
 }
-// todo delete picture
+
 async function deleteById(id) {
+  const moment = await getById(id);
+  await moment.populate("picture");
+  if (moment.picture) {
+    try {
+      await deleteImage(moment.picture.publicId);
+      await Picture.findByIdAndDelete(moment.picture._id);
+    } catch (error) {
+      console.error(errors.NO_PICTURE, error);
+      throw error;
+    }
+  }
   return Moment.findByIdAndDelete(id);
 }
 

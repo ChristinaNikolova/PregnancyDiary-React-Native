@@ -14,7 +14,7 @@ import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
 import { SPACING, TYPOGRAPHY } from "../theme";
 import { apiPaths } from "../utils/constants/api";
-import { errorMessagesNoItems } from "../utils/constants/global";
+import { errorMessagesNoItems, httpMethods } from "../utils/constants/global";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
 
 // todo sort by date asc/desc
@@ -39,8 +39,6 @@ export default function MomentsScreen({ route }) {
         }
     };
 
-    console.log(moments);
-
     const handleEdit = (id) => {
         triggerHaptic();
         console.log(id);
@@ -48,7 +46,8 @@ export default function MomentsScreen({ route }) {
 
     const handleDelete = async (id) => {
         triggerHaptic();
-        console.log(id);
+        await execute(`${apiPaths.MOMENTS}/${id}`, httpMethods.DELETE);
+        await execute(url);
     };
 
     return (
