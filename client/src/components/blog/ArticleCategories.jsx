@@ -29,6 +29,7 @@ export default function ArticleCategories({ selectedId, handlePress }) {
 const styles = StyleSheet.create({
     screen: {
         flexGrow: 0,
+        marginTop: SPACING.lg,
     },
     container: {
         gap: SPACING.sm,

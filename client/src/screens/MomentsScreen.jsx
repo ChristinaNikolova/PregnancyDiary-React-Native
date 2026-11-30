@@ -10,6 +10,7 @@ import {
 import MomentCard from "../components/MomentCard";
 import EmptyState from "../components/shared/EmptyState";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
+import PressableIcon from "../components/shared/PressableIcon";
 import SearchInput from "../components/shared/SearchInput";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
@@ -18,8 +19,7 @@ import { apiPaths } from "../utils/constants/api";
 import { errorMessagesNoItems, httpMethods } from "../utils/constants/global";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
 
-// todo sort by date asc/desc
-// todo swipe
+// todo swipe moments swipe -><-
 // todo details view
 // todo clipboard
 export default function MomentsScreen({ route, navigation }) {
@@ -29,6 +29,7 @@ export default function MomentsScreen({ route, navigation }) {
 
     const [refreshing, setRefreshing] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
+    const [sortDescending, setSortDescending] = useState(true);
 
     const url = `${apiPaths.DIARIES}/${diaryId}/moments`;
     const { values: moments, execute, loading } = useFetch(url);
@@ -36,10 +37,14 @@ export default function MomentsScreen({ route, navigation }) {
     const filteredMoments = useMemo(() => {
         const query = searchQuery.trim().toLowerCase();
 
-        return (moments ?? []).filter((moment) =>
-            moment.title.toLowerCase().includes(query),
-        );
-    }, [moments, searchQuery]);
+        return (moments ?? [])
+            .filter((moment) => moment.title.toLowerCase().includes(query))
+            .sort((a, b) =>
+                sortDescending
+                    ? new Date(b.date) - new Date(a.date)
+                    : new Date(a.date) - new Date(b.date),
+            );
+    }, [moments, searchQuery, sortDescending]);
 
     const handleRefresh = async () => {
         setRefreshing(true);
@@ -51,10 +56,6 @@ export default function MomentsScreen({ route, navigation }) {
         } finally {
             setRefreshing(false);
         }
-    };
-
-    const handleSearch = (text) => {
-        setSearchQuery(text);
     };
 
     const handleEdit = (id) => {
@@ -110,11 +111,19 @@ export default function MomentsScreen({ route, navigation }) {
                         >
                             Your special pregnancy memories
                         </Text>
-                        <SearchInput
-                            searchQuery={searchQuery}
-                            handleSearch={handleSearch}
-                            placeholder="Search moments..."
-                        />
+                        <View style={styles.actionWrapper}>
+                            <View style={styles.search}>
+                                <SearchInput
+                                    searchQuery={searchQuery}
+                                    handleSearch={setSearchQuery}
+                                    placeholder="Search moments..."
+                                />
+                            </View>
+                            <PressableIcon
+                                iconName={sortDescending ? "arrow-up" : "arrow-down"}
+                                handlePress={() => setSortDescending((prev) => !prev)}
+                            />
+                        </View>
                     </View>
                 }
                 ListEmptyComponent={
@@ -136,6 +145,15 @@ const styles = StyleSheet.create({
         gap: SPACING.sm,
         marginTop: SPACING.lg,
         marginBottom: SPACING.lg,
+    },
+    actionWrapper: {
+        flex: 1,
+        flexDirection: "row",
+        alignItems: "center",
+        marginHorizontal: SPACING.xxl,
+    },
+    search: {
+        flex: 1,
     },
     title: {
         fontFamily: TYPOGRAPHY.fontFamily.bold,

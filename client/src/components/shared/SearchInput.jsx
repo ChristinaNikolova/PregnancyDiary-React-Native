@@ -2,8 +2,7 @@ import { StyleSheet, TextInput, View } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
 import Icon from "./Icon";
-// TODO UseMemo/UseCallback/useOptimistics/Reducer
-// todo moments swipe -><-
+
 export default function SearchInput({
     searchQuery,
     handleSearch,
@@ -44,7 +43,6 @@ const styles = StyleSheet.create({
         alignItems: "center",
         height: 48,
         marginHorizontal: SPACING.lg,
-        marginBottom: SPACING.lg,
         paddingHorizontal: SPACING.lg,
         borderRadius: BORDERS.radius.xxl,
         borderWidth: BORDERS.width.thin,
