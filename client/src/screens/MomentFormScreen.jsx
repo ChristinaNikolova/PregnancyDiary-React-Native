@@ -32,6 +32,8 @@ export default function MomentFormScreen({ route, navigation }) {
     };
 
     const [picture, setPicture] = useState(null);
+    const [removePicture, setRemovePicture] = useState(false);
+
     const { showPickerOptions, isPicking } = usePhotoPicker({
         onChange: setPicture,
     });
@@ -49,7 +51,9 @@ export default function MomentFormScreen({ route, navigation }) {
             const result = await execute(
                 isEditMode ? `${apiPaths.MOMENTS}/${moment.id}` : apiPaths.MOMENTS,
                 isEditMode ? httpMethods.PUT : httpMethods.POST,
-                { title, content, date },
+                isEditMode
+                    ? { title, content, date, removePicture }
+                    : { title, content, date },
             );
 
             if (result && picture) {
@@ -108,7 +112,7 @@ export default function MomentFormScreen({ route, navigation }) {
                         image={
                             picture
                                 ? { uri: picture }
-                                : moment?.picture?.url
+                                : moment?.picture?.url && !removePicture
                                     ? { uri: moment.picture.url }
                                     : require("../assets/images/welcome.png")
                         }
@@ -116,10 +120,13 @@ export default function MomentFormScreen({ route, navigation }) {
                         iconColor={theme.colors.white}
                         handlePress={showPickerOptions}
                     />
-                    {picture && (
+                    {(picture || (moment?.picture?.url && !removePicture)) && (
                         <PressableTag
                             tagText="Delete picture"
-                            handlePress={() => setPicture(null)}
+                            handlePress={() => {
+                                setPicture(null);
+                                setRemovePicture(true);
+                            }}
                         />
                     )}
                 </View>

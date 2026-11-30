@@ -62,13 +62,26 @@ async function deleteById(id) {
 async function getById(id) {
   return await Moment.findById(id);
 }
-// todo delete picture + check if correct
-async function update(id, date, title, content) {
+
+async function update(id, date, title, content, removePicture = false) {
   const moment = await getById(id);
   moment.date = date;
   moment.title = title;
   moment.content = content;
-  await moment.save();
+  if (removePicture && moment.picture) {
+    await moment.populate("picture");
+    const oldPicture = moment.picture;
+    moment.picture = null;
+    await moment.save();
+    try {
+      await deleteImage(oldPicture.publicId);
+      await Picture.findByIdAndDelete(oldPicture._id);
+    } catch (error) {
+      console.error(errors.NO_PICTURE, error);
+    }
+  } else {
+    await moment.save();
+  }
   return moment;
 }
 

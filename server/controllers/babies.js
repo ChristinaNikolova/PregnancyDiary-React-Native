@@ -51,6 +51,7 @@ router.put("/:id", hasUser(), async (req, res) => {
       req.body.birthTime,
       req.body.height,
       req.body.weight,
+      req.body.removePicture,
     );
     res.json(baby);
   } catch (error) {

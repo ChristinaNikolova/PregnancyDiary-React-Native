@@ -55,9 +55,7 @@ async function updatePicture(id, url, publicId) {
 
 async function getById(id, hasToMap = false) {
   if (hasToMap) {
-    return babyViewModel(
-      await Baby.findById(id).populate("picture")
-    );
+    return babyViewModel(await Baby.findById(id).populate("picture"));
   }
   return await Baby.findById(id);
 }
@@ -70,6 +68,7 @@ async function update(
   birthTime,
   height,
   weight,
+  removePicture = false,
 ) {
   const baby = await getById(id);
   baby.name = name;
@@ -78,6 +77,21 @@ async function update(
   baby.birthTime = birthTime;
   baby.height = height;
   baby.weight = weight;
+  if (removePicture && baby.picture) {
+    await baby.populate("picture");
+    const oldPicture = baby.picture;
+    baby.picture = null;
+    await baby.save();
+    if (oldPicture) {
+      try {
+        await deleteImage(oldPicture.publicId);
+        await Picture.findByIdAndDelete(oldPicture._id);
+      } catch (error) {
+        console.error(errors.NO_PICTURE, error);
+      }
+    }
+    return babyViewModel(baby);
+  }
   await baby.save();
   return baby;
 }

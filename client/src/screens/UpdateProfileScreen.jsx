@@ -20,8 +20,9 @@ import { httpMethods } from "../utils/constants/global";
 export default function UpdateProfileScreen() {
     const { theme } = useThemeContext();
 
-    const [profilePicture, setProfilePicture] = useState(null);
     const navigation = useNavigation();
+    const [profilePicture, setProfilePicture] = useState(null);
+    const [removePicture, setRemovePicture] = useState(false);
 
     const { showPickerOptions, isPicking } = usePhotoPicker({
         onChange: setProfilePicture,
@@ -47,7 +48,7 @@ export default function UpdateProfileScreen() {
             const updateNamesResult = await execute(
                 `${apiPaths.USERS}`,
                 httpMethods.PUT,
-                { firstName, lastName },
+                { firstName, lastName, removePicture },
             );
             updateUser(updateNamesResult);
 
@@ -86,7 +87,7 @@ export default function UpdateProfileScreen() {
                         image={
                             profilePicture
                                 ? { uri: profilePicture }
-                                : user.picture?.url
+                                : user.picture?.url && !removePicture
                                     ? { uri: user.picture.url }
                                     : require("../assets/images/default_profile_image.png")
                         }
@@ -94,10 +95,13 @@ export default function UpdateProfileScreen() {
                         iconColor={theme.colors.white}
                         handlePress={handlePress}
                     />
-                    {profilePicture && (
+                    {(profilePicture || (user.picture?.url && !removePicture)) && (
                         <PressableTag
                             tagText="Delete picture"
-                            handlePress={() => setProfilePicture(null)}
+                            handlePress={() => {
+                                setProfilePicture(null);
+                                setRemovePicture(true);
+                            }}
                         />
                     )}
                 </View>

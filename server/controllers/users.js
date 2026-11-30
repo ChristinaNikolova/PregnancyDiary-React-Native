@@ -13,6 +13,7 @@ router.put("/", hasUser(), async (req, res) => {
       userId,
       req.body.firstName,
       req.body.lastName,
+      req.body.removePicture,
     );
     res.json(user);
   } catch (error) {
@@ -30,18 +31,19 @@ router.put(
     try {
       const result = await uploadImage(
         req.file.buffer,
-        "pregnancy-diary/profile-pictures"
+        "pregnancy-diary/profile-pictures",
       );
       const user = await updatePicture(
         req.user._id,
         result.secure_url,
-        result.public_id
+        result.public_id,
       );
       res.json(user);
     } catch (error) {
       const message = mapErrors(error);
       res.status(400).json({ message });
     }
-  });
+  },
+);
 
 module.exports = router;

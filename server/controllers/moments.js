@@ -58,6 +58,7 @@ router.put("/:id", hasUser(), async (req, res) => {
       req.body.date,
       req.body.title,
       req.body.content,
+      req.body.removePicture,
     );
     res.json(moment);
   } catch (error) {
