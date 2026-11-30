@@ -120,7 +120,7 @@ export default function MomentsScreen({ route, navigation }) {
                                 />
                             </View>
                             <PressableIcon
-                                iconName={sortDescending ? "arrow-up" : "arrow-down"}
+                                iconName={sortDescending ? "arrow-down" : "arrow-up"}
                                 handlePress={() => setSortDescending((prev) => !prev)}
                             />
                         </View>
