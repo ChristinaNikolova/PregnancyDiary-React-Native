@@ -80,15 +80,6 @@ export default function DiaryFormScreen({ navigation, route }) {
                     iconName="book-outline"
                     error={errors.title}
                 />
-                <FormInput
-                    fieldName="description"
-                    placeholder="Tell us a little about your journey..."
-                    fieldHandler={fieldHandler}
-                    iconName="document-text-outline"
-                    error={errors.description}
-                    multiline
-                    textAlignVertical="top"
-                />
                 <FormDatePickerInput
                     value={values.dueDate}
                     placeholder="Select your due date"
@@ -106,6 +97,15 @@ export default function DiaryFormScreen({ navigation, route }) {
                     iconName="transgender-outline"
                     error={errors.gender}
                     options={babyGenderOptions}
+                />
+                <FormInput
+                    fieldName="description"
+                    placeholder="Tell us a little about your journey..."
+                    fieldHandler={fieldHandler}
+                    iconName="document-text-outline"
+                    error={errors.description}
+                    multiline
+                    textAlignVertical="top"
                 />
             </View>
             <View style={styles.button}>

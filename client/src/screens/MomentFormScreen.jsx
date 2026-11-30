@@ -130,15 +130,6 @@ export default function MomentFormScreen({ route, navigation }) {
                     iconName="book-outline"
                     error={errors.title}
                 />
-                <FormInput
-                    fieldName="content"
-                    placeholder="Write about this special moment..."
-                    fieldHandler={fieldHandler}
-                    iconName="document-text-outline"
-                    error={errors.content}
-                    multiline
-                    textAlignVertical="top"
-                />
                 <FormDatePickerInput
                     value={values.date}
                     placeholder="When did this moment happen?"
@@ -148,6 +139,15 @@ export default function MomentFormScreen({ route, navigation }) {
                         formHelpers.handleDateChange(fieldHandler, "date", value)
                     }
                     onBlur={() => formHelpers.handleDateBlur(fieldHandler, "date")}
+                />
+                <FormInput
+                    fieldName="content"
+                    placeholder="Write about this special moment..."
+                    fieldHandler={fieldHandler}
+                    iconName="document-text-outline"
+                    error={errors.content}
+                    multiline
+                    textAlignVertical="top"
                 />
             </View>
             <View style={styles.button}>
