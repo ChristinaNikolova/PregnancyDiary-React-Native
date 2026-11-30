@@ -1,10 +1,10 @@
 import { StyleSheet, TextInput, View } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
-import Icon from "../shared/Icon";
+import Icon from "./Icon";
 // TODO UseMemo/UseCallback/useOptimistics/Reducer
 // todo moments swipe -><-
-export default function ArticleSearch({
+export default function SearchInput({
     searchQuery,
     handleSearch,
     placeholder,

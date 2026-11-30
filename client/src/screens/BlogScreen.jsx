@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import ArticleCategories from "../components/blog/ArticleCategories";
-import ArticleSearch from "../components/blog/ArticleSearch";
 import ArticlesList from "../components/blog/ArticlesList";
 import ClearButton from "../components/shared/ClearButton";
+import SearchInput from "../components/shared/SearchInput";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import { SPACING } from "../theme";
 
@@ -43,7 +43,7 @@ export default function BlogScreen({ navigation, route }) {
 
     return (
         <View style={[styles.screen, { backgroundColor: theme.colors.background }]}>
-            <ArticleSearch
+            <SearchInput
                 searchQuery={searchQuery}
                 handleSearch={handleSearch}
                 placeholder="Search articles..."

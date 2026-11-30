@@ -7,10 +7,10 @@ import {
     Text,
     View,
 } from "react-native";
-import ArticleSearch from "../components/blog/ArticleSearch";
 import MomentCard from "../components/MomentCard";
 import EmptyState from "../components/shared/EmptyState";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
+import SearchInput from "../components/shared/SearchInput";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
 import { SPACING, TYPOGRAPHY } from "../theme";
@@ -110,7 +110,7 @@ export default function MomentsScreen({ route, navigation }) {
                         >
                             Your special pregnancy memories
                         </Text>
-                        <ArticleSearch
+                        <SearchInput
                             searchQuery={searchQuery}
                             handleSearch={handleSearch}
                             placeholder="Search moments..."
