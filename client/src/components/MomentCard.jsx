@@ -1,3 +1,4 @@
+import { useNavigation } from "@react-navigation/native";
 import { useRef } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
@@ -21,6 +22,7 @@ export default function MomentCard({
     const swipeProps = useSwipeable();
 
     const swipeableRef = useRef(null);
+    const navigation = useNavigation();
 
     const handleEditPress = () => {
         swipeableRef.current?.close();
@@ -34,7 +36,13 @@ export default function MomentCard({
 
     const handlePress = () => {
         triggerHaptic();
-        console.log(id);
+        navigation.navigate("MomentDetails", {
+            id,
+            title,
+            content,
+            picture,
+            date,
+        });
     };
 
     const renderRightActions = (progress) => (
