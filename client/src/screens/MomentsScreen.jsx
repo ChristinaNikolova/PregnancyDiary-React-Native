@@ -22,7 +22,7 @@ import { triggerHaptic } from "../utils/native-helpers/haptics";
 // todo details drop down menu
 // todo clipboard
 export default function MomentsScreen({ route, navigation }) {
-    const diaryId = route.params.diaryId;
+    const diaryId = route.params?.diaryId;
 
     const { theme } = useThemeContext();
 
