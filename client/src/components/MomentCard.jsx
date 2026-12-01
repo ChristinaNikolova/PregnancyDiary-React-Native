@@ -15,6 +15,7 @@ export default function MomentCard({
     content,
     picture,
     date,
+    momentIds,
     handleEdit,
     handleDelete,
 }) {
@@ -38,10 +39,7 @@ export default function MomentCard({
         triggerHaptic();
         navigation.navigate("MomentDetails", {
             id,
-            title,
-            content,
-            picture,
-            date,
+            momentIds,
         });
     };
 

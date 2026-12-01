@@ -59,7 +59,10 @@ async function deleteById(id) {
   return Moment.findByIdAndDelete(id);
 }
 
-async function getById(id) {
+async function getById(id, hasToMap = false) {
+  if (hasToMap) {
+    return momentViewModel(await Moment.findById(id).populate("picture"));
+  }
   return await Moment.findById(id);
 }
 

@@ -42,7 +42,7 @@ router.delete("/:id", hasUser(), async (req, res) => {
 router.get("/:id", hasUser(), async (req, res) => {
   try {
     const id = req.params.id;
-    const moment = await getById(id);
+    const moment = await getById(id, true);
     res.json(moment);
   } catch (error) {
     const message = mapErrors(error);

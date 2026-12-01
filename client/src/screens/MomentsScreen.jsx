@@ -19,8 +19,7 @@ import { apiPaths } from "../utils/constants/api";
 import { errorMessagesNoItems, httpMethods } from "../utils/constants/global";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
 
-// todo swipe moments swipe -><-
-// todo details view
+// todo details drop down menu
 // todo clipboard
 export default function MomentsScreen({ route, navigation }) {
     const diaryId = route.params.diaryId;
@@ -71,7 +70,7 @@ export default function MomentsScreen({ route, navigation }) {
         await execute(`${apiPaths.MOMENTS}/${id}`, httpMethods.DELETE);
         await execute(url);
     };
-    // todo const articleIds = filteredArticles.map((article) => article.id);
+    const momentIds = filteredMoments.map((moment) => moment.id);
 
     return (
         <View
@@ -86,6 +85,7 @@ export default function MomentsScreen({ route, navigation }) {
                         content={item.content}
                         date={item.date}
                         picture={item.picture}
+                        momentIds={momentIds}
                         handleEdit={handleEdit}
                         handleDelete={handleDelete}
                     />
