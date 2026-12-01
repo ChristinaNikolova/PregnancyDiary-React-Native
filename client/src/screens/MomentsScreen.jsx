@@ -37,8 +37,8 @@ export default function MomentsScreen({ route, navigation }) {
     const filteredMoments = useMemo(() => {
         const query = searchQuery.trim().toLowerCase();
 
-        return (moments ?? [])
-            .filter((moment) => moment.title.toLowerCase().includes(query))
+        return (Array.isArray(moments) ? moments : [])
+            .filter((moment) => moment.title?.toLowerCase().includes(query))
             .sort((a, b) =>
                 sortDescending
                     ? new Date(b.date) - new Date(a.date)
