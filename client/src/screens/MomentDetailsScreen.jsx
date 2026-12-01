@@ -7,7 +7,11 @@ import {
     Text,
     View,
 } from "react-native";
-import { GestureDetector } from "react-native-gesture-handler";
+import {
+    GestureDetector,
+    useExclusiveGestures,
+    useNativeGesture,
+} from "react-native-gesture-handler";
 import Icon from "../components/shared/Icon";
 import PressableIcon from "../components/shared/PressableIcon";
 import SwipeHint from "../components/shared/SwipeHint";
@@ -49,6 +53,9 @@ export default function MomentDetailsScreen({ route }) {
         onChange: handleMomentChange,
     });
 
+    const nativeGesture = useNativeGesture({});
+    const composedGesture = useExclusiveGestures(swipeGesture, nativeGesture);
+
     // const handleCopy = () => {
     //     copyToClipboard(moment.content);
     // };
@@ -68,7 +75,7 @@ export default function MomentDetailsScreen({ route }) {
     const currentIndex = momentIds.indexOf(momentId);
 
     return (
-        <GestureDetector gesture={swipeGesture}>
+        <GestureDetector gesture={composedGesture}>
             <ScrollView
                 style={[styles.container, { backgroundColor: theme.colors.background }]}
                 contentContainerStyle={styles.content}
@@ -115,7 +122,7 @@ export default function MomentDetailsScreen({ route }) {
                     </Text>
                 </View>
                 <Text style={[styles.title, { color: theme.colors.text }]}>
-                    Our special moment ♡
+                    Our special moment
                 </Text>
                 <View
                     style={[styles.divider, { backgroundColor: theme.colors.border }]}

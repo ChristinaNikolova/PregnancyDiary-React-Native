@@ -87,7 +87,6 @@ export default function WeekDetailsScreen({ route, navigation }) {
         onChange: handleWeekChange,
     });
 
-    // todo same for articles!!!
     // todo pull to refresh
     const nativeGesture = useNativeGesture({});
     const composedGesture = useExclusiveGestures(swipeGesture, nativeGesture);

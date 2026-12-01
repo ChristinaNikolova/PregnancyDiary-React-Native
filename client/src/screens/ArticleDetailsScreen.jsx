@@ -8,7 +8,11 @@ import {
     Text,
     View,
 } from "react-native";
-import { GestureDetector } from "react-native-gesture-handler";
+import {
+    GestureDetector,
+    useExclusiveGestures,
+    useNativeGesture,
+} from "react-native-gesture-handler";
 import ArticleDetailsHeader from "../components/blog/ArticleDetailsHeader";
 import Icon from "../components/shared/Icon";
 import PressableIcon from "../components/shared/PressableIcon";
@@ -30,33 +34,20 @@ import { httpMethods } from "../utils/constants/global";
 export default function ArticleDetails({ navigation, route }) {
     const articleIds = route.params.articleIds;
     const { theme } = useThemeContext();
+    const { user } = useAuthContext();
     const { copyToClipboard, isCopied } = useClipboard();
 
     const [articleId, setArticleId] = useState(route.params.id);
     const [isChangingArticle, setIsChangingArticle] = useState(false);
     const [refreshing, setRefreshing] = useState(false);
 
-    const { user } = useAuthContext();
+    const url = `${apiPaths.ARTICLES}/${articleId}`;
     const {
         values: article,
         setValues: setArticle,
         execute,
         loading,
-    } = useFetch(`${apiPaths.ARTICLES}/${articleId}`);
-
-    const handleArticleChange = (targetId) => {
-        if (isChangingArticle || !targetId) return;
-
-        setIsChangingArticle(true);
-        setArticleId(targetId);
-    };
-
-    const swipeGesture = useSwipeNavigation({
-        ids: articleIds,
-        currentId: articleId,
-        isChanging: isChangingArticle,
-        onChange: handleArticleChange,
-    });
+    } = useFetch(url);
 
     useEffect(() => {
         navigation.setOptions({
@@ -77,6 +68,23 @@ export default function ArticleDetails({ navigation, route }) {
         }
     }, [loading]);
 
+    const handleArticleChange = (targetId) => {
+        if (isChangingArticle || !targetId) return;
+
+        setIsChangingArticle(true);
+        setArticleId(targetId);
+    };
+
+    const swipeGesture = useSwipeNavigation({
+        ids: articleIds,
+        currentId: articleId,
+        isChanging: isChangingArticle,
+        onChange: handleArticleChange,
+    });
+
+    const nativeGesture = useNativeGesture({});
+    const composedGesture = useExclusiveGestures(swipeGesture, nativeGesture);
+
     const handleCopy = () => {
         copyToClipboard(article.content.join("\n\n"));
     };
@@ -85,7 +93,7 @@ export default function ArticleDetails({ navigation, route }) {
         setRefreshing(true);
 
         try {
-            await execute(`${apiPaths.ARTICLES}/${articleId}`, httpMethods.GET);
+            await execute(url, httpMethods.GET);
         } catch (error) {
             Alert.alert("Error", error.message);
         } finally {
@@ -116,7 +124,7 @@ export default function ArticleDetails({ navigation, route }) {
     const currentIndex = articleIds.indexOf(articleId);
 
     return (
-        <GestureDetector gesture={swipeGesture}>
+        <GestureDetector gesture={composedGesture}>
             <ScrollView
                 style={[styles.screen, { backgroundColor: theme.colors.background }]}
                 showsVerticalScrollIndicator={false}
