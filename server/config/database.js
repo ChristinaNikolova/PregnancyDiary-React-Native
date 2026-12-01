@@ -15,8 +15,7 @@ module.exports = async () => {
     const connectionString = process.env.MONGODB_URI;
 
     if (!connectionString) {
-      // todo add variable
-      throw new Error("MONGODB_URI is not defined")
+      throw new Error(errors.MONGO_URL_NOT_DEFINED);
     }
 
     await mongoose.connect(connectionString);

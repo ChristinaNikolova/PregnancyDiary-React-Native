@@ -26,6 +26,7 @@ const errors = {
   TOKEN_EXIST: "Token is blacklisted",
   TOKEN_INVALID: "Invalid authorization token",
   DATABASE: "Database error",
+  MONGO_URL_NOT_DEFINED: "MONGODB_URI is not defined",
   DATABASE_CONNECTION: "Error connecting to database",
   INVALID_DATE: "Due date cannot be in the past",
 };
