@@ -3,7 +3,7 @@ import useThemeContext from "../../contexts/theme/useThemeContext";
 
 export default function ModalWrapper({
     isVisible,
-    animationType,
+    animationType = "fade",
     overlayStyle,
     handleClose,
     children,
@@ -14,6 +14,7 @@ export default function ModalWrapper({
         <Modal
             visible={isVisible}
             transparent
+            statusBarTranslucent
             animationType={animationType}
             onRequestClose={handleClose}
         >
@@ -25,7 +26,9 @@ export default function ModalWrapper({
                 ]}
             >
                 <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
-                <View style={styles.content}>{children}</View>
+                <View style={styles.content} pointerEvents="box-none">
+                    {children}
+                </View>
             </View>
         </Modal>
     );
@@ -36,6 +39,6 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     content: {
-        zIndex: 1,
+        ...StyleSheet.absoluteFillObject,
     },
 });

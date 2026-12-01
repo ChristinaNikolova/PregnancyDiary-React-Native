@@ -13,6 +13,7 @@ import {
     useExclusiveGestures,
     useNativeGesture,
 } from "react-native-gesture-handler";
+import MomentOptionsMenu from "../components/moment/MomentOptionsMenu";
 import Icon from "../components/shared/Icon";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import PressableIcon from "../components/shared/PressableIcon";
@@ -33,6 +34,7 @@ export default function MomentDetailsScreen({ route }) {
     const [momentId, setMomentId] = useState(route.params.id);
     const [isChangingMoment, setIsChangingMoment] = useState(false);
     const [refreshing, setRefreshing] = useState(false);
+    const [isMenuVisible, setIsMenuVisible] = useState(false);
 
     const url = `${apiPaths.MOMENTS}/${momentId}`;
     const { values: moment, execute, loading } = useFetch(url);
@@ -83,6 +85,16 @@ export default function MomentDetailsScreen({ route }) {
     return (
         <>
             <GestureDetector gesture={composedGesture}>
+                {isMenuVisible && (
+                    <MomentOptionsMenu
+                        isVisible={isMenuVisible}
+                        handleClose={() => setIsMenuVisible(false)}
+                        handleEdit={null}
+                        handleCopy={null}
+                        handleShare={null}
+                        handleDelete={null}
+                    />
+                )}
                 <ScrollView
                     style={[
                         styles.container,
@@ -103,7 +115,10 @@ export default function MomentDetailsScreen({ route }) {
                         <Text style={[styles.headerTitle, { color: theme.colors.text }]}>
                             My Moment
                         </Text>
-                        <PressableIcon iconName="ellipsis-vertical" />
+                        <PressableIcon
+                            iconName="ellipsis-vertical"
+                            handlePress={() => setIsMenuVisible(true)}
+                        />
                     </View>
                     <View style={styles.pictureContainer}>
                         <Image
