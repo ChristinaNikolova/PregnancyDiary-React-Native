@@ -13,28 +13,28 @@ import {
     useExclusiveGestures,
     useNativeGesture,
 } from "react-native-gesture-handler";
-import MomentOptionsMenu from "../components/moment/MomentOptionsMenu";
 import Icon from "../components/shared/Icon";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import PressableIcon from "../components/shared/PressableIcon";
 import SwipeHint from "../components/shared/SwipeHint";
 import useThemeContext from "../contexts/theme/useThemeContext";
+import useClipboard from "../hooks/useClipboard";
 import useDelayedLoading from "../hooks/useDelayedLoading";
 import useFetch from "../hooks/useFetch";
 import useSwipeNavigation from "../hooks/useSwipeNavigation";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { httpMethods } from "../utils/constants/global";
+import { triggerShare } from "../utils/native-helpers/share";
 
 export default function MomentDetailsScreen({ route }) {
-    const momentIds = route.params.momentIds;
+    const momentIds = route.params.momentIds || [];
     const { theme } = useThemeContext();
-    //const { copyToClipboard, isCopied } = useClipboard();
+    const { copyToClipboard, isCopied } = useClipboard();
 
     const [momentId, setMomentId] = useState(route.params.id);
     const [isChangingMoment, setIsChangingMoment] = useState(false);
     const [refreshing, setRefreshing] = useState(false);
-    const [isMenuVisible, setIsMenuVisible] = useState(false);
 
     const url = `${apiPaths.MOMENTS}/${momentId}`;
     const { values: moment, execute, loading } = useFetch(url);
@@ -64,10 +64,16 @@ export default function MomentDetailsScreen({ route }) {
     const nativeGesture = useNativeGesture({});
     const composedGesture = useExclusiveGestures(swipeGesture, nativeGesture);
 
-    // const handleCopy = () => {
-    //     copyToClipboard(moment.content);
-    // };
+    const handleCopy = () => {
+        copyToClipboard(moment.content);
+    };
 
+    // todo fi share
+    const handleShare = () => {
+        triggerShare(momentId, moment.title);
+    };
+
+    // todo add try ctach for all api calls
     const handleRefresh = async () => {
         setRefreshing(true);
 
@@ -85,16 +91,6 @@ export default function MomentDetailsScreen({ route }) {
     return (
         <>
             <GestureDetector gesture={composedGesture}>
-                {isMenuVisible && (
-                    <MomentOptionsMenu
-                        isVisible={isMenuVisible}
-                        handleClose={() => setIsMenuVisible(false)}
-                        handleEdit={null}
-                        handleCopy={null}
-                        handleShare={null}
-                        handleDelete={null}
-                    />
-                )}
                 <ScrollView
                     style={[
                         styles.container,
@@ -115,10 +111,16 @@ export default function MomentDetailsScreen({ route }) {
                         <Text style={[styles.headerTitle, { color: theme.colors.text }]}>
                             My Moment
                         </Text>
-                        <PressableIcon
-                            iconName="ellipsis-vertical"
-                            handlePress={() => setIsMenuVisible(true)}
-                        />
+                        <View style={styles.headerActions}>
+                            <PressableIcon
+                                iconName={isCopied ? "checkmark-outline" : "copy-outline"}
+                                handlePress={handleCopy}
+                            />
+                            <PressableIcon
+                                iconName="share-social-outline"
+                                handlePress={handleShare}
+                            />
+                        </View>
                     </View>
                     <View style={styles.pictureContainer}>
                         <Image
@@ -131,11 +133,13 @@ export default function MomentDetailsScreen({ route }) {
                             resizeMode="cover"
                         />
                     </View>
-                    <SwipeHint
-                        text="← Swipe to explore more moments →"
-                        current={currentIndex + 1}
-                        length={momentIds.length}
-                    />
+                    {momentIds.length ? (
+                        <SwipeHint
+                            text="← Swipe to explore more moments →"
+                            current={currentIndex + 1}
+                            length={momentIds.length}
+                        />
+                    ) : null}
                     <View style={styles.dateContainer}>
                         <Icon
                             name="calendar-outline"
@@ -190,6 +194,12 @@ const styles = StyleSheet.create({
     headerTitle: {
         fontFamily: TYPOGRAPHY.fontFamily.semiBold,
         fontSize: TYPOGRAPHY.fontSize.lg,
+    },
+    headerActions: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: SPACING.xl,
+        marginRight: SPACING.lg,
     },
     pictureContainer: {
         width: "100%",

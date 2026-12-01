@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useFocusEffect } from "@react-navigation/native";
+import { useCallback, useMemo, useRef, useState } from "react";
 import {
     Alert,
     FlatList,
@@ -19,12 +20,12 @@ import { apiPaths } from "../utils/constants/api";
 import { errorMessagesNoItems, httpMethods } from "../utils/constants/global";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
 
-// todo details drop down menu
-// todo clipboard
 export default function MomentsScreen({ route, navigation }) {
     const diaryId = route.params?.diaryId;
 
     const { theme } = useThemeContext();
+
+    const isFirstFocus = useRef(true);
 
     const [refreshing, setRefreshing] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
@@ -44,6 +45,19 @@ export default function MomentsScreen({ route, navigation }) {
                     : new Date(a.date) - new Date(b.date),
             );
     }, [moments, searchQuery, sortDescending]);
+
+    useFocusEffect(
+        useCallback(() => {
+            if (isFirstFocus.current) {
+                isFirstFocus.current = false;
+                return;
+            }
+
+            execute(url, httpMethods.GET).catch((error) => {
+                Alert.alert("Error", error.message);
+            });
+        }, [execute, url]),
+    );
 
     const handleRefresh = async () => {
         setRefreshing(true);
@@ -67,8 +81,12 @@ export default function MomentsScreen({ route, navigation }) {
 
     const handleDelete = async (id) => {
         triggerHaptic();
-        await execute(`${apiPaths.MOMENTS}/${id}`, httpMethods.DELETE);
-        await execute(url);
+        try {
+            await execute(`${apiPaths.MOMENTS}/${id}`, httpMethods.DELETE);
+            await execute(url);
+        } catch (error) {
+            Alert.alert("Error", error.message);
+        }
     };
     const momentIds = filteredMoments.map((moment) => moment.id);
 
