@@ -15,12 +15,14 @@ import {
 } from "react-native-gesture-handler";
 import ArticleDetailsHeader from "../components/blog/ArticleDetailsHeader";
 import Icon from "../components/shared/Icon";
+import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import PressableIcon from "../components/shared/PressableIcon";
 import PressableTag from "../components/shared/PressableTag";
 import SwipeHint from "../components/shared/SwipeHint";
 import useAuthContext from "../contexts/auth/useAuthContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useClipboard from "../hooks/useClipboard";
+import useDelayedLoading from "../hooks/useDelayedLoading";
 import useFetch from "../hooks/useFetch";
 import useSwipeNavigation from "../hooks/useSwipeNavigation";
 import { ROUTES } from "../navigation/routes";
@@ -48,6 +50,8 @@ export default function ArticleDetails({ navigation, route }) {
         execute,
         loading,
     } = useFetch(url);
+
+    const showLoader = useDelayedLoading({ loading });
 
     useEffect(() => {
         navigation.setOptions({
@@ -124,80 +128,83 @@ export default function ArticleDetails({ navigation, route }) {
     const currentIndex = articleIds.indexOf(articleId);
 
     return (
-        <GestureDetector gesture={composedGesture}>
-            <ScrollView
-                style={[styles.screen, { backgroundColor: theme.colors.background }]}
-                showsVerticalScrollIndicator={false}
-                refreshControl={
-                    <RefreshControl
-                        refreshing={refreshing}
-                        onRefresh={handleRefresh}
-                        colors={[theme.colors.primary]}
-                        tintColor={theme.colors.primary}
+        <>
+            <GestureDetector gesture={composedGesture}>
+                <ScrollView
+                    style={[styles.screen, { backgroundColor: theme.colors.background }]}
+                    showsVerticalScrollIndicator={false}
+                    refreshControl={
+                        <RefreshControl
+                            refreshing={refreshing}
+                            onRefresh={handleRefresh}
+                            colors={[theme.colors.primary]}
+                            tintColor={theme.colors.primary}
+                        />
+                    }
+                >
+                    <Image source={{ uri: article?.picture }} style={styles.picture} />
+                    <SwipeHint
+                        text="← Swipe to explore more articles →"
+                        current={currentIndex + 1}
+                        length={articleIds.length}
                     />
-                }
-            >
-                <Image source={{ uri: article?.picture }} style={styles.picture} />
-                <SwipeHint
-                    text="← Swipe to explore more articles →"
-                    current={currentIndex + 1}
-                    length={articleIds.length}
-                />
-                <View style={styles.content}>
-                    <Text style={[styles.title, { color: theme.colors.text }]}>
-                        {article?.title}
-                    </Text>
-                    <View style={styles.metaContainer}>
-                        <PressableTag
-                            tagText={article?.category}
-                            handlePress={handlePress}
-                        />
-                        <View style={styles.createdAt}>
-                            <Text
-                                style={[
-                                    styles.createdAtText,
-                                    { color: theme.colors.textSecondary },
-                                ]}
-                            >
-                                {article?.createdAt}
-                            </Text>
-                        </View>
-                        <View style={styles.likesContainer}>
-                            <Icon
-                                name="heart"
-                                color={theme.colors.primary}
-                                size={SIZES.iconMedium}
+                    <View style={styles.content}>
+                        <Text style={[styles.title, { color: theme.colors.text }]}>
+                            {article?.title}
+                        </Text>
+                        <View style={styles.metaContainer}>
+                            <PressableTag
+                                tagText={article?.category}
+                                handlePress={handlePress}
                             />
-                            <Text style={[styles.likesCount, { color: theme.colors.text }]}>
-                                {article?.likesCount}
-                            </Text>
-                            <Text
-                                style={[
-                                    styles.likesLabel,
-                                    { color: theme.colors.textSecondary },
-                                ]}
-                            >
-                                likes
-                            </Text>
+                            <View style={styles.createdAt}>
+                                <Text
+                                    style={[
+                                        styles.createdAtText,
+                                        { color: theme.colors.textSecondary },
+                                    ]}
+                                >
+                                    {article?.createdAt}
+                                </Text>
+                            </View>
+                            <View style={styles.likesContainer}>
+                                <Icon
+                                    name="heart"
+                                    color={theme.colors.primary}
+                                    size={SIZES.iconMedium}
+                                />
+                                <Text style={[styles.likesCount, { color: theme.colors.text }]}>
+                                    {article?.likesCount}
+                                </Text>
+                                <Text
+                                    style={[
+                                        styles.likesLabel,
+                                        { color: theme.colors.textSecondary },
+                                    ]}
+                                >
+                                    likes
+                                </Text>
+                            </View>
+                            <PressableIcon
+                                iconName={isCopied ? "checkmark" : "copy-outline"}
+                                handlePress={handleCopy}
+                            />
                         </View>
-                        <PressableIcon
-                            iconName={isCopied ? "checkmark" : "copy-outline"}
-                            handlePress={handleCopy}
-                        />
+                        <View style={styles.articleContent}>
+                            {article?.content?.map((paragraph, index) => (
+                                <Text
+                                    key={index}
+                                    style={[styles.paragraph, { color: theme.colors.text }]}
+                                >
+                                    {paragraph}
+                                </Text>
+                            ))}
+                        </View>
                     </View>
-                    <View style={styles.articleContent}>
-                        {article?.content?.map((paragraph, index) => (
-                            <Text
-                                key={index}
-                                style={[styles.paragraph, { color: theme.colors.text }]}
-                            >
-                                {paragraph}
-                            </Text>
-                        ))}
-                    </View>
-                </View>
-            </ScrollView>
-        </GestureDetector>
+                </ScrollView>
+            </GestureDetector>
+            {showLoader && <ListActivityIndicator overlay />}
+        </>
     );
 }
 

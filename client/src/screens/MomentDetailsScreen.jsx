@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import {
+    Alert,
     Image,
     RefreshControl,
     ScrollView,
@@ -13,13 +14,16 @@ import {
     useNativeGesture,
 } from "react-native-gesture-handler";
 import Icon from "../components/shared/Icon";
+import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import PressableIcon from "../components/shared/PressableIcon";
 import SwipeHint from "../components/shared/SwipeHint";
 import useThemeContext from "../contexts/theme/useThemeContext";
+import useDelayedLoading from "../hooks/useDelayedLoading";
 import useFetch from "../hooks/useFetch";
 import useSwipeNavigation from "../hooks/useSwipeNavigation";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../theme";
 import { apiPaths } from "../utils/constants/api";
+import { httpMethods } from "../utils/constants/global";
 
 export default function MomentDetailsScreen({ route }) {
     const momentIds = route.params.momentIds;
@@ -38,6 +42,8 @@ export default function MomentDetailsScreen({ route }) {
             setIsChangingMoment(false);
         }
     }, [loading]);
+
+    const showLoader = useDelayedLoading({ loading });
 
     const handleMomentChange = (targetId) => {
         if (isChangingMoment || !targetId) return;
@@ -75,71 +81,80 @@ export default function MomentDetailsScreen({ route }) {
     const currentIndex = momentIds.indexOf(momentId);
 
     return (
-        <GestureDetector gesture={composedGesture}>
-            <ScrollView
-                style={[styles.container, { backgroundColor: theme.colors.background }]}
-                contentContainerStyle={styles.content}
-                showsVerticalScrollIndicator={false}
-                refreshControl={
-                    <RefreshControl
-                        refreshing={refreshing}
-                        onRefresh={handleRefresh}
-                        colors={[theme.colors.primary]}
-                        tintColor={theme.colors.primary}
+        <>
+            <GestureDetector gesture={composedGesture}>
+                <ScrollView
+                    style={[
+                        styles.container,
+                        { backgroundColor: theme.colors.background },
+                    ]}
+                    contentContainerStyle={styles.content}
+                    showsVerticalScrollIndicator={false}
+                    refreshControl={
+                        <RefreshControl
+                            refreshing={refreshing}
+                            onRefresh={handleRefresh}
+                            colors={[theme.colors.primary]}
+                            tintColor={theme.colors.primary}
+                        />
+                    }
+                >
+                    <View style={styles.header}>
+                        <Text style={[styles.headerTitle, { color: theme.colors.text }]}>
+                            My Moment
+                        </Text>
+                        <PressableIcon iconName="ellipsis-vertical" />
+                    </View>
+                    <View style={styles.pictureContainer}>
+                        <Image
+                            source={
+                                moment?.picture?.url
+                                    ? { uri: moment.picture.url }
+                                    : require("../assets/images/welcome.png")
+                            }
+                            style={styles.picture}
+                            resizeMode="cover"
+                        />
+                    </View>
+                    <SwipeHint
+                        text="← Swipe to explore more moments →"
+                        current={currentIndex + 1}
+                        length={momentIds.length}
                     />
-                }
-            >
-                <View style={styles.header}>
-                    <Text style={[styles.headerTitle, { color: theme.colors.text }]}>
-                        My Moment
+                    <View style={styles.dateContainer}>
+                        <Icon
+                            name="calendar-outline"
+                            size={SIZES.iconSmall}
+                            color={theme.colors.primary}
+                        />
+                        <Text style={[styles.date, { color: theme.colors.textSecondary }]}>
+                            {moment?.date}
+                        </Text>
+                    </View>
+                    <Text style={[styles.title, { color: theme.colors.text }]}>
+                        Our special moment
                     </Text>
-                    <PressableIcon iconName="ellipsis-vertical" />
-                </View>
-                <View style={styles.pictureContainer}>
-                    <Image
-                        source={
-                            moment?.picture?.url
-                                ? { uri: moment.picture.url }
-                                : require("../assets/images/welcome.png")
-                        }
-                        style={styles.picture}
-                        resizeMode="cover"
+                    <View
+                        style={[styles.divider, { backgroundColor: theme.colors.border }]}
                     />
-                </View>
-                <SwipeHint
-                    text="← Swipe to explore more moments →"
-                    current={currentIndex + 1}
-                    length={momentIds.length}
-                />
-                <View style={styles.dateContainer}>
-                    <Icon
-                        name="calendar-outline"
-                        size={SIZES.iconSmall}
-                        color={theme.colors.primary}
-                    />
-                    <Text style={[styles.date, { color: theme.colors.textSecondary }]}>
-                        {moment?.date}
-                    </Text>
-                </View>
-                <Text style={[styles.title, { color: theme.colors.text }]}>
-                    Our special moment
-                </Text>
-                <View
-                    style={[styles.divider, { backgroundColor: theme.colors.border }]}
-                />
-                <View style={styles.descriptionContainer}>
-                    <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
-                        {moment?.title}
-                    </Text>
+                    <View style={styles.descriptionContainer}>
+                        <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
+                            {moment?.title}
+                        </Text>
 
-                    <Text
-                        style={[styles.description, { color: theme.colors.textSecondary }]}
-                    >
-                        {moment?.content}
-                    </Text>
-                </View>
-            </ScrollView>
-        </GestureDetector>
+                        <Text
+                            style={[
+                                styles.description,
+                                { color: theme.colors.textSecondary },
+                            ]}
+                        >
+                            {moment?.content}
+                        </Text>
+                    </View>
+                </ScrollView>
+            </GestureDetector>
+            {showLoader && <ListActivityIndicator overlay />}
+        </>
     );
 }
 
