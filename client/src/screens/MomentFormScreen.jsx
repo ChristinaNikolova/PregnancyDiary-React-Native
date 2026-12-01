@@ -4,7 +4,7 @@ import FormDatePickerInput from "../components/form/FormDatePickerInput";
 import FormHeaderContainer from "../components/form/FormHeaderContainer";
 import FormInput from "../components/form/FormInput";
 import FormWrapper from "../components/form/FormWrapper";
-import FormPicture from "../components/MomentPicture";
+import FormPicture from "../components/moment/MomentPicture";
 import PressableTag from "../components/shared/PressableTag";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import ServerError from "../components/shared/ServerError";

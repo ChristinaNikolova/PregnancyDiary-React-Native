@@ -7,7 +7,7 @@ import {
     Text,
     View,
 } from "react-native";
-import MomentCard from "../components/MomentCard";
+import MomentCard from "../components/moment/MomentCard";
 import EmptyState from "../components/shared/EmptyState";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import PressableIcon from "../components/shared/PressableIcon";

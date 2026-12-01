@@ -2,12 +2,12 @@ import { useNavigation } from "@react-navigation/native";
 import { useRef } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
-import useThemeContext from "../contexts/theme/useThemeContext";
-import useSwipeable from "../hooks/useSwipeable";
-import { BORDERS, EFFECTS, SIZES, SPACING, TYPOGRAPHY } from "../theme";
-import { triggerHaptic } from "../utils/native-helpers/haptics";
-import Icon from "./shared/Icon";
-import SwipeableAction from "./shared/SwipeableAction";
+import useThemeContext from "../../contexts/theme/useThemeContext";
+import useSwipeable from "../../hooks/useSwipeable";
+import { BORDERS, EFFECTS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
+import { triggerHaptic } from "../../utils/native-helpers/haptics";
+import Icon from "../shared/Icon";
+import SwipeableAction from "../shared/SwipeableAction";
 
 export default function MomentCard({
     id,
@@ -77,7 +77,7 @@ export default function MomentCard({
                         source={
                             picture?.url
                                 ? { uri: picture.url }
-                                : require("../assets/images/welcome.png")
+                                : require("../../assets/images/welcome.png")
                         }
                         style={styles.image}
                         resizeMode="cover"

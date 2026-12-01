@@ -1,7 +1,7 @@
 import { Image, StyleSheet, View } from "react-native";
-import useThemeContext from "../contexts/theme/useThemeContext";
-import { BORDERS, SPACING } from "../theme";
-import EditRoundButton from "./profile/EditRoundButton";
+import useThemeContext from "../../contexts/theme/useThemeContext";
+import { BORDERS, SPACING } from "../../theme";
+import EditRoundButton from "../profile/EditRoundButton";
 
 export default function FormPicture({
     image,
