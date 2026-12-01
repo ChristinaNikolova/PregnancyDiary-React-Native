@@ -7,6 +7,7 @@ import {
     Text,
     View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import DiaryCard from "../components/DiaryCard";
 import EmptyState from "../components/shared/EmptyState";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
@@ -39,7 +40,22 @@ export default function DiariesScreen({ navigation }) {
     };
 
     const handleToggle = async (id) => {
-        await execute(`${url}/${id}/setActive`, httpMethods.PUT);
+        try {
+            await execute(`${url}/${id}/setActive`, httpMethods.PUT);
+        } catch (error) {
+            Alert.alert("Error", error.message);
+        }
+    };
+
+    const handleDelete = async (id) => {
+        triggerHaptic();
+
+        try {
+            await execute(`${url}/${id}`, httpMethods.DELETE);
+            await execute(url);
+        } catch (error) {
+            Alert.alert("Error", error.message);
+        }
     };
 
     const handleEdit = (id) => {
@@ -50,15 +66,10 @@ export default function DiariesScreen({ navigation }) {
         });
     };
 
-    const handleDelete = async (id) => {
-        triggerHaptic();
-        await execute(`${url}/${id}`, httpMethods.DELETE);
-        await execute(url);
-    };
-
     return (
-        <View
+        <SafeAreaView
             style={[styles.container, { backgroundColor: theme.colors.background }]}
+            edges={["top", "left", "right"]}
         >
             <FlatList
                 data={diaries ?? []}
@@ -137,7 +148,7 @@ export default function DiariesScreen({ navigation }) {
                     }
                 />
             </View>
-        </View>
+        </SafeAreaView>
     );
 }
 

@@ -1,4 +1,5 @@
-import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Image, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import ProfileRow from "../components/profile/ProfileRow";
 import useAuthContext from "../contexts/auth/useAuthContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
@@ -61,8 +62,9 @@ export default function ProfileScreen({ navigation }) {
     ];
 
     return (
-        <ScrollView
+        <SafeAreaView
             style={[styles.container, { backgroundColor: theme.colors.background }]}
+            edges={["top", "left", "right"]}
         >
             <View
                 style={[
@@ -102,7 +104,7 @@ export default function ProfileScreen({ navigation }) {
                     />
                 ))}
             </View>
-        </ScrollView>
+        </SafeAreaView>
     );
 }
 

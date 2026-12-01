@@ -30,6 +30,7 @@ export default function TabsNavigator() {
                     fontSize: TYPOGRAPHY.fontSize.xxl,
                     color: theme.colors.text,
                 },
+                headerShown: false,
             }}
         >
             <Tabs.Screen
@@ -37,7 +38,6 @@ export default function TabsNavigator() {
                 component={HomeNavigator}
                 options={{
                     title: "Home",
-                    headerShown: false,
                     tabBarIcon: ({ color, size }) => (
                         <Icon name="home-outline" size={size} color={color} />
                     ),
@@ -75,7 +75,6 @@ export default function TabsNavigator() {
                 component={BlogNavigator}
                 options={{
                     title: "Blog",
-                    headerShown: false,
                     tabBarIcon: ({ color, size }) => (
                         <Icon name="newspaper-outline" size={size} color={color} />
                     ),
