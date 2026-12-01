@@ -1,5 +1,3 @@
-// todo add navigators for profile and diary
-
 import { createStackNavigator } from "@react-navigation/stack";
 import UpdateWeekScreen from "../screens/UpdateWeekScreen";
 import WeekDetailsScreen from "../screens/WeekDetailsScreen";

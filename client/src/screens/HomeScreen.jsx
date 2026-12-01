@@ -18,7 +18,7 @@ import {
     httpMethods,
     shortcutsTiles,
 } from "../utils/constants/global";
-// todo test usefocus!!!
+
 export default function HomeScreen({ navigation }) {
     const isFirstFocus = useRef(true);
     const { user } = useAuthContext();
@@ -60,7 +60,11 @@ export default function HomeScreen({ navigation }) {
             id: "moments",
             title: shortcutsTiles.MOMENTS,
             icon: "reader-outline",
-            handlePress: () => navigation.navigate("Moments", { diaryId: diary.id }),
+            handlePress: () =>
+                navigation.navigate("MomentsNavigator", {
+                    screen: "Moments",
+                    params: { diaryId: diary.id },
+                }),
         },
         {
             id: "baby",

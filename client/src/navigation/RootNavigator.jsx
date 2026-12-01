@@ -6,19 +6,16 @@ import ArticleDetailsScreen from "../screens/ArticleDetailsScreen";
 import BabyFormScreen from "../screens/BabyFormScreen";
 import BabyScreen from "../screens/BabyScreen";
 import DiaryFormScreen from "../screens/DiaryFormScreen";
-import MomentFormScreen from "../screens/MomentFormScreen";
-import MomentsScreen from "../screens/MomentsScreen";
 import UpdateProfileScreen from "../screens/UpdateProfileScreen";
 import { SPACING, TYPOGRAPHY } from "../theme";
 import AuthNavigator from "./AuthNavigator";
+import MomentsNavigator from "./MomentsNavigator";
 import TabsNavigator from "./TabsNavigator";
 import WeeksNavigator from "./WeeksNavigator";
 
 const Stack = createStackNavigator();
 
 // TODO reuse Routes contanst
-// todo server diesre....
-// todo extract navigators for baby, week, moments, diary?
 export default function RootNavigator() {
     const { theme } = useThemeContext();
     const { isAuthenticated, isLoaded } = useAuthContext();
@@ -57,9 +54,12 @@ export default function RootNavigator() {
                         component={WeeksNavigator}
                         options={{ headerShown: false }}
                     />
+                    <Stack.Screen
+                        name="MomentsNavigator"
+                        component={MomentsNavigator}
+                        options={{ headerShown: false }}
+                    />
                     <Stack.Screen name="DiaryForm" component={DiaryFormScreen} />
-                    <Stack.Screen name="Moments" component={MomentsScreen} />
-                    <Stack.Screen name="MomentForm" component={MomentFormScreen} />
                     <Stack.Screen name="UpdateProfile" component={UpdateProfileScreen} />
                     <Stack.Screen name="Baby" component={BabyScreen} />
                     <Stack.Screen
