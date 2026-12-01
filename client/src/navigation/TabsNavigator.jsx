@@ -8,6 +8,7 @@ import { BORDERS, TYPOGRAPHY } from "../theme";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
 import BlogNavigator from "./BlogNavigator";
 import HomeNavigator from "./HomeNavigator";
+import { ROUTES } from "./routes";
 
 const Tabs = createBottomTabNavigator();
 
@@ -34,17 +35,17 @@ export default function TabsNavigator() {
             }}
         >
             <Tabs.Screen
-                name="HomeTab"
+                name={ROUTES.HOME_TAB}
                 component={HomeNavigator}
                 options={{
-                    title: "Home",
+                    title: ROUTES.HOME,
                     tabBarIcon: ({ color, size }) => (
                         <Icon name="home-outline" size={size} color={color} />
                     ),
                 }}
             />
             <Tabs.Screen
-                name="Diaries"
+                name={ROUTES.DIARIES}
                 component={DiariesScreen}
                 options={{
                     tabBarIcon: ({ color, size }) => (
@@ -53,7 +54,7 @@ export default function TabsNavigator() {
                 }}
             />
             <Tabs.Screen
-                name="AddMoment"
+                name={ROUTES.ADD_MOMENT}
                 component={MomentFormScreen}
                 options={{
                     tabBarLabel: () => null,
@@ -71,17 +72,17 @@ export default function TabsNavigator() {
                 }}
             />
             <Tabs.Screen
-                name="BlogTab"
+                name={ROUTES.BLOG_TAB}
                 component={BlogNavigator}
                 options={{
-                    title: "Blog",
+                    title: ROUTES.BLOG,
                     tabBarIcon: ({ color, size }) => (
                         <Icon name="newspaper-outline" size={size} color={color} />
                     ),
                 }}
             />
             <Tabs.Screen
-                name="Profile"
+                name={ROUTES.PROFILE}
                 component={ProfileScreen}
                 options={{
                     tabBarIcon: ({ color, size }) => (

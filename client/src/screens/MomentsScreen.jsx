@@ -15,6 +15,7 @@ import PressableIcon from "../components/shared/PressableIcon";
 import SearchInput from "../components/shared/SearchInput";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
+import { ROUTES } from "../navigation/routes";
 import { SPACING, TYPOGRAPHY } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { errorMessagesNoItems, httpMethods } from "../utils/constants/global";
@@ -73,7 +74,7 @@ export default function MomentsScreen({ route, navigation }) {
 
     const handleEdit = (id) => {
         triggerHaptic();
-        navigation.navigate("MomentForm", {
+        navigation.navigate(ROUTES.MOMENT_FORM, {
             moment: moments.find((m) => m.id === id),
             mode: "update",
         });

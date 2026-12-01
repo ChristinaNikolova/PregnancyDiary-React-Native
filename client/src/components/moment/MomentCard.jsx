@@ -4,6 +4,7 @@ import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import useSwipeable from "../../hooks/useSwipeable";
+import { ROUTES } from "../../navigation/routes";
 import { BORDERS, EFFECTS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
 import { triggerHaptic } from "../../utils/native-helpers/haptics";
 import Icon from "../shared/Icon";
@@ -37,7 +38,7 @@ export default function MomentCard({
 
     const handlePress = () => {
         triggerHaptic();
-        navigation.navigate("MomentDetails", {
+        navigation.navigate(ROUTES.MOMENT_DETAILS, {
             id,
             momentIds,
         });

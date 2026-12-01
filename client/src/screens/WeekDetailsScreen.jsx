@@ -18,6 +18,7 @@ import useClipboard from "../hooks/useClipboard";
 import useDelayedLoading from "../hooks/useDelayedLoading";
 import useFetch from "../hooks/useFetch";
 import useSwipeNavigation from "../hooks/useSwipeNavigation";
+import { ROUTES } from "../navigation/routes";
 import { BORDERS, SPACING, TYPOGRAPHY } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { httpMethods } from "../utils/constants/global";
@@ -101,7 +102,7 @@ export default function WeekDetailsScreen({ route, navigation }) {
 
     const handleEdit = () => {
         triggerHaptic();
-        navigation.navigate("WeekUpdate", { id: currentWeekId.current });
+        navigation.navigate(ROUTES.WEEK_UPDATE, { id: currentWeekId.current });
     };
 
     const image = getWeekImage(week?.title);

@@ -1,6 +1,7 @@
 import { useNavigation } from "@react-navigation/native";
 import { ImageBackground, StyleSheet, Text, View } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
+import { ROUTES } from "../../navigation/routes";
 import { SPACING, TYPOGRAPHY } from "../../theme";
 import PrimaryButton from "../shared/PrimaryButton";
 
@@ -45,7 +46,7 @@ export default function BabyOnTheWay({ diaryId }) {
                     <PrimaryButton
                         buttonText="Baby is born"
                         handlePress={() =>
-                            navigation.navigate("BabyForm", {
+                            navigation.navigate(ROUTES.BABY_FORM, {
                                 mode: "create",
                                 diaryId,
                             })

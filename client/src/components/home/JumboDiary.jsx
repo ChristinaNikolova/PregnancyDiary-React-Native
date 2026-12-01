@@ -2,6 +2,7 @@ import { useNavigation } from "@react-navigation/native";
 import { StyleSheet, Text, View } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import useFetch from "../../hooks/useFetch";
+import { ROUTES } from "../../navigation/routes";
 import { SIZES, SPACING, TYPOGRAPHY } from "../../theme";
 import { apiPaths } from "../../utils/constants/api";
 import { getGenderLabel } from "../../utils/helpers/gender";
@@ -19,8 +20,8 @@ export default function JumboDiary({ id, title, dueDate, gender }) {
     );
 
     const handlePress = () => {
-        navigation.navigate("WeeksNavigator", {
-            screen: "WeekDetails",
+        navigation.navigate(ROUTES.WEEKS_NAVIGATOR, {
+            screen: ROUTES.WEEK_DETAILS,
             params: {
                 id: currentWeekId,
             },

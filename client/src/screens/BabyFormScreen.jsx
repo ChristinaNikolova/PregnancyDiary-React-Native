@@ -13,6 +13,7 @@ import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
 import useForm from "../hooks/useForm";
 import usePhotoPicker from "../hooks/usePhotoPicker";
+import { ROUTES } from "../navigation/routes";
 import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { babyGenderOptions, httpMethods } from "../utils/constants/global";
@@ -85,7 +86,7 @@ export default function BabyFormScreen({ navigation, route }) {
             // todo fix back here
             const babyId = isEditMode ? baby.id : result._id;
 
-            navigation.popTo("Baby", {
+            navigation.popTo(ROUTES.BABY, {
                 diaryId,
                 babyId,
                 isBabyBorn: true,

@@ -12,10 +12,11 @@ import AuthNavigator from "./AuthNavigator";
 import MomentsNavigator from "./MomentsNavigator";
 import TabsNavigator from "./TabsNavigator";
 import WeeksNavigator from "./WeeksNavigator";
+import { ROUTES } from "./routes";
 
 const Stack = createStackNavigator();
 
-// TODO reuse Routes contanst
+// todo header false here
 export default function RootNavigator() {
     const { theme } = useThemeContext();
     const { isAuthenticated, isLoaded } = useAuthContext();
@@ -32,45 +33,34 @@ export default function RootNavigator() {
                     fontSize: TYPOGRAPHY.fontSize.xxl,
                     color: theme.colors.text,
                 },
+                headerShown: false,
             }}
         >
             {!isAuthenticated ? (
-                <Stack.Screen
-                    name="AuthNavigator"
-                    component={AuthNavigator}
-                    options={{
-                        headerShown: false,
-                    }}
-                />
+                <Stack.Screen name={ROUTES.AUTH_NAVIGATOR} component={AuthNavigator} />
             ) : (
                 <>
                     <Stack.Screen
-                        name="MainNavigator"
+                        name={ROUTES.MAIN_NAVIGATOR}
                         component={TabsNavigator}
-                        options={{ headerShown: false }}
                     />
                     <Stack.Screen
-                        name="WeeksNavigator"
+                        name={ROUTES.WEEKS_NAVIGATOR}
                         component={WeeksNavigator}
-                        options={{ headerShown: false }}
                     />
                     <Stack.Screen
-                        name="MomentsNavigator"
+                        name={ROUTES.MOMENTS_NAVIGATOR}
                         component={MomentsNavigator}
-                        options={{ headerShown: false }}
                     />
-                    <Stack.Screen name="DiaryForm" component={DiaryFormScreen} />
-                    <Stack.Screen name="UpdateProfile" component={UpdateProfileScreen} />
-                    <Stack.Screen name="Baby" component={BabyScreen} />
+                    <Stack.Screen name={ROUTES.DIARY_FORM} component={DiaryFormScreen} />
                     <Stack.Screen
-                        name="BabyForm"
-                        component={BabyFormScreen}
-                        options={{
-                            headerShown: false,
-                        }}
+                        name={ROUTES.UPDATE_PROFILE}
+                        component={UpdateProfileScreen}
                     />
+                    <Stack.Screen name={ROUTES.BABY} component={BabyScreen} />
+                    <Stack.Screen name={ROUTES.BABY_FORM} component={BabyFormScreen} />
                     <Stack.Screen
-                        name="ArticleDetails"
+                        name={ROUTES.ARTICLE_DETAILS}
                         component={ArticleDetailsScreen}
                         options={{
                             headerTintColor: theme.colors.text,

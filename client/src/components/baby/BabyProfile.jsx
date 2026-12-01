@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import useFetch from "../../hooks/useFetch";
+import { ROUTES } from "../../navigation/routes";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
 import { apiPaths } from "../../utils/constants/api";
 import { httpMethods } from "../../utils/constants/global";
@@ -75,7 +76,7 @@ export default function BabyProfile({ babyId }) {
                     iconColor={theme.colors.white}
                     iconSize={SIZES.iconSmall}
                     handlePress={() =>
-                        navigation.navigate("BabyForm", {
+                        navigation.navigate(ROUTES.BABY_FORM, {
                             mode: "update",
                             baby,
                         })

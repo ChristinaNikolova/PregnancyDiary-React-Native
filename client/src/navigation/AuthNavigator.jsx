@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import LoginScreen from "../screens/LoginScreen";
 import RegisterScreen from "../screens/RegisterScreen";
 import WelcomeScreen from "../screens/WelcomeScreen";
+import { ROUTES } from "./routes";
 
 const Stack = createStackNavigator();
 
@@ -33,9 +34,9 @@ export default function AuthNavigator() {
             initialRouteName={hasSeenWelcome ? "Login" : "Welcome"}
             screenOptions={{ headerShown: false }}
         >
-            <Stack.Screen name="Welcome" component={WelcomeScreen} />
-            <Stack.Screen name="Login" component={LoginScreen} />
-            <Stack.Screen name="Register" component={RegisterScreen} />
+            <Stack.Screen name={ROUTES.WELCOME} component={WelcomeScreen} />
+            <Stack.Screen name={ROUTES.LOGIN} component={LoginScreen} />
+            <Stack.Screen name={ROUTES.REGISTER} component={RegisterScreen} />
         </Stack.Navigator>
     );
 }

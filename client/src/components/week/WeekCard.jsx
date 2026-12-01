@@ -1,6 +1,7 @@
 import { useNavigation } from "@react-navigation/native";
 import { Image, Pressable, StyleSheet, View } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
+import { ROUTES } from "../../navigation/routes";
 import { BORDERS, EFFECTS } from "../../theme";
 import { getWeekImage } from "../../utils/helpers/image";
 import { triggerHaptic } from "../../utils/native-helpers/haptics";
@@ -13,7 +14,7 @@ export default function WeekCard({ id, title, dueDate, weeks, disabled }) {
 
     const handlePress = () => {
         triggerHaptic();
-        navigation.navigate("WeekDetails", {
+        navigation.navigate(ROUTES.WEEK_DETAILS, {
             id,
             title,
             dueDate,

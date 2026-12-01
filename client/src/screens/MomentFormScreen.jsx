@@ -12,6 +12,7 @@ import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
 import useForm from "../hooks/useForm";
 import usePhotoPicker from "../hooks/usePhotoPicker";
+import { ROUTES } from "../navigation/routes";
 import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { httpMethods } from "../utils/constants/global";
@@ -72,20 +73,19 @@ export default function MomentFormScreen({ route, navigation }) {
                 );
             }
 
+            // todo fix create
             if (isEditMode) {
-                // todo navihate to details
-                navigation.goBack();
+                navigation.replace(ROUTES.MOMENT_DETAILS, {
+                    id: result._id,
+                });
             } else {
-                // todo navihate to details
-                navigation.getParent().reset({
-                    index: 1,
-                    routes: [
-                        { name: "MainNavigator" },
-                        {
-                            name: "Moments",
-                            params: { diaryId: result.diaryId },
-                        },
-                    ],
+                navigation.navigate(ROUTES.MOMENTS_NAVIGATOR, {
+                    screen: ROUTES.MOMENT_DETAILS,
+                    params: {
+                        id: result._id,
+                    },
+                    initial: false,
+                    diaryId: result.diaryId,
                 });
             }
         } catch (err) {

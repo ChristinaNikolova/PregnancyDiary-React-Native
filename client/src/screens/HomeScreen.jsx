@@ -48,8 +48,8 @@ export default function HomeScreen({ navigation }) {
             title: shortcutsTiles.WEEKS,
             icon: "calendar-outline",
             handlePress: () =>
-                navigation.navigate("WeeksNavigator", {
-                    screen: "Weeks",
+                navigation.navigate(ROUTES.WEEKS_NAVIGATOR, {
+                    screen: ROUTES.WEEKS,
                     params: {
                         diaryId: diary.id,
                         dueDate: diary.dueDate,
@@ -61,8 +61,8 @@ export default function HomeScreen({ navigation }) {
             title: shortcutsTiles.MOMENTS,
             icon: "reader-outline",
             handlePress: () =>
-                navigation.navigate("MomentsNavigator", {
-                    screen: "Moments",
+                navigation.navigate(ROUTES.MOMENTS_NAVIGATOR, {
+                    screen: ROUTES.MOMENTS,
                     params: { diaryId: diary.id },
                 }),
         },
@@ -71,7 +71,7 @@ export default function HomeScreen({ navigation }) {
             title: shortcutsTiles.BABY,
             icon: "accessibility-outline",
             handlePress: () =>
-                navigation.navigate("Baby", {
+                navigation.navigate(ROUTES.BABY, {
                     diaryId: diary.id,
                     babyId: diary.babyId,
                     isBabyBorn: diary.isBabyBorn,
@@ -83,7 +83,7 @@ export default function HomeScreen({ navigation }) {
             icon: "heart-outline",
             handlePress: () =>
                 navigation.navigate(ROUTES.BLOG_TAB, {
-                    screen: "Blog",
+                    screen: ROUTES.BLOG,
                     params: {
                         showFavourites: true,
                     },

@@ -21,7 +21,7 @@ export default function ProfileScreen({ navigation }) {
     };
 
     const handleMyProfilePress = () => {
-        navigation.navigate("UpdateProfile");
+        navigation.navigate(ROUTES.UPDATE_PROFILE);
     };
 
     const menuItems = [

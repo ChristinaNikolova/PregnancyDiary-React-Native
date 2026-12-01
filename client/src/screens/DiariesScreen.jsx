@@ -14,6 +14,7 @@ import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
+import { ROUTES } from "../navigation/routes";
 import { SPACING, TYPOGRAPHY } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { errorMessagesNoItems, httpMethods } from "../utils/constants/global";
@@ -60,7 +61,7 @@ export default function DiariesScreen({ navigation }) {
 
     const handleEdit = (id) => {
         triggerHaptic();
-        navigation.navigate("DiaryForm", {
+        navigation.navigate(ROUTES.DIARY_FORM, {
             diary: diaries.find((d) => d.id === id),
             mode: "update",
         });
@@ -144,7 +145,7 @@ export default function DiariesScreen({ navigation }) {
                 <PrimaryButton
                     buttonText="Create New Diary"
                     handlePress={() =>
-                        navigation.navigate("DiaryForm", { mode: "create" })
+                        navigation.navigate(ROUTES.DIARY_FORM, { mode: "create" })
                     }
                 />
             </View>

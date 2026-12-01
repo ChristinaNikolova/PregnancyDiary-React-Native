@@ -1,6 +1,7 @@
 import { useNavigation } from "@react-navigation/native";
 import { StyleSheet, Text } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
+import { ROUTES } from "../../navigation/routes";
 import { SPACING, TYPOGRAPHY } from "../../theme";
 import JumboWrapper from "./JumboWrapper";
 
@@ -10,7 +11,7 @@ export default function JumboStart() {
     const { theme } = useThemeContext();
 
     const handlePress = () => {
-        navigation.navigate("DiaryForm", { mode: "create" });
+        navigation.navigate(ROUTES.DIARY_FORM, { mode: "create" });
     };
 
     return (

@@ -8,6 +8,7 @@ import {
 } from "react-native";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import useThemeContext from "../contexts/theme/useThemeContext";
+import { ROUTES } from "../navigation/routes";
 import { SPACING, TYPOGRAPHY } from "../theme";
 
 export default function WelcomeScreen({ navigation }) {
@@ -19,7 +20,7 @@ export default function WelcomeScreen({ navigation }) {
     const handleStart = async () => {
         try {
             await AsyncStorage.setItem("hasSeenWelcome", "true");
-            navigation.navigate("Register");
+            navigation.navigate(ROUTES.REGISTER);
         } catch (error) {
             console.error("Failed to save onboarding status:", error);
         }
