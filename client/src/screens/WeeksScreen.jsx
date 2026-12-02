@@ -5,8 +5,9 @@ import {
     RefreshControl,
     StyleSheet,
     Text,
-    View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import NavigationHeader from "../components/shared/NavigationHeader";
 import WeekCard from "../components/week/WeekCard";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
@@ -67,10 +68,12 @@ export default function WeeksScreen({ route, navigation }) {
     };
 
     return (
-        <View
+        <SafeAreaView
             style={[styles.container, { backgroundColor: theme.colors.background }]}
+            edges={["top", "left", "right"]}
         >
-            <Text style={[styles.title, { color: theme.colors.textSecondary }]}>
+            <NavigationHeader text="Pregnancy Weeks" />
+            <Text style={[styles.subtitle, { color: theme.colors.textSecondary }]}>
                 Follow your baby's development week by week.
             </Text>
 
@@ -103,7 +106,7 @@ export default function WeeksScreen({ route, navigation }) {
                 contentContainerStyle={styles.listContent}
                 showsVerticalScrollIndicator={false}
             />
-        </View>
+        </SafeAreaView>
     );
 }
 
@@ -112,9 +115,9 @@ const styles = StyleSheet.create({
         flex: 1,
         paddingHorizontal: SPACING.md,
     },
-    title: {
-        marginBottom: SPACING.xxxl,
-        fontFamily: TYPOGRAPHY.fontFamily.semiBold,
+    subtitle: {
+        marginBottom: SPACING.xl,
+        fontFamily: TYPOGRAPHY.fontFamily.medium,
         fontSize: TYPOGRAPHY.fontSize.md,
         lineHeight: TYPOGRAPHY.lineHeight.lg,
         textAlign: "center",

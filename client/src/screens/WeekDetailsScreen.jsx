@@ -6,8 +6,10 @@ import {
     useExclusiveGestures,
     useNativeGesture,
 } from "react-native-gesture-handler";
+import { SafeAreaView } from "react-native-safe-area-context";
 import Icon from "../components/shared/Icon";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
+import NavigationHeader from "../components/shared/NavigationHeader";
 import PressableIcon from "../components/shared/PressableIcon";
 import SwipeHint from "../components/shared/SwipeHint";
 import Tag from "../components/shared/Tag";
@@ -110,108 +112,126 @@ export default function WeekDetailsScreen({ route, navigation }) {
     return (
         <>
             <GestureDetector gesture={composedGesture}>
-                <ScrollView
+                <SafeAreaView
                     style={[
                         styles.container,
                         { backgroundColor: theme.colors.background },
                     ]}
-                    contentContainerStyle={styles.content}
-                    showsVerticalScrollIndicator={false}
+                    edges={["top", "left", "right"]}
                 >
-                    <View style={styles.hero}>
-                        <Image source={image} style={styles.image} />
-                        <View style={styles.weekInfo}>
-                            <Text style={[styles.weekTitle, { color: theme.colors.text }]}>
-                                Week {week?.title}
-                            </Text>
-                            <Tag text={`${week?.trimester} trimester`} />
-                            <Text style={[styles.babySize, { color: theme.colors.text }]}>
-                                Your baby is the size of {week?.babySize}
-                            </Text>
-                            <View style={styles.measurements}>
-                                <BabySingleMeasurement
-                                    iconName="resize-outline"
-                                    measurement={week?.babyAverageHeight}
-                                    unit="cm"
-                                />
-                                <BabySingleMeasurement
-                                    iconName="scale-outline"
-                                    measurement={week?.babyAverageWeight}
-                                    unit="g"
-                                />
+                    <View style={styles.navigationHeader}>
+                        <NavigationHeader text="Week's details" />
+                    </View>
+                    <ScrollView
+                        style={[
+                            styles.container,
+                            { backgroundColor: theme.colors.background },
+                        ]}
+                        contentContainerStyle={styles.content}
+                        showsVerticalScrollIndicator={false}
+                    >
+                        <View style={styles.hero}>
+                            <Image source={image} style={styles.image} />
+                            <View style={styles.weekInfo}>
+                                <Text style={[styles.weekTitle, { color: theme.colors.text }]}>
+                                    Week {week?.title}
+                                </Text>
+                                <Tag text={`${week?.trimester} trimester`} />
+                                <Text style={[styles.babySize, { color: theme.colors.text }]}>
+                                    Your baby is the size of {week?.babySize}
+                                </Text>
+                                <View style={styles.measurements}>
+                                    <BabySingleMeasurement
+                                        iconName="resize-outline"
+                                        measurement={week?.babyAverageHeight}
+                                        unit="cm"
+                                    />
+                                    <BabySingleMeasurement
+                                        iconName="scale-outline"
+                                        measurement={week?.babyAverageWeight}
+                                        unit="g"
+                                    />
+                                </View>
                             </View>
                         </View>
-                    </View>
-                    {weeks && (
-                        <SwipeHint
-                            text="← Swipe to follow your baby's journey →"
-                            current={selectedWeekTitle}
-                            length={weekTitles.length}
-                        />
-                    )}
-                    <View style={styles.development}>
-                        <View style={styles.sectionTitleWrapper}>
-                            <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
-                                Baby development
-                            </Text>
-                            <PressableIcon
-                                iconName={isCopied ? "checkmark" : "copy-outline"}
-                                handlePress={handleCopy}
+                        {weeks && (
+                            <SwipeHint
+                                text="← Swipe to follow your baby's journey →"
+                                current={selectedWeekTitle}
+                                length={weekTitles.length}
                             />
-                        </View>
-                        <Text
-                            style={[
-                                styles.description,
-                                { color: theme.colors.textSecondary },
-                            ]}
-                        >
-                            {week?.text}
-                        </Text>
-                    </View>
-                    <View
-                        style={[
-                            styles.section,
-                            {
-                                backgroundColor: theme.colors.surface,
-                                borderColor: theme.colors.border,
-                            },
-                        ]}
-                    >
-                        <View style={styles.sectionHeader}>
-                            <View
+                        )}
+                        <View style={styles.development}>
+                            <View style={styles.sectionTitleWrapper}>
+                                <Text
+                                    style={[styles.sectionTitle, { color: theme.colors.text }]}
+                                >
+                                    Baby development
+                                </Text>
+                                <PressableIcon
+                                    iconName={isCopied ? "checkmark" : "copy-outline"}
+                                    handlePress={handleCopy}
+                                />
+                            </View>
+                            <Text
                                 style={[
-                                    styles.iconContainer,
-                                    { backgroundColor: theme.colors.secondary },
+                                    styles.description,
+                                    { color: theme.colors.textSecondary },
                                 ]}
                             >
-                                <Icon name="heart-outline" color={theme.colors.primary} />
-                            </View>
-                            <View style={styles.headerText}>
-                                <Text style={[styles.cardTitle, { color: theme.colors.text }]}>
-                                    My measurements
-                                </Text>
-                                <Text
+                                {week?.text}
+                            </Text>
+                        </View>
+                        <View
+                            style={[
+                                styles.section,
+                                {
+                                    backgroundColor: theme.colors.surface,
+                                    borderColor: theme.colors.border,
+                                },
+                            ]}
+                        >
+                            <View style={styles.sectionHeader}>
+                                <View
                                     style={[
-                                        styles.cardSubtitle,
-                                        { color: theme.colors.textSecondary },
+                                        styles.iconContainer,
+                                        { backgroundColor: theme.colors.secondary },
                                     ]}
                                 >
-                                    Your measurements for this week
-                                </Text>
+                                    <Icon name="heart-outline" color={theme.colors.primary} />
+                                </View>
+                                <View style={styles.headerText}>
+                                    <Text
+                                        style={[styles.cardTitle, { color: theme.colors.text }]}
+                                    >
+                                        My measurements
+                                    </Text>
+                                    <Text
+                                        style={[
+                                            styles.cardSubtitle,
+                                            { color: theme.colors.textSecondary },
+                                        ]}
+                                    >
+                                        Your measurements for this week
+                                    </Text>
+                                </View>
                             </View>
+                            <SwipeableMeasurements
+                                weight={week?.myWeight}
+                                bellySize={week?.myBellySize}
+                                handlePress={handleEdit}
+                            />
+                            <Text
+                                style={[
+                                    styles.footerText,
+                                    { color: theme.colors.textSecondary },
+                                ]}
+                            >
+                                Every little change matters
+                            </Text>
                         </View>
-                        <SwipeableMeasurements
-                            weight={week?.myWeight}
-                            bellySize={week?.myBellySize}
-                            handlePress={handleEdit}
-                        />
-                        <Text
-                            style={[styles.footerText, { color: theme.colors.textSecondary }]}
-                        >
-                            Every little change matters
-                        </Text>
-                    </View>
-                </ScrollView>
+                    </ScrollView>
+                </SafeAreaView>
             </GestureDetector>
             {showLoader && <ListActivityIndicator overlay />}
         </>
@@ -221,6 +241,9 @@ export default function WeekDetailsScreen({ route, navigation }) {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
+    },
+    navigationHeader: {
+        paddingHorizontal: SPACING.md,
     },
     content: {
         flexGrow: 1,

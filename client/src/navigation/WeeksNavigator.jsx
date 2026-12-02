@@ -8,14 +8,10 @@ const Stack = createStackNavigator();
 
 export default function WeeksNavigator() {
     return (
-        <Stack.Navigator>
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
             <Stack.Screen name={ROUTES.WEEKS} component={WeeksScreen} />
             <Stack.Screen name={ROUTES.WEEK_DETAILS} component={WeekDetailsScreen} />
-            <Stack.Screen
-                name={ROUTES.WEEK_UPDATE}
-                component={UpdateWeekScreen}
-                options={{ headerShown: false }}
-            />
+            <Stack.Screen name={ROUTES.WEEK_UPDATE} component={UpdateWeekScreen} />
         </Stack.Navigator>
     );
 }
