@@ -3,6 +3,7 @@ import { ImageBackground, StyleSheet, Text, View } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import { ROUTES } from "../../navigation/routes";
 import { BORDERS, SPACING, TYPOGRAPHY } from "../../theme";
+import { formMode } from "../../utils/constants/global";
 import PrimaryButton from "../shared/PrimaryButton";
 
 export default function BabyOnTheWay({ diaryId }) {
@@ -47,7 +48,7 @@ export default function BabyOnTheWay({ diaryId }) {
                         buttonText="Baby is born"
                         handlePress={() =>
                             navigation.navigate(ROUTES.BABY_FORM, {
-                                mode: "create",
+                                mode: formMode.CREATE,
                                 diaryId,
                             })
                         }

@@ -40,3 +40,8 @@ export const errorMessagesNoItems = {
     NO_DIARIES: "No diaries found",
     NO_MOMENTS: "No moments found",
 };
+
+export const formMode = {
+    CREATE: "create",
+    UPDATE: "update",
+};

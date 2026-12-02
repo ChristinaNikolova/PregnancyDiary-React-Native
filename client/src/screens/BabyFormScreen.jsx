@@ -17,14 +17,14 @@ import usePhotoPicker from "../hooks/usePhotoPicker";
 import { ROUTES } from "../navigation/routes";
 import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
-import { babyGenderOptions, httpMethods } from "../utils/constants/global";
+import { babyGenderOptions, formMode, httpMethods } from "../utils/constants/global";
 import { formHelpers } from "../utils/helpers/form";
 
 export default function BabyFormScreen({ navigation, route }) {
     const { theme } = useThemeContext();
 
     const { mode, diaryId, baby = {} } = route.params ?? {};
-    const isEditMode = mode === "update";
+    const isEditMode = mode === formMode.UPDATE;
 
     const { execute, loading, serverError } = useFetch();
 

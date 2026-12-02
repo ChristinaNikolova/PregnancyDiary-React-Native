@@ -3,15 +3,15 @@ import { StyleSheet, Text } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import { ROUTES } from "../../navigation/routes";
 import { SPACING, TYPOGRAPHY } from "../../theme";
+import { formMode } from "../../utils/constants/global";
 import JumboWrapper from "./JumboWrapper";
 
-// todo constants
 export default function JumboStart() {
     const navigation = useNavigation();
     const { theme } = useThemeContext();
 
     const handlePress = () => {
-        navigation.navigate(ROUTES.DIARY_FORM, { mode: "create" });
+        navigation.navigate(ROUTES.DIARY_FORM, { mode: formMode.CREATE });
     };
 
     return (

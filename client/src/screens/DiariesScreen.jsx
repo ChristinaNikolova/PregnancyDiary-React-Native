@@ -17,7 +17,11 @@ import useFetch from "../hooks/useFetch";
 import { ROUTES } from "../navigation/routes";
 import { SPACING, TYPOGRAPHY } from "../theme";
 import { apiPaths } from "../utils/constants/api";
-import { errorMessagesNoItems, httpMethods } from "../utils/constants/global";
+import {
+    errorMessagesNoItems,
+    formMode,
+    httpMethods,
+} from "../utils/constants/global";
 import { getCurrentWeek } from "../utils/helpers/pregnancy";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
 
@@ -63,7 +67,7 @@ export default function DiariesScreen({ navigation }) {
         triggerHaptic();
         navigation.navigate(ROUTES.DIARY_FORM, {
             diary: diaries.find((d) => d.id === id),
-            mode: "update",
+            mode: formMode.UPDATE,
         });
     };
 

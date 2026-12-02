@@ -12,12 +12,16 @@ import useForm from "../hooks/useForm";
 import { ROUTES } from "../navigation/routes";
 import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
-import { babyGenderOptions, httpMethods } from "../utils/constants/global";
+import {
+    babyGenderOptions,
+    formMode,
+    httpMethods,
+} from "../utils/constants/global";
 import { formHelpers } from "../utils/helpers/form";
 
 export default function DiaryFormScreen({ navigation, route }) {
     const { mode, diary = {} } = route.params ?? {};
-    const isEditMode = mode === "update";
+    const isEditMode = mode === formMode.UPDATE;
 
     const { execute, loading, serverError } = useFetch();
 

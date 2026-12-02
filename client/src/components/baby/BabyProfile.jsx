@@ -13,7 +13,7 @@ import useFetch from "../../hooks/useFetch";
 import { ROUTES } from "../../navigation/routes";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
 import { apiPaths } from "../../utils/constants/api";
-import { httpMethods } from "../../utils/constants/global";
+import { formMode, httpMethods } from "../../utils/constants/global";
 import BabyProfileRow from "../profile/BabyProfileRow";
 import ProfilePicture from "../profile/ProfilePicture";
 
@@ -77,7 +77,7 @@ export default function BabyProfile({ babyId }) {
                     iconSize={SIZES.iconSmall}
                     handlePress={() =>
                         navigation.navigate(ROUTES.BABY_FORM, {
-                            mode: "update",
+                            mode: formMode.UPDATE,
                             baby,
                         })
                     }

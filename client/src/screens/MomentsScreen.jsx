@@ -18,7 +18,11 @@ import useFetch from "../hooks/useFetch";
 import { ROUTES } from "../navigation/routes";
 import { SPACING, TYPOGRAPHY } from "../theme";
 import { apiPaths } from "../utils/constants/api";
-import { errorMessagesNoItems, httpMethods } from "../utils/constants/global";
+import {
+    errorMessagesNoItems,
+    formMode,
+    httpMethods,
+} from "../utils/constants/global";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
 
 export default function MomentsScreen({ route, navigation }) {
@@ -76,7 +80,7 @@ export default function MomentsScreen({ route, navigation }) {
         triggerHaptic();
         navigation.navigate(ROUTES.MOMENT_FORM, {
             moment: moments.find((m) => m.id === id),
-            mode: "update",
+            mode: formMode.UPDATE,
         });
     };
 

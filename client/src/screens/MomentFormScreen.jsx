@@ -16,14 +16,14 @@ import usePhotoPicker from "../hooks/usePhotoPicker";
 import { ROUTES } from "../navigation/routes";
 import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
-import { httpMethods } from "../utils/constants/global";
+import { formMode, httpMethods } from "../utils/constants/global";
 import { formHelpers } from "../utils/helpers/form";
 
 export default function MomentFormScreen({ route, navigation }) {
     const { theme } = useThemeContext();
 
     const { mode, moment = {} } = route.params ?? {};
-    const isEditMode = mode === "update";
+    const isEditMode = mode === formMode.UPDATE;
 
     const { execute, loading, serverError } = useFetch();
 
