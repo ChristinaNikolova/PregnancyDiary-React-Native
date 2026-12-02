@@ -8,7 +8,7 @@ const Stack = createStackNavigator();
 
 export default function MomentsNavigator() {
     return (
-        <Stack.Navigator>
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
             <Stack.Screen name={ROUTES.MOMENTS} component={MomentsScreen} />
             <Stack.Screen name={ROUTES.MOMENT_FORM} component={MomentFormScreen} />
             <Stack.Screen

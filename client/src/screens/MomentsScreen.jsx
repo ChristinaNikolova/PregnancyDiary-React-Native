@@ -8,9 +8,11 @@ import {
     Text,
     View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import MomentCard from "../components/moment/MomentCard";
 import EmptyState from "../components/shared/EmptyState";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
+import NavigationHeader from "../components/shared/NavigationHeader";
 import PressableIcon from "../components/shared/PressableIcon";
 import SearchInput from "../components/shared/SearchInput";
 import useThemeContext from "../contexts/theme/useThemeContext";
@@ -96,9 +98,11 @@ export default function MomentsScreen({ route, navigation }) {
     const momentIds = filteredMoments.map((moment) => moment.id);
 
     return (
-        <View
+        <SafeAreaView
             style={[styles.container, { backgroundColor: theme.colors.background }]}
+            edges={["top", "left", "right"]}
         >
+            <NavigationHeader />
             <FlatList
                 data={filteredMoments ?? []}
                 renderItem={({ item }) => (
@@ -154,7 +158,7 @@ export default function MomentsScreen({ route, navigation }) {
                 }
             />
             {loading && <ListActivityIndicator overlay />}
-        </View>
+        </SafeAreaView>
     );
 }
 

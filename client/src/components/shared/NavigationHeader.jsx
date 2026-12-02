@@ -16,11 +16,9 @@ export default function NavigationHeader({ text }) {
                 iconColor={theme.colors.primary}
                 handlePress={() => navigation.goBack()}
             />
-
             <Text style={[styles.headerTitle, { color: theme.colors.text }]}>
                 {text}
             </Text>
-
             <View style={styles.headerSpacer} />
         </View>
     );

@@ -76,7 +76,6 @@ export default function WeeksScreen({ route, navigation }) {
             <Text style={[styles.subtitle, { color: theme.colors.textSecondary }]}>
                 Follow your baby's development week by week.
             </Text>
-
             <FlatList
                 refreshControl={
                     <RefreshControl

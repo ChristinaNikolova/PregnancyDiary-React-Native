@@ -120,7 +120,7 @@ export default function WeekDetailsScreen({ route, navigation }) {
                     edges={["top", "left", "right"]}
                 >
                     <View style={styles.navigationHeader}>
-                        <NavigationHeader text="Week's details" />
+                        <NavigationHeader />
                     </View>
                     <ScrollView
                         style={[
