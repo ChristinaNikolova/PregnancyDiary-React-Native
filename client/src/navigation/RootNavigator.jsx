@@ -7,7 +7,7 @@ import BabyFormScreen from "../screens/BabyFormScreen";
 import BabyScreen from "../screens/BabyScreen";
 import DiaryFormScreen from "../screens/DiaryFormScreen";
 import UpdateProfileScreen from "../screens/UpdateProfileScreen";
-import { SPACING, TYPOGRAPHY } from "../theme";
+import { SPACING } from "../theme";
 import AuthNavigator from "./AuthNavigator";
 import MomentsNavigator from "./MomentsNavigator";
 import TabsNavigator from "./TabsNavigator";
@@ -16,7 +16,6 @@ import { ROUTES } from "./routes";
 
 const Stack = createStackNavigator();
 
-// todo header false here
 export default function RootNavigator() {
     const { theme } = useThemeContext();
     const { isAuthenticated, isLoaded } = useAuthContext();
@@ -26,16 +25,7 @@ export default function RootNavigator() {
     }
 
     return (
-        <Stack.Navigator
-            screenOptions={{
-                headerTitleStyle: {
-                    fontFamily: TYPOGRAPHY.fontFamily.semiBold,
-                    fontSize: TYPOGRAPHY.fontSize.xxl,
-                    color: theme.colors.text,
-                },
-                headerShown: false,
-            }}
-        >
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
             {!isAuthenticated ? (
                 <Stack.Screen name={ROUTES.AUTH_NAVIGATOR} component={AuthNavigator} />
             ) : (

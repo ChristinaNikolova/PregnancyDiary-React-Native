@@ -8,6 +8,7 @@ import {
     Text,
     View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import useFetch from "../../hooks/useFetch";
 import { ROUTES } from "../../navigation/routes";
@@ -16,6 +17,7 @@ import { apiPaths } from "../../utils/constants/api";
 import { formMode, httpMethods } from "../../utils/constants/global";
 import BabyProfileRow from "../profile/BabyProfileRow";
 import ProfilePicture from "../profile/ProfilePicture";
+import NavigationHeader from "../shared/NavigationHeader";
 
 export default function BabyProfile({ babyId }) {
     const { theme } = useThemeContext();
@@ -57,83 +59,89 @@ export default function BabyProfile({ babyId }) {
         : require("../../assets/images/welcome.png");
 
     return (
-        <ScrollView
-            style={styles.container}
-            showsVerticalScrollIndicator={false}
-            refreshControl={
-                <RefreshControl
-                    refreshing={refreshing}
-                    onRefresh={handleRefresh}
-                    colors={[theme.colors.primary]}
-                    tintColor={theme.colors.primary}
-                />
-            }
+        <SafeAreaView
+            style={[styles.container, { backgroundColor: theme.colors.background }]}
+            edges={["top", "left", "right"]}
         >
-            <View style={styles.profile}>
-                <ProfilePicture
-                    image={babyImage}
-                    iconName="pencil"
-                    iconColor={theme.colors.white}
-                    iconSize={SIZES.iconSmall}
-                    handlePress={() =>
-                        navigation.navigate(ROUTES.BABY_FORM, {
-                            mode: formMode.UPDATE,
-                            baby,
-                        })
-                    }
-                />
-                <Text style={[styles.name, { color: theme.colors.text }]}>
-                    {baby?.name}
-                </Text>
-            </View>
-            <View
-                style={[
-                    styles.details,
-                    {
-                        borderColor: theme.colors.border,
-                        backgroundColor: theme.colors.surface,
-                    },
-                ]}
+            <NavigationHeader />
+            <ScrollView
+                style={styles.container}
+                showsVerticalScrollIndicator={false}
+                refreshControl={
+                    <RefreshControl
+                        refreshing={refreshing}
+                        onRefresh={handleRefresh}
+                        colors={[theme.colors.primary]}
+                        tintColor={theme.colors.primary}
+                    />
+                }
             >
-                <BabyProfileRow
-                    iconName="calendar-outline"
-                    label="Date of birth"
-                    value={baby?.birthDate}
-                />
+                <View style={styles.profile}>
+                    <ProfilePicture
+                        image={babyImage}
+                        iconName="pencil"
+                        iconColor={theme.colors.white}
+                        iconSize={SIZES.iconSmall}
+                        handlePress={() =>
+                            navigation.navigate(ROUTES.BABY_FORM, {
+                                mode: formMode.UPDATE,
+                                baby,
+                            })
+                        }
+                    />
+                    <Text style={[styles.name, { color: theme.colors.text }]}>
+                        {baby?.name}
+                    </Text>
+                </View>
                 <View
-                    style={[styles.separator, { backgroundColor: theme.colors.border }]}
-                />
-                <BabyProfileRow
-                    iconName="time-outline"
-                    label="Time of birth"
-                    value={baby?.birthTime}
-                />
-                <View
-                    style={[styles.separator, { backgroundColor: theme.colors.border }]}
-                />
-                <BabyProfileRow
-                    iconName="transgender-outline"
-                    label="Gender"
-                    value={baby?.gender}
-                />
-                <View
-                    style={[styles.separator, { backgroundColor: theme.colors.border }]}
-                />
-                <BabyProfileRow
-                    iconName="resize-outline"
-                    label="Height"
-                    value={`${baby?.height} cm`}
-                />
-                <View
-                    style={[styles.separator, { backgroundColor: theme.colors.border }]}
-                />
-                <BabyProfileRow
-                    iconName="scale-outline"
-                    label="Weight"
-                    value={`${baby?.weight} kg`}
-                />
-            </View>
-        </ScrollView>
+                    style={[
+                        styles.details,
+                        {
+                            borderColor: theme.colors.border,
+                            backgroundColor: theme.colors.surface,
+                        },
+                    ]}
+                >
+                    <BabyProfileRow
+                        iconName="calendar-outline"
+                        label="Date of birth"
+                        value={baby?.birthDate}
+                    />
+                    <View
+                        style={[styles.separator, { backgroundColor: theme.colors.border }]}
+                    />
+                    <BabyProfileRow
+                        iconName="time-outline"
+                        label="Time of birth"
+                        value={baby?.birthTime}
+                    />
+                    <View
+                        style={[styles.separator, { backgroundColor: theme.colors.border }]}
+                    />
+                    <BabyProfileRow
+                        iconName="transgender-outline"
+                        label="Gender"
+                        value={baby?.gender}
+                    />
+                    <View
+                        style={[styles.separator, { backgroundColor: theme.colors.border }]}
+                    />
+                    <BabyProfileRow
+                        iconName="resize-outline"
+                        label="Height"
+                        value={`${baby?.height} cm`}
+                    />
+                    <View
+                        style={[styles.separator, { backgroundColor: theme.colors.border }]}
+                    />
+                    <BabyProfileRow
+                        iconName="scale-outline"
+                        label="Weight"
+                        value={`${baby?.weight} kg`}
+                    />
+                </View>
+            </ScrollView>
+        </SafeAreaView>
     );
 }
 

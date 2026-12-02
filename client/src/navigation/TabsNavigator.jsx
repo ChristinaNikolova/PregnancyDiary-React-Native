@@ -4,7 +4,7 @@ import useThemeContext from "../contexts/theme/useThemeContext";
 import DiariesScreen from "../screens/DiariesScreen";
 import MomentFormScreen from "../screens/MomentFormScreen";
 import ProfileScreen from "../screens/ProfileScreen";
-import { BORDERS, TYPOGRAPHY } from "../theme";
+import { BORDERS } from "../theme";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
 import BlogNavigator from "./BlogNavigator";
 import HomeNavigator from "./HomeNavigator";
@@ -25,11 +25,6 @@ export default function TabsNavigator() {
                 tabBarInactiveTintColor: theme.colors.textSecondary,
                 tabBarStyle: {
                     backgroundColor: theme.colors.surface,
-                },
-                headerTitleStyle: {
-                    fontFamily: TYPOGRAPHY.fontFamily.semiBold,
-                    fontSize: TYPOGRAPHY.fontSize.xxl,
-                    color: theme.colors.text,
                 },
                 headerShown: false,
             }}

@@ -4,6 +4,7 @@ import useThemeContext from "../../contexts/theme/useThemeContext";
 import { ROUTES } from "../../navigation/routes";
 import { BORDERS, SPACING, TYPOGRAPHY } from "../../theme";
 import { formMode } from "../../utils/constants/global";
+import PressableText from "../shared/PressableText";
 import PrimaryButton from "../shared/PrimaryButton";
 
 export default function BabyOnTheWay({ diaryId }) {
@@ -53,6 +54,7 @@ export default function BabyOnTheWay({ diaryId }) {
                             })
                         }
                     />
+                    <PressableText />
                 </View>
             </ImageBackground>
         </View>
