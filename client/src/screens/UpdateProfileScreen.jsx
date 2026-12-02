@@ -5,6 +5,7 @@ import FormInput from "../components/form/FormInput";
 import FormWrapper from "../components/form/FormWrapper";
 import ProfilePicture from "../components/profile/ProfilePicture";
 import PressableTag from "../components/shared/PressableTag";
+import PressableText from "../components/shared/PressableText";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import ServerError from "../components/shared/ServerError";
 import useAuthContext from "../contexts/auth/useAuthContext";
@@ -129,6 +130,7 @@ export default function UpdateProfileScreen() {
                     disabled={disabledForm() || isLoading}
                     handlePress={submitHandler}
                 />
+                <PressableText />
             </View>
         </FormWrapper>
     );

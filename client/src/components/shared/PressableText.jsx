@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import { SPACING, TYPOGRAPHY } from "../../theme";
 
-export default function PressableText({ text }) {
+export default function PressableText({ text = "Go back" }) {
     const { theme } = useThemeContext();
     const navigation = useNavigation();
 

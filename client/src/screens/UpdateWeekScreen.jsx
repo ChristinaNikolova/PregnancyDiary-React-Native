@@ -88,8 +88,8 @@ export default function UpdateWeekScreen({ route, navigation }) {
                             disabled={loading}
                             handlePress={submitHandler}
                         />
-                        <PressableText text="Go back" />
                     </View>
+                    <PressableText />
                 </>
             ) : null}
         </FormWrapper>

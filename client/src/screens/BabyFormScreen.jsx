@@ -7,6 +7,7 @@ import FormSelectInput from "../components/form/FormSelectInput";
 import FormWrapper from "../components/form/FormWrapper";
 import ProfilePicture from "../components/profile/ProfilePicture";
 import PressableTag from "../components/shared/PressableTag";
+import PressableText from "../components/shared/PressableText";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import ServerError from "../components/shared/ServerError";
 import useThemeContext from "../contexts/theme/useThemeContext";
@@ -83,7 +84,7 @@ export default function BabyFormScreen({ navigation, route }) {
                     formData,
                 );
             }
-            // todo fix back here
+
             const babyId = isEditMode ? baby.id : result._id;
 
             navigation.popTo(ROUTES.BABY, {
@@ -194,6 +195,7 @@ export default function BabyFormScreen({ navigation, route }) {
                     handlePress={submitHandler}
                 />
             </View>
+            <PressableText />
         </FormWrapper>
     );
 }

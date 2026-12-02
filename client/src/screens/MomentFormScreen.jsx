@@ -6,6 +6,7 @@ import FormInput from "../components/form/FormInput";
 import FormWrapper from "../components/form/FormWrapper";
 import FormPicture from "../components/moment/MomentPicture";
 import PressableTag from "../components/shared/PressableTag";
+import PressableText from "../components/shared/PressableText";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import ServerError from "../components/shared/ServerError";
 import useThemeContext from "../contexts/theme/useThemeContext";
@@ -164,6 +165,7 @@ export default function MomentFormScreen({ route, navigation }) {
                     handlePress={submitHandler}
                 />
             </View>
+            {isEditMode && <PressableText />}
         </FormWrapper>
     );
 }

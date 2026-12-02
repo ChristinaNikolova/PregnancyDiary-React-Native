@@ -4,6 +4,7 @@ import FormHeaderContainer from "../components/form/FormHeaderContainer";
 import FormInput from "../components/form/FormInput";
 import FormSelectInput from "../components/form/FormSelectInput";
 import FormWrapper from "../components/form/FormWrapper";
+import PressableText from "../components/shared/PressableText";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import ServerError from "../components/shared/ServerError";
 import useFetch from "../hooks/useFetch";
@@ -115,6 +116,7 @@ export default function DiaryFormScreen({ navigation, route }) {
                     handlePress={submitHandler}
                 />
             </View>
+            <PressableText />
         </FormWrapper>
     );
 }
