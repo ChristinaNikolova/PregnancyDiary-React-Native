@@ -2,7 +2,7 @@ import { useNavigation } from "@react-navigation/native";
 import { ImageBackground, StyleSheet, Text, View } from "react-native";
 import useThemeContext from "../../contexts/theme/useThemeContext";
 import { ROUTES } from "../../navigation/routes";
-import { SPACING, TYPOGRAPHY } from "../../theme";
+import { BORDERS, SPACING, TYPOGRAPHY } from "../../theme";
 import PrimaryButton from "../shared/PrimaryButton";
 
 export default function BabyOnTheWay({ diaryId }) {
@@ -72,12 +72,12 @@ const styles = StyleSheet.create({
     },
     content: {
         alignItems: "center",
+        gap: SPACING.xxl,
         marginHorizontal: SPACING.lg,
         marginBottom: SPACING.huge,
         paddingHorizontal: SPACING.lg,
         paddingVertical: SPACING.xl,
-        borderRadius: 28,
-        gap: SPACING.xxl,
+        borderRadius: BORDERS.radius.xxl,
     },
     message: {
         alignItems: "center",
