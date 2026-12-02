@@ -3,6 +3,7 @@ import { ActivityIndicator, StyleSheet, View } from "react-native";
 import FormHeaderContainer from "../components/form/FormHeaderContainer";
 import FormInput from "../components/form/FormInput";
 import FormWrapper from "../components/form/FormWrapper";
+import PressableText from "../components/shared/PressableText";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import ServerError from "../components/shared/ServerError";
 import useFetch from "../hooks/useFetch";
@@ -87,6 +88,7 @@ export default function UpdateWeekScreen({ route, navigation }) {
                             disabled={loading}
                             handlePress={submitHandler}
                         />
+                        <PressableText text="Go back" />
                     </View>
                 </>
             ) : null}

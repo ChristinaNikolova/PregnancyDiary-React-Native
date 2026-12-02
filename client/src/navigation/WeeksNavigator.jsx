@@ -11,7 +11,11 @@ export default function WeeksNavigator() {
         <Stack.Navigator>
             <Stack.Screen name={ROUTES.WEEKS} component={WeeksScreen} />
             <Stack.Screen name={ROUTES.WEEK_DETAILS} component={WeekDetailsScreen} />
-            <Stack.Screen name={ROUTES.WEEK_UPDATE} component={UpdateWeekScreen} />
+            <Stack.Screen
+                name={ROUTES.WEEK_UPDATE}
+                component={UpdateWeekScreen}
+                options={{ headerShown: false }}
+            />
         </Stack.Navigator>
     );
 }
