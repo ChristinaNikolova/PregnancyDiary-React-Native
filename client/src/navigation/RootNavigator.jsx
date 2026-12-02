@@ -1,5 +1,4 @@
 import { createStackNavigator } from "@react-navigation/stack";
-import ArticleDetailsHeader from "../components/blog/ArticleDetailsHeader";
 import useAuthContext from "../contexts/auth/useAuthContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import ArticleDetailsScreen from "../screens/ArticleDetailsScreen";
@@ -7,7 +6,6 @@ import BabyFormScreen from "../screens/BabyFormScreen";
 import BabyScreen from "../screens/BabyScreen";
 import DiaryFormScreen from "../screens/DiaryFormScreen";
 import UpdateProfileScreen from "../screens/UpdateProfileScreen";
-import { SPACING } from "../theme";
 import AuthNavigator from "./AuthNavigator";
 import MomentsNavigator from "./MomentsNavigator";
 import TabsNavigator from "./TabsNavigator";
@@ -52,22 +50,6 @@ export default function RootNavigator() {
                     <Stack.Screen
                         name={ROUTES.ARTICLE_DETAILS}
                         component={ArticleDetailsScreen}
-                        options={{
-                            headerTintColor: theme.colors.text,
-                            headerTitle: "",
-                            headerStyle: {
-                                backgroundColor: theme.colors.background,
-                                height: 120,
-                            },
-                            headerBackTitle: false,
-                            headerLeftContainerStyle: {
-                                paddingLeft: SPACING.lg,
-                            },
-                            headerRightContainerStyle: {
-                                paddingRight: SPACING.lg,
-                            },
-                            headerRight: () => <ArticleDetailsHeader />,
-                        }}
                     />
                 </>
             )}
