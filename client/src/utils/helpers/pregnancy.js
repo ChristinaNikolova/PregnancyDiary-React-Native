@@ -43,3 +43,17 @@ export const getAvailableWeeks = (weeks, dueDate, weekTitle, fetchedWeek) => {
         week,
     };
 };
+
+export const getWeekStartDate = (dueDate, weekNumber) => {
+    if (!dueDate || !weekNumber) return null;
+
+    const [year, month, day] = dueDate.split("-").map(Number);
+    const due = new Date(year, month - 1, day);
+
+    const weekStart = new Date(due);
+
+    weekStart.setDate(due.getDate() - 280 + (weekNumber - 1) * 7);
+    weekStart.setHours(9, 0, 0, 0);
+
+    return weekStart;
+};

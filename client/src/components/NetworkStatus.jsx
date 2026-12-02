@@ -8,7 +8,11 @@ export default function NetworkStatus({ children }) {
     return (
         <View style={styles.container}>
             {children}
-            {isOffline && <OfflineScreen />}
+            {isOffline && (
+                <View style={styles.overlay}>
+                    <OfflineScreen />
+                </View>
+            )}
         </View>
     );
 }
@@ -16,5 +20,10 @@ export default function NetworkStatus({ children }) {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
+    },
+    overlay: {
+        ...StyleSheet.absoluteFillObject,
+        zIndex: 999,
+        elevation: 999,
     },
 });

@@ -25,7 +25,6 @@ import useSwipeNavigation from "../hooks/useSwipeNavigation";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { httpMethods } from "../utils/constants/global";
-import { triggerShare } from "../utils/native-helpers/share";
 
 export default function MomentDetailsScreen({ route }) {
     const momentIds = route.params.momentIds || [];
@@ -66,11 +65,6 @@ export default function MomentDetailsScreen({ route }) {
 
     const handleCopy = () => {
         copyToClipboard(moment.content);
-    };
-
-    // todo fi share
-    const handleShare = () => {
-        triggerShare(momentId, moment.title);
     };
 
     // todo add try ctach for all api calls
@@ -115,10 +109,6 @@ export default function MomentDetailsScreen({ route }) {
                             <PressableIcon
                                 iconName={isCopied ? "checkmark-outline" : "copy-outline"}
                                 handlePress={handleCopy}
-                            />
-                            <PressableIcon
-                                iconName="share-social-outline"
-                                handlePress={handleShare}
                             />
                         </View>
                     </View>

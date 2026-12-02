@@ -1,5 +1,5 @@
 import { useFocusEffect } from "@react-navigation/native";
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ArticlesList from "../components/blog/ArticlesList";
@@ -10,6 +10,7 @@ import ShortcutIcon from "../components/shared/ShortcutIcon";
 import useAuthContext from "../contexts/auth/useAuthContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
+import useWeeklyNotifications from "../hooks/useWeeklyNotifications";
 import { ROUTES } from "../navigation/routes";
 import { SIZES, SPACING, TYPOGRAPHY } from "../theme";
 import { apiPaths } from "../utils/constants/api";
@@ -23,6 +24,7 @@ export default function HomeScreen({ navigation }) {
     const isFirstFocus = useRef(true);
     const { user } = useAuthContext();
     const { theme } = useThemeContext();
+    const { scheduleWeeklyNotifications } = useWeeklyNotifications();
 
     const url = `${apiPaths.DIARIES}/active`;
     const { values: diary, loading, execute } = useFetch(url);
@@ -41,6 +43,17 @@ export default function HomeScreen({ navigation }) {
     );
 
     const hasDiary = diary && Object.keys(diary).length > 0;
+
+    useEffect(() => {
+        if (!hasDiary || !diary?.dueDate || !diary?.id) return;
+
+        scheduleWeeklyNotifications({
+            dueDate: diary.dueDate,
+            diaryId: diary.id,
+        }).catch((error) => {
+            console.error("Weekly notifications error:", error);
+        });
+    }, [hasDiary, diary?.dueDate, diary?.id, scheduleWeeklyNotifications]);
 
     const shortcuts = [
         {
