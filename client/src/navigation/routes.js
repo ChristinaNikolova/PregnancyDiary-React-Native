@@ -17,11 +17,11 @@ export const ROUTES = {
     ADD_MOMENT: "AddMoment",
     BLOG_TAB: "BlogTab",
     BLOG: "Blog",
+    ARTICLE_DETAILS: "ArticleDetails",
     DIARIES: "Diaries",
     DIARY_FORM: "DiaryForm",
     BABY: "Baby",
     BABY_FORM: "BabyForm",
     PROFILE: "Profile",
     UPDATE_PROFILE: "UpdateProfile",
-    ARTICLE_DETAILS: "ArticleDetails",
 };

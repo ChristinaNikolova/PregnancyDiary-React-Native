@@ -28,6 +28,7 @@ export default function OfflineScreen() {
         </ImageBackground>
     );
 }
+
 const styles = StyleSheet.create({
     container: {
         flex: 1,
