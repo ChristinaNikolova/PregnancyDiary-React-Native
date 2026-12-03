@@ -55,4 +55,6 @@ export const primaryButtonText = {
     BABY_BORN: "Baby is born",
     NEW_DIARY: "Create New Diary",
     GET_STARTED: "Get Started",
+    LOGIN: "Login",
+    REGISTER: "Register"
 };
