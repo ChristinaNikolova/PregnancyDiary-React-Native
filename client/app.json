@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "client",
-    "slug": "client",
+    "name": "PregnancyDiary",
+    "slug": "pregnancy-diary",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -15,7 +15,11 @@
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.christinabnikolova.pregnancydiary"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -54,7 +58,14 @@
           "resizeMode": "contain",
           "backgroundColor": "#FCE8E0"
         }
-      ]
-    ]
+      ],
+      "expo-status-bar"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "e6826a1a-24ef-43f7-89a2-7483b7503519"
+      }
+    },
+    "owner": "christinabnikolova"
   }
 }
