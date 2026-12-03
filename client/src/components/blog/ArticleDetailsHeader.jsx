@@ -13,7 +13,7 @@ export default function ArticleDetailsHeader({
     isFavourite = false,
     handleLikePress,
 }) {
-    const { execute } = useFetch();
+    const { execute, loading } = useFetch();
 
     const handleShare = () => {
         triggerShare(id, title);
@@ -22,6 +22,8 @@ export default function ArticleDetailsHeader({
     };
 
     const handleLike = async () => {
+        if (loading) return;
+
         try {
             const result = await execute(
                 `${apiPaths.ARTICLES}/${id}`,
@@ -36,11 +38,11 @@ export default function ArticleDetailsHeader({
 
     return (
         <View style={styles.screen}>
-            {isFavourite ? (
-                <PressableIcon handlePress={handleLike} iconName="heart" />
-            ) : (
-                <PressableIcon handlePress={handleLike} iconName="heart-outline" />
-            )}
+            <PressableIcon
+                handlePress={handleLike}
+                iconName={isFavourite ? "heart" : "heart-outline"}
+                loading={loading}
+            />
             <PressableIcon handlePress={handleShare} iconName="share-outline" />
         </View>
     );
