@@ -14,8 +14,8 @@ import { httpMethods } from "../utils/constants/global";
 
 export default function UpdateWeekScreen({ route, navigation }) {
     const id = route.params.id;
-    const url = `${apiPaths.WEEKS}/${id}`;
 
+    const url = `${apiPaths.WEEKS}/${id}`;
     const { values: data, execute, loading, serverError } = useFetch(url);
 
     const initialValues = {

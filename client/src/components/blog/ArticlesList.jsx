@@ -11,10 +11,9 @@ import {
     httpMethods,
 } from "../../utils/constants/global";
 import EmptyState from "../shared/EmptyState";
+import ListActivityIndicator from "../shared/ListActivityIndicator";
 import ArticleCard from "./ArticleCard";
 
-// TODO: RefreshCotroll
-// TODO Scroll Content
 export default function ArticlesList({
     searchQuery = "",
     pressedTagId = "",
@@ -72,6 +71,10 @@ export default function ArticlesList({
             return matchesSearch && matchesCategory && favourites;
         });
     }, [articles, searchQuery, pressedTagId, isFavourite, user?.id]);
+
+    if (loading && !articles?.length) {
+        return <ListActivityIndicator />;
+    }
 
     if (!filteredArticles?.length) {
         return <EmptyState text={errorMessagesNoItems.NO_ARTICLES} />;

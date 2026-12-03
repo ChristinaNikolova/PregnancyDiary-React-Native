@@ -7,6 +7,7 @@ import {
     Text,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import NavigationHeader from "../components/shared/NavigationHeader";
 import WeekCard from "../components/week/WeekCard";
 import useThemeContext from "../contexts/theme/useThemeContext";
@@ -66,6 +67,10 @@ export default function WeeksScreen({ route, navigation }) {
             setRefreshing(false);
         }
     };
+
+    if (loading && !weeks?.length) {
+        return <ListActivityIndicator />;
+    }
 
     return (
         <SafeAreaView

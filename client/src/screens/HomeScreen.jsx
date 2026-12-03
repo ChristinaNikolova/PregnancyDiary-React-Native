@@ -1,11 +1,19 @@
 import { useFocusEffect } from "@react-navigation/native";
-import { useCallback, useEffect, useRef } from "react";
-import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+    Alert,
+    RefreshControl,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ArticlesList from "../components/blog/ArticlesList";
 import JumboDiary from "../components/home/JumboDiary";
 import JumboStart from "../components/home/JumboStart";
 import Icon from "../components/shared/Icon";
+import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import ShortcutIcon from "../components/shared/ShortcutIcon";
 import useAuthContext from "../contexts/auth/useAuthContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
@@ -20,6 +28,7 @@ import {
     httpMethods,
     shortcutsTiles,
 } from "../utils/constants/global";
+import { logError } from "../utils/helpers/logger";
 
 export default function HomeScreen({ navigation }) {
     const isFirstFocus = useRef(true);
@@ -33,6 +42,8 @@ export default function HomeScreen({ navigation }) {
         loading: notificationSettingsLoading,
         refreshNotificationsEnabled,
     } = useNotificationSettings();
+
+    const [refreshing, setRefreshing] = useState(false);
 
     const url = `${apiPaths.DIARIES}/active`;
     const { values: diary, loading, execute } = useFetch(url);
@@ -49,7 +60,7 @@ export default function HomeScreen({ navigation }) {
             execute(url, httpMethods.GET).catch((error) =>
                 Alert.alert("Error", error.message),
             );
-        }, [execute, refreshNotificationsEnabled]),
+        }, [execute, url, refreshNotificationsEnabled]),
     );
 
     const hasDiary = diary && Object.keys(diary).length > 0;
@@ -64,7 +75,7 @@ export default function HomeScreen({ navigation }) {
             diaryId: diary.id,
             notificationsEnabled,
         }).catch((error) => {
-            console.error("Error", error);
+            logError(error);
         });
     }, [
         notificationSettingsLoading,
@@ -74,6 +85,21 @@ export default function HomeScreen({ navigation }) {
         notificationsEnabled,
         scheduleWeeklyNotifications,
     ]);
+
+    const handleRefresh = async () => {
+        setRefreshing(true);
+
+        try {
+            await Promise.all([
+                execute(url, httpMethods.GET),
+                refreshNotificationsEnabled(),
+            ]);
+        } catch (error) {
+            Alert.alert("Error", error.message);
+        } finally {
+            setRefreshing(false);
+        }
+    };
 
     const shortcuts = [
         {
@@ -133,6 +159,14 @@ export default function HomeScreen({ navigation }) {
                 style={[styles.container, { backgroundColor: theme.colors.background }]}
                 contentContainerStyle={styles.contentContainer}
                 showsVerticalScrollIndicator={false}
+                refreshControl={
+                    <RefreshControl
+                        refreshing={refreshing}
+                        onRefresh={handleRefresh}
+                        colors={[theme.colors.primary]}
+                        tintColor={theme.colors.primary}
+                    />
+                }
             >
                 <View style={styles.header}>
                     <View>
@@ -154,7 +188,9 @@ export default function HomeScreen({ navigation }) {
                         </Text>
                     </View>
                 </View>
-                {hasDiary ? (
+                {loading && !refreshing ? (
+                    <ListActivityIndicator />
+                ) : hasDiary ? (
                     <JumboDiary
                         id={diary.id}
                         title={diary.title}

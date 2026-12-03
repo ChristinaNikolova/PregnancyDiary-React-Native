@@ -20,6 +20,8 @@ export default function JumboDiary({ id, title, dueDate, gender }) {
     );
 
     const handlePress = () => {
+        if (loading || !currentWeekId) return;
+
         navigation.navigate(ROUTES.WEEKS_NAVIGATOR, {
             screen: ROUTES.WEEK_DETAILS,
             params: {
