@@ -21,6 +21,7 @@ import {
     errorMessagesNoItems,
     formMode,
     httpMethods,
+    primaryButtonText,
 } from "../utils/constants/global";
 import { getCurrentWeek } from "../utils/helpers/pregnancy";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
@@ -147,9 +148,9 @@ export default function DiariesScreen({ navigation }) {
             />
             <View style={styles.button}>
                 <PrimaryButton
-                    buttonText="Create New Diary"
+                    buttonText={primaryButtonText.NEW_DIARY}
                     handlePress={() =>
-                        navigation.navigate(ROUTES.DIARY_FORM, { mode: "create" })
+                        navigation.navigate(ROUTES.DIARY_FORM, { mode: formMode.CREATE })
                     }
                 />
             </View>

@@ -10,7 +10,7 @@ import useFetch from "../hooks/useFetch";
 import useForm from "../hooks/useForm";
 import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
-import { httpMethods } from "../utils/constants/global";
+import { httpMethods, primaryButtonText } from "../utils/constants/global";
 import { logError } from "../utils/helpers/logger";
 
 export default function UpdateWeekScreen({ route, navigation }) {
@@ -85,7 +85,7 @@ export default function UpdateWeekScreen({ route, navigation }) {
                     </View>
                     <View style={styles.button}>
                         <PrimaryButton
-                            buttonText="Save"
+                            buttonText={primaryButtonText.SAVE}
                             disabled={loading}
                             handlePress={submitHandler}
                         />

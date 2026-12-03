@@ -10,7 +10,7 @@ import PrimaryButton from "../components/shared/PrimaryButton";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import { ROUTES } from "../navigation/routes";
 import { SPACING, TYPOGRAPHY } from "../theme";
-import { asyncStorageKeys } from "../utils/constants/global";
+import { asyncStorageKeys, primaryButtonText } from "../utils/constants/global";
 import { logError } from "../utils/helpers/logger";
 
 export default function WelcomeScreen({ navigation }) {
@@ -44,7 +44,10 @@ export default function WelcomeScreen({ navigation }) {
                     </Text>
                 </View>
                 <View style={styles.footer}>
-                    <PrimaryButton buttonText="Get Started" handlePress={handleStart} />
+                    <PrimaryButton
+                        buttonText={primaryButtonText.GET_STARTED}
+                        handlePress={handleStart}
+                    />
                 </View>
             </View>
         </ImageBackground>

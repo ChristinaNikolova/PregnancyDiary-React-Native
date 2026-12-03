@@ -21,6 +21,7 @@ import {
     babyGenderOptions,
     formMode,
     httpMethods,
+    primaryButtonText,
 } from "../utils/constants/global";
 import { formHelpers } from "../utils/helpers/form";
 import { logError } from "../utils/helpers/logger";
@@ -195,7 +196,7 @@ export default function BabyFormScreen({ navigation, route }) {
             </View>
             <View style={styles.button}>
                 <PrimaryButton
-                    buttonText="Save"
+                    buttonText={primaryButtonText.SAVE}
                     disabled={disabledForm() || isLoading}
                     handlePress={submitHandler}
                 />

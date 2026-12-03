@@ -49,3 +49,10 @@ export const asyncStorageKeys = {
     DARK_MODE: "darkMode",
     NOTIFICATIONS_KEY: "weeklyNotificationsEnabled",
 };
+
+export const primaryButtonText = {
+    SAVE: "Save",
+    BABY_BORN: "Baby is born",
+    NEW_DIARY: "Create New Diary",
+    GET_STARTED: "Get Started",
+};

@@ -10,7 +10,7 @@ import useFetch from "../hooks/useFetch";
 import useForm from "../hooks/useForm";
 import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
-import { httpMethods } from "../utils/constants/global";
+import { httpMethods, primaryButtonText } from "../utils/constants/global";
 import { logError } from "../utils/helpers/logger";
 
 export default function RegisterScreen() {
@@ -97,7 +97,7 @@ export default function RegisterScreen() {
                 />
                 <View style={styles.button}>
                     <PrimaryButton
-                        buttonText="Register"
+                        buttonText={primaryButtonText.REGISTER}
                         disabled={disabledForm() || loading}
                         handlePress={submitHandler}
                     />

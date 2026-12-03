@@ -15,7 +15,7 @@ import useForm from "../hooks/useForm";
 import usePhotoPicker from "../hooks/usePhotoPicker";
 import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
-import { httpMethods } from "../utils/constants/global";
+import { httpMethods, primaryButtonText } from "../utils/constants/global";
 import { logError } from "../utils/helpers/logger";
 
 export default function UpdateProfileScreen() {
@@ -127,7 +127,7 @@ export default function UpdateProfileScreen() {
                     />
                 </View>
                 <PrimaryButton
-                    buttonText="Save"
+                    buttonText={primaryButtonText.SAVE}
                     disabled={disabledForm() || isLoading}
                     handlePress={submitHandler}
                 />

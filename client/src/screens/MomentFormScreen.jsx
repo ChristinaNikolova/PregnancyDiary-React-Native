@@ -17,7 +17,11 @@ import usePhotoPicker from "../hooks/usePhotoPicker";
 import { ROUTES } from "../navigation/routes";
 import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
-import { formMode, httpMethods } from "../utils/constants/global";
+import {
+    formMode,
+    httpMethods,
+    primaryButtonText,
+} from "../utils/constants/global";
 import { formHelpers } from "../utils/helpers/form";
 import { logError } from "../utils/helpers/logger";
 
@@ -174,7 +178,7 @@ export default function MomentFormScreen({ route, navigation }) {
             </View>
             <View style={styles.button}>
                 <PrimaryButton
-                    buttonText="Save"
+                    buttonText={primaryButtonText.SAVE}
                     disabled={disabledForm() || isLoading}
                     handlePress={submitHandler}
                 />
