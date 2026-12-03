@@ -24,9 +24,9 @@ export default function FormPasswordIconInput({ showPassword, handlePress }) {
 
 const styles = StyleSheet.create({
     passwordToggle: {
-        width: 44,
-        height: 44,
         alignItems: "center",
         justifyContent: "center",
+        width: 44,
+        height: 44,
     },
 });

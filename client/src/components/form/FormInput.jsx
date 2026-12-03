@@ -26,9 +26,9 @@ export default function FormInput({
         <>
             <View
                 style={[
-                    styles.inputContainer,
+                    styles.container,
                     { borderColor: theme.colors.border },
-                    props.multiline && styles.multilineContainer,
+                    props.multiline && styles.multiline,
                 ]}
             >
                 {iconName && (
@@ -63,7 +63,7 @@ export default function FormInput({
 }
 
 const styles = StyleSheet.create({
-    inputContainer: {
+    container: {
         flexDirection: "row",
         alignItems: "center",
         gap: SPACING.md,
@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
         borderWidth: BORDERS.width.thin,
         borderRadius: BORDERS.radius.xxl,
     },
-    multilineContainer: {
+    multiline: {
         alignItems: "flex-start",
         height: 170,
         paddingVertical: SPACING.md,

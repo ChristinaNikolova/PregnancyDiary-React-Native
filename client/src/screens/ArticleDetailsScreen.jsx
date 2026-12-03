@@ -32,7 +32,6 @@ import { SIZES, SPACING, TYPOGRAPHY } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { httpMethods } from "../utils/constants/global";
 
-// TODO Rename styles
 export default function ArticleDetails({ navigation, route }) {
     const articleIds = route.params.articleIds;
     const { theme } = useThemeContext();

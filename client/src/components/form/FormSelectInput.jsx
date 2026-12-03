@@ -77,7 +77,7 @@ export default function FormSelectInput({
         <>
             <Pressable
                 ref={inputRef}
-                style={[styles.inputContainer, { borderColor: theme.colors.border }]}
+                style={[styles.container, { borderColor: theme.colors.border }]}
                 onPress={handleOpen}
             >
                 <Icon
@@ -136,7 +136,7 @@ export default function FormSelectInput({
 }
 
 const styles = StyleSheet.create({
-    inputContainer: {
+    container: {
         flexDirection: "row",
         alignItems: "center",
         gap: SPACING.md,

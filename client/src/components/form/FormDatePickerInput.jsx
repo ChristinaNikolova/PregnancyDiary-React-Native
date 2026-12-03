@@ -66,7 +66,7 @@ export default function FormDatePickerInput({
     return (
         <>
             <Pressable
-                style={[styles.inputContainer, { borderColor: theme.colors.border }]}
+                style={[styles.container, { borderColor: theme.colors.border }]}
                 onPress={handleOpen}
             >
                 <Icon
@@ -117,7 +117,7 @@ export default function FormDatePickerInput({
 }
 
 const styles = StyleSheet.create({
-    inputContainer: {
+    container: {
         flexDirection: "row",
         alignItems: "center",
         gap: SPACING.md,
