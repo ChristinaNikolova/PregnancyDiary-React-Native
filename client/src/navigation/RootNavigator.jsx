@@ -1,6 +1,5 @@
 import { createStackNavigator } from "@react-navigation/stack";
 import useAuthContext from "../contexts/auth/useAuthContext";
-import useThemeContext from "../contexts/theme/useThemeContext";
 import ArticleDetailsScreen from "../screens/ArticleDetailsScreen";
 import BabyFormScreen from "../screens/BabyFormScreen";
 import BabyScreen from "../screens/BabyScreen";
@@ -15,7 +14,6 @@ import { ROUTES } from "./routes";
 const Stack = createStackNavigator();
 
 export default function RootNavigator() {
-    const { theme } = useThemeContext();
     const { isAuthenticated, isLoaded } = useAuthContext();
 
     if (!isLoaded) {

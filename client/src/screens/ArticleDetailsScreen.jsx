@@ -13,9 +13,11 @@ import {
     useExclusiveGestures,
     useNativeGesture,
 } from "react-native-gesture-handler";
+import { SafeAreaView } from "react-native-safe-area-context";
 import ArticleDetailsHeader from "../components/blog/ArticleDetailsHeader";
 import Icon from "../components/shared/Icon";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
+import NavigationHeader from "../components/shared/NavigationHeader";
 import PressableIcon from "../components/shared/PressableIcon";
 import PressableTag from "../components/shared/PressableTag";
 import SwipeHint from "../components/shared/SwipeHint";
@@ -52,19 +54,6 @@ export default function ArticleDetails({ navigation, route }) {
     } = useFetch(url);
 
     const showLoader = useDelayedLoading({ loading });
-
-    useEffect(() => {
-        navigation.setOptions({
-            headerRight: () => (
-                <ArticleDetailsHeader
-                    id={articleId}
-                    title={article?.title}
-                    isFavourite={article?.likes?.includes(user?.id)}
-                    handleLikePress={handleLikePress}
-                />
-            ),
-        });
-    }, [article, navigation, articleId, user?.id]);
 
     useEffect(() => {
         if (!loading) {
@@ -128,7 +117,22 @@ export default function ArticleDetails({ navigation, route }) {
     const currentIndex = articleIds.indexOf(articleId);
 
     return (
-        <>
+        <SafeAreaView
+            style={[styles.screen, { backgroundColor: theme.colors.background }]}
+            edges={["top", "left", "right"]}
+        >
+            <View style={styles.navigationHeader}>
+                <NavigationHeader
+                    rightComponent={
+                        <ArticleDetailsHeader
+                            id={articleId}
+                            title={article?.title}
+                            isFavourite={article?.likes?.includes(user?.id)}
+                            handleLikePress={handleLikePress}
+                        />
+                    }
+                />
+            </View>
             <GestureDetector gesture={composedGesture}>
                 <ScrollView
                     style={[styles.screen, { backgroundColor: theme.colors.background }]}
@@ -204,13 +208,16 @@ export default function ArticleDetails({ navigation, route }) {
                 </ScrollView>
             </GestureDetector>
             {showLoader && <ListActivityIndicator overlay />}
-        </>
+        </SafeAreaView>
     );
 }
 
 const styles = StyleSheet.create({
     screen: {
         flex: 1,
+    },
+    navigationHeader: {
+        paddingHorizontal: SPACING.md,
     },
     picture: {
         width: "100%",

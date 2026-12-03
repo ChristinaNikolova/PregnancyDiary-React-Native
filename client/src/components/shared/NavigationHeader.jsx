@@ -4,7 +4,7 @@ import useThemeContext from "../../contexts/theme/useThemeContext";
 import { SIZES, SPACING, TYPOGRAPHY } from "../../theme";
 import PressableIcon from "./PressableIcon";
 
-export default function NavigationHeader({ text }) {
+export default function NavigationHeader({ text, rightComponent }) {
     const { theme } = useThemeContext();
     const navigation = useNavigation();
 
@@ -16,10 +16,14 @@ export default function NavigationHeader({ text }) {
                 iconColor={theme.colors.primary}
                 handlePress={() => navigation.goBack()}
             />
-            <Text style={[styles.headerTitle, { color: theme.colors.text }]}>
-                {text}
-            </Text>
-            <View style={styles.headerSpacer} />
+            {text ? (
+                <Text style={[styles.headerTitle, { color: theme.colors.text }]}>
+                    {text}
+                </Text>
+            ) : (
+                <View style={styles.headerSpacer} />
+            )}
+            {rightComponent ?? <View style={styles.headerSpacer} />}
         </View>
     );
 }
