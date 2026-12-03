@@ -16,7 +16,7 @@ export default function ProfileScreen({ navigation }) {
 
     const handleFavouritesPress = () => {
         navigation.navigate(ROUTES.BLOG_TAB, {
-            screen: "Blog",
+            screen: ROUTES.BLOG,
             params: {
                 showFavourites: true,
             },

@@ -59,7 +59,7 @@ export default function DiaryFormScreen({ navigation, route }) {
 
             if (isEditMode) {
                 navigation.navigate(ROUTES.MAIN_NAVIGATOR, {
-                    screen: "Diaries",
+                    screen: ROUTES.DIARIES,
                 });
             } else {
                 navigation.navigate(ROUTES.MAIN_NAVIGATOR);
