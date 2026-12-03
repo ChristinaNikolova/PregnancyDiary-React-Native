@@ -47,12 +47,6 @@ export default function MomentFormScreen({ route, navigation }) {
         onChange: setPicture,
     });
 
-    const { values, fieldHandler, submitHandler, errors, disabledForm } = useForm(
-        handleSubmit,
-        "moment",
-        initialValues,
-    );
-
     const handleSubmit = async (data) => {
         try {
             const { title, content, date } = data;
@@ -111,6 +105,12 @@ export default function MomentFormScreen({ route, navigation }) {
             logError(error.response?.data || error.message);
         }
     };
+
+    const { values, fieldHandler, submitHandler, errors, disabledForm } = useForm(
+        handleSubmit,
+        "moment",
+        initialValues,
+    );
 
     const isLoading = loading || isPicking;
 

@@ -24,21 +24,6 @@ export default function UpdateWeekScreen({ route, navigation }) {
         myBellySize: data?.myBellySize,
     };
 
-    const { fieldHandler, submitHandler, errors, setValues } = useForm(
-        handleUpdate,
-        null,
-        initialValues,
-    );
-
-    useEffect(() => {
-        if (data) {
-            setValues({
-                myWeight: String(data.myWeight ?? ""),
-                myBellySize: String(data.myBellySize ?? ""),
-            });
-        }
-    }, [data, setValues]);
-
     const handleUpdate = async (data) => {
         try {
             const { myWeight, myBellySize } = data;
@@ -53,6 +38,21 @@ export default function UpdateWeekScreen({ route, navigation }) {
             logError(error.response?.data || error.message);
         }
     };
+
+    const { fieldHandler, submitHandler, errors, setValues } = useForm(
+        handleUpdate,
+        null,
+        initialValues,
+    );
+
+    useEffect(() => {
+        if (data) {
+            setValues({
+                myWeight: String(data.myWeight ?? ""),
+                myBellySize: String(data.myBellySize ?? ""),
+            });
+        }
+    }, [data, setValues]);
 
     return (
         <FormWrapper loading={loading}>

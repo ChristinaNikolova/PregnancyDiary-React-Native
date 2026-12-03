@@ -23,12 +23,6 @@ export default function LoginScreen() {
         password: "",
     };
 
-    const { fieldHandler, submitHandler, errors, disabledForm } = useForm(
-        handleLogin,
-        "login",
-        initialValues,
-    );
-
     const handleLogin = async (data) => {
         try {
             const { email, password } = data;
@@ -41,6 +35,12 @@ export default function LoginScreen() {
             logError(error.response?.data || error.message);
         }
     };
+
+    const { fieldHandler, submitHandler, errors, disabledForm } = useForm(
+        handleLogin,
+        "login",
+        initialValues,
+    );
 
     return (
         <FormWrapper loading={loading}>

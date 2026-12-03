@@ -51,12 +51,6 @@ export default function BabyFormScreen({ navigation, route }) {
         onChange: setBabyPicture,
     });
 
-    const { values, fieldHandler, submitHandler, errors, disabledForm } = useForm(
-        handleSubmit,
-        "baby",
-        initialValues,
-    );
-
     const handleSubmit = async (data) => {
         try {
             const { name, birthDate, birthTime, gender, weight, height } = data;
@@ -102,6 +96,13 @@ export default function BabyFormScreen({ navigation, route }) {
             logError(error.response?.data || error.message);
         }
     };
+
+    const { values, fieldHandler, submitHandler, errors, disabledForm } = useForm(
+        handleSubmit,
+        "baby",
+        initialValues,
+    );
+
     const isLoading = loading || isPicking;
 
     return (

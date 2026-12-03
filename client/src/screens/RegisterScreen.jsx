@@ -26,12 +26,6 @@ export default function RegisterScreen() {
         rePass: "",
     };
 
-    const { fieldHandler, submitHandler, errors, disabledForm } = useForm(
-        handleRegister,
-        "register",
-        initialValues,
-    );
-
     const handleRegister = async (data) => {
         try {
             const { firstName, lastName, email, password } = data;
@@ -45,6 +39,12 @@ export default function RegisterScreen() {
             logError(error.response?.data || error.message);
         }
     };
+
+    const { fieldHandler, submitHandler, errors, disabledForm } = useForm(
+        handleRegister,
+        "register",
+        initialValues,
+    );
 
     return (
         <FormWrapper loading={loading}>

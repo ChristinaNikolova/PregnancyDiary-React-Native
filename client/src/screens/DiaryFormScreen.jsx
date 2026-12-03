@@ -35,12 +35,6 @@ export default function DiaryFormScreen({ navigation, route }) {
         gender: diary?.gender,
     };
 
-    const { values, fieldHandler, submitHandler, errors, disabledForm } = useForm(
-        handleSubmit,
-        "diary",
-        initialValues,
-    );
-
     const handleSubmit = async (data) => {
         try {
             const { title, description, dueDate, gender } = data;
@@ -68,6 +62,12 @@ export default function DiaryFormScreen({ navigation, route }) {
             logError(error.response?.data || error.message);
         }
     };
+
+    const { values, fieldHandler, submitHandler, errors, disabledForm } = useForm(
+        handleSubmit,
+        "diary",
+        initialValues,
+    );
 
     return (
         <FormWrapper loading={loading}>

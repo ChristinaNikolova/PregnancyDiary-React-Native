@@ -38,12 +38,6 @@ export default function UpdateProfileScreen() {
     const url = `${apiPaths.USERS}`;
     const { execute, loading, serverError } = useFetch();
 
-    const { fieldHandler, submitHandler, errors, disabledForm } = useForm(
-        handleUpdate,
-        "profile",
-        initialValues,
-    );
-
     const handleUpdate = async (data) => {
         try {
             const { firstName, lastName } = data;
@@ -76,6 +70,12 @@ export default function UpdateProfileScreen() {
             logError(error.response?.data || error.message);
         }
     };
+
+    const { fieldHandler, submitHandler, errors, disabledForm } = useForm(
+        handleUpdate,
+        "profile",
+        initialValues,
+    );
 
     const handlePress = showPickerOptions;
 
