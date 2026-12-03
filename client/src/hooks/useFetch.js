@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import api from "../api/api";
 import { errorMessages, httpMethods } from "../utils/constants/global";
 import useConfigToken from "./useConfigToken";
-// todo check requester!!!
+
 export default function useFetch(initialUrl = null) {
     const [values, setValues] = useState(null);
     const [loading, setLoading] = useState(false);

@@ -1,3 +1,4 @@
+import { CommonActions } from "@react-navigation/native";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import FormDatePickerInput from "../components/form/FormDatePickerInput";
@@ -74,20 +75,31 @@ export default function MomentFormScreen({ route, navigation }) {
                 );
             }
 
-            // todo fix create
             if (isEditMode) {
                 navigation.replace(ROUTES.MOMENT_DETAILS, {
                     id: result._id,
                 });
             } else {
-                navigation.navigate(ROUTES.MOMENTS_NAVIGATOR, {
-                    screen: ROUTES.MOMENT_DETAILS,
-                    params: {
-                        id: result._id,
-                    },
-                    initial: false,
-                    diaryId: result.diaryId,
-                });
+                const rootNavigation = navigation.getParent();
+                rootNavigation.dispatch(
+                    CommonActions.reset({
+                        index: 1,
+                        routes: [
+                            {
+                                name: ROUTES.MAIN_NAVIGATOR,
+                            },
+                            {
+                                name: ROUTES.MOMENTS_NAVIGATOR,
+                                params: {
+                                    screen: ROUTES.MOMENTS,
+                                    params: {
+                                        diaryId: result.diaryId,
+                                    },
+                                },
+                            },
+                        ],
+                    }),
+                );
             }
         } catch (err) {
             console.error(err.response?.data || err.message);

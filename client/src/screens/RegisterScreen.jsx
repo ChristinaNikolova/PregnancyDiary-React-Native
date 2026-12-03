@@ -31,8 +31,6 @@ export default function RegisterScreen() {
         initialValues,
     );
 
-    // todo async/await try/catch
-    // todo fix pass, confirm pass bug
     async function handleRegister(data) {
         try {
             const { firstName, lastName, email, password } = data;
