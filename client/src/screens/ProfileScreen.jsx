@@ -6,7 +6,6 @@ import useThemeContext from "../contexts/theme/useThemeContext";
 import { ROUTES } from "../navigation/routes";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../theme";
 
-// todo notifications
 export default function ProfileScreen({ navigation }) {
     const { user, logout } = useAuthContext();
     const { isDarkMode, toggleTheme, theme } = useThemeContext();

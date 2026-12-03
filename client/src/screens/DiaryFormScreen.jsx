@@ -65,7 +65,7 @@ export default function DiaryFormScreen({ navigation, route }) {
             console.error(err.response?.data || err.message);
         }
     }
-    // todo constants
+
     return (
         <FormWrapper loading={loading}>
             <FormHeaderContainer

@@ -32,8 +32,6 @@ export default function RegisterScreen() {
     );
 
     // todo async/await try/catch
-    // todo constants
-    // todo add loading
     // todo fix pass, confirm pass bug
     async function handleRegister(data) {
         try {

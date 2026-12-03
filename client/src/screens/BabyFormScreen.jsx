@@ -17,7 +17,11 @@ import usePhotoPicker from "../hooks/usePhotoPicker";
 import { ROUTES } from "../navigation/routes";
 import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
-import { babyGenderOptions, formMode, httpMethods } from "../utils/constants/global";
+import {
+    babyGenderOptions,
+    formMode,
+    httpMethods,
+} from "../utils/constants/global";
 import { formHelpers } from "../utils/helpers/form";
 
 export default function BabyFormScreen({ navigation, route }) {
@@ -52,7 +56,6 @@ export default function BabyFormScreen({ navigation, route }) {
 
     async function handleSubmit(data) {
         try {
-            // todo add back button
             const { name, birthDate, birthTime, gender, weight, height } = data;
             const babyData = {
                 name,

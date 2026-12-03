@@ -5,8 +5,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useColorScheme } from "react-native";
 import { ThemeContext } from "./ThemeContext.js";
 // todo add constants
-// todo check if all styles are existing in the files (.lg, ...)
-// todo use if dev mode to show errors
 export default function ThemeProvider({ children }) {
     const [manualDarkMode, setManualDarkMode] = useState(null);
     const [isThemeLoaded, setIsThemeLoaded] = useState(false);

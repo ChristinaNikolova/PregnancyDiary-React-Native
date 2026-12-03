@@ -17,7 +17,6 @@ import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { httpMethods } from "../utils/constants/global";
 
-// todo fix headers navigatosr + back button
 export default function UpdateProfileScreen() {
     const { theme } = useThemeContext();
 

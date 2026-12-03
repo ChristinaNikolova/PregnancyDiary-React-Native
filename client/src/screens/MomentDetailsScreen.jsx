@@ -69,7 +69,6 @@ export default function MomentDetailsScreen({ route }) {
         copyToClipboard(moment.content);
     };
 
-    // todo add try ctach for all api calls
     const handleRefresh = async () => {
         setRefreshing(true);
 

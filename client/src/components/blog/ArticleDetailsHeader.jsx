@@ -14,7 +14,6 @@ export default function ArticleDetailsHeader({
 }) {
     const { execute } = useFetch();
 
-    // todo errors dev
     const handleShare = () => {
         triggerShare(id, title);
         // TODO add share logic here
