@@ -1,6 +1,8 @@
 import * as Clipboard from "expo-clipboard";
 import { useEffect, useState } from "react";
 
+const TIMEOUT = 1500;
+
 export default function useClipboard() {
     const [isCopied, setIsCopied] = useState(false);
 
@@ -9,7 +11,7 @@ export default function useClipboard() {
 
         const timeout = setTimeout(() => {
             setIsCopied(false);
-        }, 1500);
+        }, TIMEOUT);
 
         return () => clearTimeout(timeout);
     }, [isCopied]);
@@ -19,7 +21,7 @@ export default function useClipboard() {
             await Clipboard.setStringAsync(content);
             setIsCopied(true);
         } catch (error) {
-            console.error("Failed to copy to clipboard:", error);
+            console.error("Error", error);
         }
     };
 

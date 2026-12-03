@@ -22,7 +22,7 @@ export default function WelcomeScreen({ navigation }) {
             await AsyncStorage.setItem("hasSeenWelcome", "true");
             navigation.navigate(ROUTES.REGISTER);
         } catch (error) {
-            console.error("Failed to save onboarding status:", error);
+            console.error("Error", error);
         }
     };
 

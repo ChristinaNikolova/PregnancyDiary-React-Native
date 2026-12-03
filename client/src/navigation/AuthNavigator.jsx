@@ -17,7 +17,7 @@ export default function AuthNavigator() {
                 const value = await AsyncStorage.getItem("hasSeenWelcome");
                 setHasSeenWelcome(value === "true");
             } catch (error) {
-                console.error("Failed to load onboarding status:", error);
+                console.error("Error", error);
                 setHasSeenWelcome(false);
             }
         }
@@ -31,7 +31,7 @@ export default function AuthNavigator() {
 
     return (
         <Stack.Navigator
-            initialRouteName={hasSeenWelcome ? "Login" : "Welcome"}
+            initialRouteName={hasSeenWelcome ? ROUTES.LOGIN : ROUTES.WELCOME}
             screenOptions={{ headerShown: false }}
         >
             <Stack.Screen name={ROUTES.WELCOME} component={WelcomeScreen} />
