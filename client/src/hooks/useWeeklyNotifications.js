@@ -10,7 +10,12 @@ export default function useWeeklyNotifications() {
     } = useNotifications();
 
     const scheduleWeeklyNotifications = useCallback(
-        async ({ dueDate, diaryId }) => {
+        async ({ dueDate, diaryId, notificationsEnabled }) => {
+            if (!notificationsEnabled) {
+                await cancelWeeklyNotifications();
+                return;
+            }
+
             if (!dueDate || !diaryId) return;
 
             const currentWeek = getCurrentWeek(dueDate);

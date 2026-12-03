@@ -19,7 +19,7 @@ export default function ProfileRow({
     return (
         <Pressable
             style={[styles.item, { borderBottomColor: theme.colors.border }]}
-            onPress={handlePress}
+            onPress={isSwitch ? undefined : handlePress}
         >
             <View style={styles.itemView}>
                 <Icon name={iconName} size={iconSize} color={iconColor} />

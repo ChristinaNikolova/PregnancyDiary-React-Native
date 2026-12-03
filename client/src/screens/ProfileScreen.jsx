@@ -3,12 +3,16 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import ProfileRow from "../components/profile/ProfileRow";
 import useAuthContext from "../contexts/auth/useAuthContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
+import useNotificationSettings from "../hooks/useNotificationSettings";
 import { ROUTES } from "../navigation/routes";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../theme";
 
 export default function ProfileScreen({ navigation }) {
     const { user, logout } = useAuthContext();
     const { isDarkMode, toggleTheme, theme } = useThemeContext();
+
+    const { notificationsEnabled, updateNotificationsEnabled } =
+        useNotificationSettings();
 
     const handleFavouritesPress = () => {
         navigation.navigate(ROUTES.BLOG_TAB, {
@@ -49,6 +53,16 @@ export default function ProfileScreen({ navigation }) {
             isSwitch: true,
             switchValue: isDarkMode,
             onPress: toggleTheme,
+        },
+        {
+            id: "notifications",
+            title: "Weekly pregnancy updates",
+            iconName: "notifications-outline",
+            iconSize: SIZES.iconMedium,
+            iconColor: theme.colors.textSecondary,
+            isSwitch: true,
+            switchValue: notificationsEnabled,
+            onPress: updateNotificationsEnabled,
         },
         {
             id: "logout",

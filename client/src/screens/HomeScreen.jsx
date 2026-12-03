@@ -10,6 +10,7 @@ import ShortcutIcon from "../components/shared/ShortcutIcon";
 import useAuthContext from "../contexts/auth/useAuthContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
+import useNotificationSettings from "../hooks/useNotificationSettings";
 import useWeeklyNotifications from "../hooks/useWeeklyNotifications";
 import { ROUTES } from "../navigation/routes";
 import { SIZES, SPACING, TYPOGRAPHY } from "../theme";
@@ -22,9 +23,16 @@ import {
 
 export default function HomeScreen({ navigation }) {
     const isFirstFocus = useRef(true);
+
     const { user } = useAuthContext();
     const { theme } = useThemeContext();
+
     const { scheduleWeeklyNotifications } = useWeeklyNotifications();
+    const {
+        notificationsEnabled,
+        loading: notificationSettingsLoading,
+        refreshNotificationsEnabled,
+    } = useNotificationSettings();
 
     const url = `${apiPaths.DIARIES}/active`;
     const { values: diary, loading, execute } = useFetch(url);
@@ -36,24 +44,36 @@ export default function HomeScreen({ navigation }) {
                 return;
             }
 
+            refreshNotificationsEnabled();
+
             execute(url, httpMethods.GET).catch((error) =>
                 Alert.alert("Error", error.message),
             );
-        }, [execute]),
+        }, [execute, refreshNotificationsEnabled]),
     );
 
     const hasDiary = diary && Object.keys(diary).length > 0;
 
     useEffect(() => {
+        if (notificationSettingsLoading) return;
+
         if (!hasDiary || !diary?.dueDate || !diary?.id) return;
 
         scheduleWeeklyNotifications({
             dueDate: diary.dueDate,
             diaryId: diary.id,
+            notificationsEnabled,
         }).catch((error) => {
-            console.error("Weekly notifications error:", error);
+            console.error("Error", error);
         });
-    }, [hasDiary, diary?.dueDate, diary?.id, scheduleWeeklyNotifications]);
+    }, [
+        notificationSettingsLoading,
+        hasDiary,
+        diary?.dueDate,
+        diary?.id,
+        notificationsEnabled,
+        scheduleWeeklyNotifications,
+    ]);
 
     const shortcuts = [
         {
