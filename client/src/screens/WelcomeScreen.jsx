@@ -10,6 +10,7 @@ import PrimaryButton from "../components/shared/PrimaryButton";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import { ROUTES } from "../navigation/routes";
 import { SPACING, TYPOGRAPHY } from "../theme";
+import { logError } from "../utils/helpers/logger";
 
 export default function WelcomeScreen({ navigation }) {
     const { theme } = useThemeContext();
@@ -22,7 +23,7 @@ export default function WelcomeScreen({ navigation }) {
             await AsyncStorage.setItem("hasSeenWelcome", "true");
             navigation.navigate(ROUTES.REGISTER);
         } catch (error) {
-            console.error("Error", error);
+            logError(error);
         }
     };
 

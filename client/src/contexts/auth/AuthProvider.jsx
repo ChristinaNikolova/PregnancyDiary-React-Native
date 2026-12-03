@@ -1,6 +1,7 @@
 import api from "../../api/api";
 import usePersistedState from "../../hooks/usePersistedState";
 import { apiPaths } from "../../utils/constants/api";
+import { logError } from "../../utils/helpers/logger";
 import { AuthContext } from "./AuthContext";
 
 export default function AuthProvider({ children }) {
@@ -55,7 +56,7 @@ export default function AuthProvider({ children }) {
             });
             userAuth(null);
         } catch (error) {
-            console.error(error);
+            logError(error);
         }
     };
 

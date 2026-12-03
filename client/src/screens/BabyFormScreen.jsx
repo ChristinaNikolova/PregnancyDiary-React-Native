@@ -23,6 +23,7 @@ import {
     httpMethods,
 } from "../utils/constants/global";
 import { formHelpers } from "../utils/helpers/form";
+import { logError } from "../utils/helpers/logger";
 
 export default function BabyFormScreen({ navigation, route }) {
     const { theme } = useThemeContext();
@@ -96,8 +97,8 @@ export default function BabyFormScreen({ navigation, route }) {
                 babyId,
                 isBabyBorn: true,
             });
-        } catch (err) {
-            console.error(err.response?.data || err.message);
+        } catch (error) {
+            logError(error.response?.data || error.message);
         }
     }
     const isLoading = loading || isPicking;

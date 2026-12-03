@@ -1,6 +1,6 @@
 import * as SecureStore from "expo-secure-store";
 import { useEffect, useState } from "react";
-import { errorMessages } from "../utils/constants/global";
+import { logError } from "../utils/helpers/logger";
 
 export default function usePersistedState(key, initialValue) {
     const [value, setValue] = useState(initialValue);
@@ -14,7 +14,7 @@ export default function usePersistedState(key, initialValue) {
                 }
             })
             .catch((error) => {
-                console.error(errorMessages.SECURE_STORE_GET, error);
+                logError(error);
             })
             .finally(() => {
                 setIsLoaded(true);
@@ -25,7 +25,7 @@ export default function usePersistedState(key, initialValue) {
         if (!isLoaded) return;
 
         SecureStore.setItemAsync(key, JSON.stringify(value)).catch((error) => {
-            console.error(errorMessages.SECURE_STORE_SET, error);
+            logError(error);
         });
     }, [key, value, isLoaded]);
 

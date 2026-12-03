@@ -19,6 +19,7 @@ import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { formMode, httpMethods } from "../utils/constants/global";
 import { formHelpers } from "../utils/helpers/form";
+import { logError } from "../utils/helpers/logger";
 
 export default function MomentFormScreen({ route, navigation }) {
     const { theme } = useThemeContext();
@@ -102,8 +103,8 @@ export default function MomentFormScreen({ route, navigation }) {
                     }),
                 );
             }
-        } catch (err) {
-            console.error(err.response?.data || err.message);
+        } catch (error) {
+            logError(error.response?.data || error.message);
         }
     }
 

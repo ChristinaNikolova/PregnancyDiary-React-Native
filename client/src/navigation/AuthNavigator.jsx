@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import LoginScreen from "../screens/LoginScreen";
 import RegisterScreen from "../screens/RegisterScreen";
 import WelcomeScreen from "../screens/WelcomeScreen";
+import { logError } from "../utils/helpers/logger";
 import { ROUTES } from "./routes";
 
 const Stack = createStackNavigator();
@@ -17,7 +18,7 @@ export default function AuthNavigator() {
                 const value = await AsyncStorage.getItem("hasSeenWelcome");
                 setHasSeenWelcome(value === "true");
             } catch (error) {
-                console.error("Error", error);
+                logError(error);
                 setHasSeenWelcome(false);
             }
         }

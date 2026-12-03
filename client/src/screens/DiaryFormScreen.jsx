@@ -18,6 +18,7 @@ import {
     httpMethods,
 } from "../utils/constants/global";
 import { formHelpers } from "../utils/helpers/form";
+import { logError } from "../utils/helpers/logger";
 
 export default function DiaryFormScreen({ navigation, route }) {
     const { mode, diary = {} } = route.params ?? {};
@@ -62,8 +63,8 @@ export default function DiaryFormScreen({ navigation, route }) {
             } else {
                 navigation.navigate(ROUTES.MAIN_NAVIGATOR);
             }
-        } catch (err) {
-            console.error(err.response?.data || err.message);
+        } catch (error) {
+            logError(error.response?.data || error.message);
         }
     }
 

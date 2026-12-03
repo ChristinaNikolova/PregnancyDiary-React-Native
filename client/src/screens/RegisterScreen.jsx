@@ -11,6 +11,7 @@ import useForm from "../hooks/useForm";
 import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { httpMethods } from "../utils/constants/global";
+import { logError } from "../utils/helpers/logger";
 
 export default function RegisterScreen() {
     const { userAuth } = useAuthContext();
@@ -40,8 +41,8 @@ export default function RegisterScreen() {
                 { firstName, lastName, email, password },
             );
             userAuth(result);
-        } catch (err) {
-            console.error(err.response?.data || err.message);
+        } catch (error) {
+            logError(error.response?.data || error.message);
         }
     }
 

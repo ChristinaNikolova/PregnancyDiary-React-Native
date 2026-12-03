@@ -11,6 +11,7 @@ import useForm from "../hooks/useForm";
 import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { httpMethods } from "../utils/constants/global";
+import { logError } from "../utils/helpers/logger";
 
 export default function UpdateWeekScreen({ route, navigation }) {
     const id = route.params.id;
@@ -48,8 +49,8 @@ export default function UpdateWeekScreen({ route, navigation }) {
             });
 
             navigation.goBack();
-        } catch (err) {
-            console.error(err.response?.data || err.message);
+        } catch (error) {
+            logError(error.response?.data || error.message);
         }
     }
 

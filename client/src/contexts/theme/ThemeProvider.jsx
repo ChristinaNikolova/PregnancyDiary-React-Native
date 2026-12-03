@@ -3,6 +3,7 @@ import { DarkTheme, DefaultTheme } from "@react-navigation/native";
 import { setBackgroundColorAsync } from "expo-system-ui";
 import { useEffect, useMemo, useState } from "react";
 import { useColorScheme } from "react-native";
+import { logError } from "../../utils/helpers/logger.js";
 import { ThemeContext } from "./ThemeContext.js";
 // todo add constants
 export default function ThemeProvider({ children }) {
@@ -77,7 +78,7 @@ export default function ThemeProvider({ children }) {
                     }
                 }
             } catch (error) {
-                console.error("Failed to load theme:", error);
+                logError(error);
             } finally {
                 setIsThemeLoaded(true);
             }
@@ -103,7 +104,7 @@ export default function ThemeProvider({ children }) {
         try {
             await AsyncStorage.setItem("darkMode", JSON.stringify(newMode));
         } catch (error) {
-            console.error("Failed to save theme:", error);
+            logError(error);
         }
     };
 

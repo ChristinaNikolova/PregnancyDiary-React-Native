@@ -16,6 +16,7 @@ import usePhotoPicker from "../hooks/usePhotoPicker";
 import { SPACING } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { httpMethods } from "../utils/constants/global";
+import { logError } from "../utils/helpers/logger";
 
 export default function UpdateProfileScreen() {
     const { theme } = useThemeContext();
@@ -71,8 +72,8 @@ export default function UpdateProfileScreen() {
             }
 
             navigation.goBack();
-        } catch (err) {
-            console.error(err.response?.data || err.message);
+        } catch (error) {
+            logError(error.response?.data || error.message);
         }
     }
 

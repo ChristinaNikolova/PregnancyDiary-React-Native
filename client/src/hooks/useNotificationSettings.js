@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useCallback, useEffect, useState } from "react";
+import { logError } from "../utils/helpers/logger";
 
 // TODO: Extract keys into a separate file.
 const NOTIFICATIONS_KEY = "weeklyNotificationsEnabled";
@@ -13,7 +14,7 @@ export default function useNotificationSettings() {
             const value = await AsyncStorage.getItem(NOTIFICATIONS_KEY);
             setNotificationsEnabled(value === "true");
         } catch (error) {
-            console.error("Error", error);
+            logError(error);
         } finally {
             setLoading(false);
         }
@@ -28,7 +29,7 @@ export default function useNotificationSettings() {
             await AsyncStorage.setItem(NOTIFICATIONS_KEY, String(enabled));
             setNotificationsEnabled(enabled);
         } catch (error) {
-            console.error("Error", error);
+            logError(error);
         }
     }, []);
 

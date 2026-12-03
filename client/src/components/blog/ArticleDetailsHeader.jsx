@@ -3,6 +3,7 @@ import useFetch from "../../hooks/useFetch";
 import { SPACING } from "../../theme";
 import { apiPaths } from "../../utils/constants/api";
 import { httpMethods } from "../../utils/constants/global";
+import { logError } from "../../utils/helpers/logger";
 import { triggerShare } from "../../utils/native-helpers/share";
 import PressableIcon from "../shared/PressableIcon";
 
@@ -28,8 +29,8 @@ export default function ArticleDetailsHeader({
                 {},
             );
             handleLikePress(result);
-        } catch (err) {
-            console.error(err.message);
+        } catch (error) {
+            logError(error);
         }
     };
 
