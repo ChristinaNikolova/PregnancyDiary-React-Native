@@ -26,6 +26,7 @@ export default function MomentFormScreen({ route, navigation }) {
     const { mode, moment = {} } = route.params ?? {};
     const isEditMode = mode === formMode.UPDATE;
 
+    const url = `${apiPaths.MOMENTS}`;
     const { execute, loading, serverError } = useFetch();
 
     const initialValues = {
@@ -52,7 +53,7 @@ export default function MomentFormScreen({ route, navigation }) {
             const { title, content, date } = data;
 
             const result = await execute(
-                isEditMode ? `${apiPaths.MOMENTS}/${moment.id}` : apiPaths.MOMENTS,
+                isEditMode ? `${url}/${moment.id}` : url,
                 isEditMode ? httpMethods.PUT : httpMethods.POST,
                 isEditMode
                     ? { title, content, date, removePicture }
@@ -69,7 +70,7 @@ export default function MomentFormScreen({ route, navigation }) {
                 });
 
                 await execute(
-                    `${apiPaths.MOMENTS}/${result._id}/picture`,
+                    `${url}/${result._id}/picture`,
                     httpMethods.PUT,
                     formData,
                 );

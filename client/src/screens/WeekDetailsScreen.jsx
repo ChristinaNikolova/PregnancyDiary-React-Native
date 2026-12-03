@@ -39,11 +39,12 @@ export default function WeekDetailsScreen({ route, navigation }) {
     const [weekTitle, setWeekTitle] = useState(title ?? null);
     const [isChangingWeek, setIsChangingWeek] = useState(false);
 
+    const url = `${apiPaths.WEEKS}`;
     const {
         values: fetchedWeek,
         loading,
         execute,
-    } = useFetch(weeks ? null : `${apiPaths.WEEKS}/${id}`);
+    } = useFetch(weeks ? null : `${url}/${id}`);
 
     const showLoader = useDelayedLoading({ loading });
 
@@ -71,12 +72,11 @@ export default function WeekDetailsScreen({ route, navigation }) {
                 return;
             }
 
-            execute(
-                `${apiPaths.WEEKS}/${currentWeekId.current}`,
-                httpMethods.GET,
-            ).catch((error) => {
-                Alert.alert("Error", error.message);
-            });
+            execute(`${url}/${currentWeekId.current}`, httpMethods.GET).catch(
+                (error) => {
+                    Alert.alert("Error", error.message);
+                },
+            );
         }, [execute]),
     );
 
@@ -94,7 +94,6 @@ export default function WeekDetailsScreen({ route, navigation }) {
         onChange: handleWeekChange,
     });
 
-    // todo pull to refresh
     const nativeGesture = useNativeGesture({});
     const composedGesture = useExclusiveGestures(swipeGesture, nativeGesture);
 

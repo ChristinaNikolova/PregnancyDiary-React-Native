@@ -23,6 +23,7 @@ export default function DiaryFormScreen({ navigation, route }) {
     const { mode, diary = {} } = route.params ?? {};
     const isEditMode = mode === formMode.UPDATE;
 
+    const url = `${apiPaths.DIARIES}`;
     const { execute, loading, serverError } = useFetch();
 
     const initialValues = {
@@ -49,7 +50,7 @@ export default function DiaryFormScreen({ navigation, route }) {
             };
 
             await execute(
-                isEditMode ? `${apiPaths.DIARIES}/${diary.id}` : `${apiPaths.DIARIES}`,
+                isEditMode ? `${url}/${diary.id}` : url,
                 isEditMode ? httpMethods.PUT : httpMethods.POST,
                 diaryData,
             );

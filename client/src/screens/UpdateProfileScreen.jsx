@@ -34,6 +34,7 @@ export default function UpdateProfileScreen() {
         lastName: user.lastName,
     };
 
+    const url = `${apiPaths.USERS}`;
     const { execute, loading, serverError } = useFetch();
 
     const { fieldHandler, submitHandler, errors, disabledForm } = useForm(
@@ -45,11 +46,11 @@ export default function UpdateProfileScreen() {
     async function handleUpdate(data) {
         try {
             const { firstName, lastName } = data;
-            const updateNamesResult = await execute(
-                `${apiPaths.USERS}`,
-                httpMethods.PUT,
-                { firstName, lastName, removePicture },
-            );
+            const updateNamesResult = await execute(url, httpMethods.PUT, {
+                firstName,
+                lastName,
+                removePicture,
+            });
             updateUser(updateNamesResult);
 
             if (profilePicture) {
@@ -62,7 +63,7 @@ export default function UpdateProfileScreen() {
                 });
 
                 const updatedPictureResult = await execute(
-                    `${apiPaths.USERS}/picture`,
+                    `${url}/picture`,
                     httpMethods.PUT,
                     formData,
                 );

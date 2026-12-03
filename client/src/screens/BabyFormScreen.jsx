@@ -30,6 +30,7 @@ export default function BabyFormScreen({ navigation, route }) {
     const { mode, diaryId, baby = {} } = route.params ?? {};
     const isEditMode = mode === formMode.UPDATE;
 
+    const url = `${apiPaths.BABIES}`;
     const { execute, loading, serverError } = useFetch();
 
     const initialValues = {
@@ -67,7 +68,7 @@ export default function BabyFormScreen({ navigation, route }) {
             };
 
             const result = await execute(
-                isEditMode ? `${apiPaths.BABIES}/${baby.id}` : apiPaths.BABIES,
+                isEditMode ? `${url}/${baby.id}` : url,
                 isEditMode ? httpMethods.PUT : httpMethods.POST,
                 isEditMode ? { ...babyData, removePicture } : { diaryId, ...babyData },
             );
