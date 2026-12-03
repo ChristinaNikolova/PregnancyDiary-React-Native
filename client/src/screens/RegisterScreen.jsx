@@ -32,7 +32,7 @@ export default function RegisterScreen() {
         initialValues,
     );
 
-    async function handleRegister(data) {
+    const handleRegister = async (data) => {
         try {
             const { firstName, lastName, email, password } = data;
             const result = await execute(
@@ -44,7 +44,7 @@ export default function RegisterScreen() {
         } catch (error) {
             logError(error.response?.data || error.message);
         }
-    }
+    };
 
     return (
         <FormWrapper loading={loading}>

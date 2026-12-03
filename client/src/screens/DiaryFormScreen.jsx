@@ -40,7 +40,7 @@ export default function DiaryFormScreen({ navigation, route }) {
         initialValues,
     );
 
-    async function handleSubmit(data) {
+    const handleSubmit = async (data) => {
         try {
             const { title, description, dueDate, gender } = data;
             const diaryData = {
@@ -66,7 +66,7 @@ export default function DiaryFormScreen({ navigation, route }) {
         } catch (error) {
             logError(error.response?.data || error.message);
         }
-    }
+    };
 
     return (
         <FormWrapper loading={loading}>

@@ -56,7 +56,7 @@ export default function BabyFormScreen({ navigation, route }) {
         initialValues,
     );
 
-    async function handleSubmit(data) {
+    const handleSubmit = async (data) => {
         try {
             const { name, birthDate, birthTime, gender, weight, height } = data;
             const babyData = {
@@ -100,7 +100,7 @@ export default function BabyFormScreen({ navigation, route }) {
         } catch (error) {
             logError(error.response?.data || error.message);
         }
-    }
+    };
     const isLoading = loading || isPicking;
 
     return (

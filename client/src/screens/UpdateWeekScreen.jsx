@@ -39,7 +39,7 @@ export default function UpdateWeekScreen({ route, navigation }) {
         }
     }, [data, setValues]);
 
-    async function handleUpdate(data) {
+    const handleUpdate = async (data) => {
         try {
             const { myWeight, myBellySize } = data;
 
@@ -52,7 +52,7 @@ export default function UpdateWeekScreen({ route, navigation }) {
         } catch (error) {
             logError(error.response?.data || error.message);
         }
-    }
+    };
 
     return (
         <FormWrapper loading={loading}>

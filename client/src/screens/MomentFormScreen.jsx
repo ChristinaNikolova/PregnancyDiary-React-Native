@@ -49,7 +49,7 @@ export default function MomentFormScreen({ route, navigation }) {
         initialValues,
     );
 
-    async function handleSubmit(data) {
+    const handleSubmit = async (data) => {
         try {
             const { title, content, date } = data;
 
@@ -106,7 +106,7 @@ export default function MomentFormScreen({ route, navigation }) {
         } catch (error) {
             logError(error.response?.data || error.message);
         }
-    }
+    };
 
     const isLoading = loading || isPicking;
 

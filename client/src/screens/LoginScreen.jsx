@@ -29,7 +29,7 @@ export default function LoginScreen() {
         initialValues,
     );
 
-    async function handleLogin(data) {
+    const handleLogin = async (data) => {
         try {
             const { email, password } = data;
             const result = await execute(`${apiPaths.AUTH}/login`, httpMethods.POST, {
@@ -40,7 +40,7 @@ export default function LoginScreen() {
         } catch (error) {
             logError(error.response?.data || error.message);
         }
-    }
+    };
 
     return (
         <FormWrapper loading={loading}>

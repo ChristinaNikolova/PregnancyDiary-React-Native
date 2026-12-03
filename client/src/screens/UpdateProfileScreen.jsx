@@ -44,7 +44,7 @@ export default function UpdateProfileScreen() {
         initialValues,
     );
 
-    async function handleUpdate(data) {
+    const handleUpdate = async (data) => {
         try {
             const { firstName, lastName } = data;
             const updateNamesResult = await execute(url, httpMethods.PUT, {
@@ -75,7 +75,7 @@ export default function UpdateProfileScreen() {
         } catch (error) {
             logError(error.response?.data || error.message);
         }
-    }
+    };
 
     const handlePress = showPickerOptions;
 
