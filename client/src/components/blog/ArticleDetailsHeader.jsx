@@ -16,9 +16,7 @@ export default function ArticleDetailsHeader({
     const { execute, loading } = useFetch();
 
     const handleShare = () => {
-        triggerShare(id, title);
-        // TODO add share logic here
-        // TODO add correct url after deploy
+        triggerShare(title);
     };
 
     const handleLike = async () => {

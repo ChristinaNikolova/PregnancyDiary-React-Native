@@ -1,4 +1,5 @@
-require("dotenv").config();
+//require("dotenv").config();
+require("dotenv").config({ path: ".env.production" });
 
 const mongoose = require("mongoose");
 const Category = require("../models/Category");
