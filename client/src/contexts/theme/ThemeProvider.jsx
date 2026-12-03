@@ -3,9 +3,10 @@ import { DarkTheme, DefaultTheme } from "@react-navigation/native";
 import { setBackgroundColorAsync } from "expo-system-ui";
 import { useEffect, useMemo, useState } from "react";
 import { useColorScheme } from "react-native";
+import { asyncStorageKeys } from "../../utils/constants/global.js";
 import { logError } from "../../utils/helpers/logger.js";
 import { ThemeContext } from "./ThemeContext.js";
-// todo add constants
+
 export default function ThemeProvider({ children }) {
     const [manualDarkMode, setManualDarkMode] = useState(null);
     const [isThemeLoaded, setIsThemeLoaded] = useState(false);
@@ -68,7 +69,9 @@ export default function ThemeProvider({ children }) {
     useEffect(() => {
         const loadTheme = async () => {
             try {
-                const savedTheme = await AsyncStorage.getItem("darkMode");
+                const savedTheme = await AsyncStorage.getItem(
+                    asyncStorageKeys.DARK_MODE,
+                );
 
                 if (savedTheme !== null) {
                     const parsedTheme = JSON.parse(savedTheme);
@@ -102,7 +105,10 @@ export default function ThemeProvider({ children }) {
         setManualDarkMode(newMode);
 
         try {
-            await AsyncStorage.setItem("darkMode", JSON.stringify(newMode));
+            await AsyncStorage.setItem(
+                asyncStorageKeys.DARK_MODE,
+                JSON.stringify(newMode),
+            );
         } catch (error) {
             logError(error);
         }

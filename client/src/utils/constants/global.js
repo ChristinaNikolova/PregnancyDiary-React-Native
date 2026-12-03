@@ -43,3 +43,9 @@ export const formMode = {
     CREATE: "create",
     UPDATE: "update",
 };
+
+export const asyncStorageKeys = {
+    WELCOME: "hasSeenWelcome",
+    DARK_MODE: "darkMode",
+    NOTIFICATIONS_KEY: "weeklyNotificationsEnabled",
+};

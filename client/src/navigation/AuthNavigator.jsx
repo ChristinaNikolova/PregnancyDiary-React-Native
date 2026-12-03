@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import LoginScreen from "../screens/LoginScreen";
 import RegisterScreen from "../screens/RegisterScreen";
 import WelcomeScreen from "../screens/WelcomeScreen";
+import { asyncStorageKeys } from "../utils/constants/global";
 import { logError } from "../utils/helpers/logger";
 import { ROUTES } from "./routes";
 
@@ -15,7 +16,7 @@ export default function AuthNavigator() {
     useEffect(() => {
         async function checkWelcome() {
             try {
-                const value = await AsyncStorage.getItem("hasSeenWelcome");
+                const value = await AsyncStorage.getItem(asyncStorageKeys.WELCOME);
                 setHasSeenWelcome(value === "true");
             } catch (error) {
                 logError(error);
