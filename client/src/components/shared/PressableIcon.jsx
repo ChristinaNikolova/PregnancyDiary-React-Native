@@ -32,7 +32,7 @@ export default function PressableIcon({
             onPress={handleHapticsPress}
         >
             {loading ? (
-                <ActivityIndicator color={color ?? theme.colors.text} />
+                <ActivityIndicator color={iconColor ?? theme.colors.text} />
             ) : (
                 <Icon name={iconName} size={iconSize} color={iconColor} />
             )}
