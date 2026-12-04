@@ -6,7 +6,7 @@ const { deleteImage } = require("../utils/helpers/cloudinary");
 const { errors } = require("../utils/constants/global");
 
 async function create(
-  diaryId,
+  userId,
   name,
   gender,
   birthDate,
@@ -23,7 +23,10 @@ async function create(
     weight,
   });
   const result = await baby.save();
-  const diary = await Diary.findById(diaryId);
+  const diary = await Diary.findOne({
+    creator: userId,
+    isActive: true,
+  });
   diary.baby = result._id;
   diary.isBabyBorn = true;
   await diary.save();

@@ -13,8 +13,9 @@ const { mapErrors } = require("../utils/parser");
 
 router.post("/", hasUser(), async (req, res) => {
   try {
+    const userId = req.user._id;
     const baby = await create(
-      req.body.diaryId,
+      userId,
       req.body.name,
       req.body.gender,
       req.body.birthDate,
