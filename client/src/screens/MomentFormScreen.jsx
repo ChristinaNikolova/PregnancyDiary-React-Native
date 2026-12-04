@@ -90,11 +90,19 @@ export default function MomentFormScreen({ route, navigation }) {
                             },
                             {
                                 name: ROUTES.MOMENTS_NAVIGATOR,
-                                params: {
-                                    screen: ROUTES.MOMENTS,
-                                    params: {
-                                        diaryId: result.diaryId,
-                                    },
+                                state: {
+                                    index: 1,
+                                    routes: [
+                                        {
+                                            name: ROUTES.MOMENTS,
+                                        },
+                                        {
+                                            name: ROUTES.MOMENT_DETAILS,
+                                            params: {
+                                                id: result._id,
+                                            },
+                                        },
+                                    ],
                                 },
                             },
                         ],

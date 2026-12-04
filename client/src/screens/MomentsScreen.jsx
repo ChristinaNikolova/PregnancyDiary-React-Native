@@ -15,6 +15,7 @@ import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import NavigationHeader from "../components/shared/NavigationHeader";
 import PressableIcon from "../components/shared/PressableIcon";
 import SearchInput from "../components/shared/SearchInput";
+import useDiaryContext from "../contexts/diary/useDiaryContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
 import { ROUTES } from "../navigation/routes";
@@ -27,8 +28,9 @@ import {
 } from "../utils/constants/global";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
 
-export default function MomentsScreen({ route, navigation }) {
-    const diaryId = route.params?.diaryId;
+export default function MomentsScreen({ navigation }) {
+    const { diary } = useDiaryContext();
+    const diaryId = diary?.id;
 
     const { theme } = useThemeContext();
 

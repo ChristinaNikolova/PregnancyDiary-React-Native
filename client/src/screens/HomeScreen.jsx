@@ -109,7 +109,6 @@ export default function HomeScreen({ navigation }) {
             handlePress: () =>
                 navigation.navigate(ROUTES.MOMENTS_NAVIGATOR, {
                     screen: ROUTES.MOMENTS,
-                    params: { diaryId: diary.id },
                 }),
         },
         {
