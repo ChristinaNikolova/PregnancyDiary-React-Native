@@ -2,6 +2,7 @@ import { Image, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ProfileRow from "../components/profile/ProfileRow";
 import useAuthContext from "../contexts/auth/useAuthContext";
+import useDiaryContext from "../contexts/diary/useDiaryContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useNotificationSettings from "../hooks/useNotificationSettings";
 import { ROUTES } from "../navigation/routes";
@@ -10,6 +11,7 @@ import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../theme";
 export default function ProfileScreen({ navigation }) {
     const { user, logout } = useAuthContext();
     const { isDarkMode, toggleTheme, theme } = useThemeContext();
+    const { hasDiary } = useDiaryContext();
 
     const { notificationsEnabled, updateNotificationsEnabled } =
         useNotificationSettings();
@@ -74,6 +76,10 @@ export default function ProfileScreen({ navigation }) {
         },
     ];
 
+    const visibleMenuItems = menuItems.filter(
+        (item) => item.id !== "notifications" || hasDiary,
+    );
+
     return (
         <SafeAreaView
             style={[styles.container, { backgroundColor: theme.colors.background }]}
@@ -103,7 +109,7 @@ export default function ProfileScreen({ navigation }) {
                 </View>
             </View>
             <View style={[styles.menu, { backgroundColor: theme.colors.surface }]}>
-                {menuItems.map((item) => (
+                {visibleMenuItems.map((item) => (
                     <ProfileRow
                         key={item.id}
                         id={item.id}
