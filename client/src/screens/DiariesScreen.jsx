@@ -12,6 +12,7 @@ import DiaryCard from "../components/DiaryCard";
 import EmptyState from "../components/shared/EmptyState";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import PrimaryButton from "../components/shared/PrimaryButton";
+import useDiaryContext from "../contexts/diary/useDiaryContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
 import { ROUTES } from "../navigation/routes";
@@ -28,6 +29,8 @@ import { triggerHaptic } from "../utils/native-helpers/haptics";
 
 export default function DiariesScreen({ navigation }) {
     const { theme } = useThemeContext();
+    const { refreshDiary } = useDiaryContext();
+
     const [refreshing, setRefreshing] = useState(false);
 
     const url = `${apiPaths.DIARIES}`;
@@ -48,6 +51,7 @@ export default function DiariesScreen({ navigation }) {
     const handleToggle = async (id) => {
         try {
             await execute(`${url}/${id}/setActive`, httpMethods.PUT);
+            await refreshDiary();
         } catch (error) {
             Alert.alert("Error", error.message);
         }
@@ -59,6 +63,7 @@ export default function DiariesScreen({ navigation }) {
         try {
             await execute(`${url}/${id}`, httpMethods.DELETE);
             await execute(url);
+            await refreshDiary();
         } catch (error) {
             Alert.alert("Error", error.message);
         }
