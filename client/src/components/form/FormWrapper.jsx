@@ -26,13 +26,12 @@ export default function FormWrapper({ children, loading = false }) {
             >
                 <KeyboardAvoidingView
                     style={styles.keyboardView}
-                    behavior={Platform.OS === "ios" ? "padding" : undefined}
+                    behavior={Platform.OS === "ios" ? "padding" : "height"}
                 >
                     <ScrollView
                         contentContainerStyle={styles.scrollContent}
                         showsVerticalScrollIndicator={false}
                         keyboardShouldPersistTaps="handled"
-                        automaticallyAdjustKeyboardInsets
                     >
                         <View style={styles.container}>{children}</View>
                     </ScrollView>
