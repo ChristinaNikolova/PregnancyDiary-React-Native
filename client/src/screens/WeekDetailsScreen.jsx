@@ -110,17 +110,14 @@ export default function WeekDetailsScreen({ route, navigation }) {
 
     return (
         <>
-            <GestureDetector gesture={composedGesture}>
-                <SafeAreaView
-                    style={[
-                        styles.container,
-                        { backgroundColor: theme.colors.background },
-                    ]}
-                    edges={["top", "left", "right"]}
-                >
-                    <View style={styles.navigationHeader}>
-                        <NavigationHeader />
-                    </View>
+            <SafeAreaView
+                style={[styles.container, { backgroundColor: theme.colors.background }]}
+                edges={["top", "left", "right"]}
+            >
+                <View style={styles.navigationHeader}>
+                    <NavigationHeader />
+                </View>
+                <GestureDetector gesture={composedGesture}>
                     <ScrollView
                         style={[
                             styles.container,
@@ -230,8 +227,8 @@ export default function WeekDetailsScreen({ route, navigation }) {
                             </Text>
                         </View>
                     </ScrollView>
-                </SafeAreaView>
-            </GestureDetector>
+                </GestureDetector>
+            </SafeAreaView>
             {showLoader && <ListActivityIndicator overlay />}
         </>
     );
@@ -240,6 +237,7 @@ export default function WeekDetailsScreen({ route, navigation }) {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
+        paddingBottom: SPACING.xxxl,
     },
     navigationHeader: {
         paddingHorizontal: SPACING.md,

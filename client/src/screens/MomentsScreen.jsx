@@ -168,6 +168,7 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         paddingHorizontal: SPACING.md,
+        paddingBottom: SPACING.xxxl,
     },
     header: {
         alignItems: "center",

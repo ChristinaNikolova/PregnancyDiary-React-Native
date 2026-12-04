@@ -121,6 +121,7 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         paddingHorizontal: SPACING.md,
+        paddingBottom: SPACING.xxxl,
     },
     subtitle: {
         marginBottom: SPACING.xl,
