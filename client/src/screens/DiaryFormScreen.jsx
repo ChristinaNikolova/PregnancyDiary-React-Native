@@ -7,6 +7,7 @@ import FormWrapper from "../components/form/FormWrapper";
 import PressableText from "../components/shared/PressableText";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import ServerError from "../components/shared/ServerError";
+import useDiaryContext from "../contexts/diary/useDiaryContext";
 import useFetch from "../hooks/useFetch";
 import useForm from "../hooks/useForm";
 import { ROUTES } from "../navigation/routes";
@@ -24,6 +25,8 @@ import { logError } from "../utils/helpers/logger";
 export default function DiaryFormScreen({ navigation, route }) {
     const { mode, diary = {} } = route.params ?? {};
     const isEditMode = mode === formMode.UPDATE;
+
+    const { refreshDiary } = useDiaryContext();
 
     const url = `${apiPaths.DIARIES}`;
     const { execute, loading, serverError } = useFetch();
@@ -50,6 +53,10 @@ export default function DiaryFormScreen({ navigation, route }) {
                 isEditMode ? httpMethods.PUT : httpMethods.POST,
                 diaryData,
             );
+
+            if (!isEditMode) {
+                await refreshDiary();
+            }
 
             if (isEditMode) {
                 navigation.navigate(ROUTES.MAIN_NAVIGATOR, {

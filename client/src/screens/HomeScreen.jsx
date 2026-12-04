@@ -16,18 +16,13 @@ import Icon from "../components/shared/Icon";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import ShortcutIcon from "../components/shared/ShortcutIcon";
 import useAuthContext from "../contexts/auth/useAuthContext";
+import useDiaryContext from "../contexts/diary/useDiaryContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
-import useFetch from "../hooks/useFetch";
 import useNotificationSettings from "../hooks/useNotificationSettings";
 import useWeeklyNotifications from "../hooks/useWeeklyNotifications";
 import { ROUTES } from "../navigation/routes";
 import { SIZES, SPACING, TYPOGRAPHY } from "../theme";
-import { apiPaths } from "../utils/constants/api";
-import {
-    homeMessages,
-    httpMethods,
-    shortcutsTiles,
-} from "../utils/constants/global";
+import { homeMessages, shortcutsTiles } from "../utils/constants/global";
 import { logError } from "../utils/helpers/logger";
 
 export default function HomeScreen({ navigation }) {
@@ -45,8 +40,7 @@ export default function HomeScreen({ navigation }) {
 
     const [refreshing, setRefreshing] = useState(false);
 
-    const url = `${apiPaths.DIARIES}/active`;
-    const { values: diary, loading, execute } = useFetch(url);
+    const { diary, hasDiary, loading, refreshDiary } = useDiaryContext();
 
     useFocusEffect(
         useCallback(() => {
@@ -57,13 +51,9 @@ export default function HomeScreen({ navigation }) {
 
             refreshNotificationsEnabled();
 
-            execute(url, httpMethods.GET).catch((error) =>
-                Alert.alert("Error", error.message),
-            );
-        }, [execute, url, refreshNotificationsEnabled]),
+            refreshDiary().catch((error) => Alert.alert("Error", error.message));
+        }, [refreshDiary, refreshNotificationsEnabled]),
     );
-
-    const hasDiary = diary && Object.keys(diary).length > 0;
 
     useEffect(() => {
         if (notificationSettingsLoading) return;
@@ -90,10 +80,7 @@ export default function HomeScreen({ navigation }) {
         setRefreshing(true);
 
         try {
-            await Promise.all([
-                execute(url, httpMethods.GET),
-                refreshNotificationsEnabled(),
-            ]);
+            await Promise.all([refreshDiary(), refreshNotificationsEnabled()]);
         } catch (error) {
             Alert.alert("Error", error.message);
         } finally {

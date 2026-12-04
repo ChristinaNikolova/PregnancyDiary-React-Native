@@ -1,10 +1,12 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Icon from "../components/shared/Icon";
+import useDiaryContext from "../contexts/diary/useDiaryContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import DiariesScreen from "../screens/DiariesScreen";
 import MomentFormScreen from "../screens/MomentFormScreen";
 import ProfileScreen from "../screens/ProfileScreen";
 import { BORDERS } from "../theme";
+import { formMode } from "../utils/constants/global";
 import { triggerHaptic } from "../utils/native-helpers/haptics";
 import BlogNavigator from "./BlogNavigator";
 import HomeNavigator from "./HomeNavigator";
@@ -14,6 +16,7 @@ const Tabs = createBottomTabNavigator();
 
 export default function TabsNavigator() {
     const { theme } = useThemeContext();
+    const { hasDiary, loading } = useDiaryContext();
 
     return (
         <Tabs.Navigator
@@ -51,6 +54,21 @@ export default function TabsNavigator() {
             <Tabs.Screen
                 name={ROUTES.ADD_MOMENT}
                 component={MomentFormScreen}
+                listeners={({ navigation: tabNavigation }) => ({
+                    tabPress: (e) => {
+                        e.preventDefault();
+                        if (loading) return;
+                        if (hasDiary) {
+                            tabNavigation.navigate(ROUTES.ADD_MOMENT, {
+                                mode: formMode.CREATE,
+                            });
+                        } else {
+                            tabNavigation.getParent()?.navigate(ROUTES.DIARY_FORM, {
+                                mode: formMode.CREATE,
+                            });
+                        }
+                    },
+                })}
                 options={{
                     tabBarLabel: () => null,
                     tabBarIconStyle: {

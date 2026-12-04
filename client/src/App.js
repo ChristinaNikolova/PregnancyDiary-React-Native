@@ -16,6 +16,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import NetworkStatus from "./components/NetworkStatus";
 import AuthProvider from "./contexts/auth/AuthProvider";
+import DiaryProvider from "./contexts/diary/DiaryProvider";
 import ThemeProdiver from "./contexts/theme/ThemeProvider";
 import RootNavigator from "./navigation/RootNavigator";
 import { ROUTES } from "./navigation/routes";
@@ -88,15 +89,17 @@ export default function App() {
       <SafeAreaProvider>
         <ThemeProdiver>
           <AuthProvider>
-            <NetworkStatus>
-              <StatusBar style="auto" />
-              <NavigationContainer
-                ref={navigationRef}
-                onReady={handleLastNotification}
-              >
-                <RootNavigator />
-              </NavigationContainer>
-            </NetworkStatus>
+            <DiaryProvider>
+              <NetworkStatus>
+                <StatusBar style="auto" />
+                <NavigationContainer
+                  ref={navigationRef}
+                  onReady={handleLastNotification}
+                >
+                  <RootNavigator />
+                </NavigationContainer>
+              </NetworkStatus>
+            </DiaryProvider>
           </AuthProvider>
         </ThemeProdiver>
       </SafeAreaProvider>
