@@ -22,7 +22,7 @@ export default function useNotifications() {
     }, []);
 
     const scheduleNotification = useCallback(
-        async ({ title, body, date, week, diaryId, dueDate }) => {
+        async ({ title, body, date, week }) => {
             if (date <= new Date()) return null;
 
             return Notifications.scheduleNotificationAsync({
@@ -32,8 +32,6 @@ export default function useNotifications() {
                     data: {
                         type: "weekly-update",
                         week,
-                        diaryId,
-                        dueDate,
                     },
                 },
                 trigger: {

@@ -10,6 +10,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import NavigationHeader from "../components/shared/NavigationHeader";
 import WeekCard from "../components/week/WeekCard";
+import useDiaryContext from "../contexts/diary/useDiaryContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
 import { ROUTES } from "../navigation/routes";
@@ -18,11 +19,13 @@ import { apiPaths } from "../utils/constants/api";
 import { getCurrentWeek, isUpcoming } from "../utils/helpers/pregnancy";
 
 export default function WeeksScreen({ route, navigation }) {
-    const { dueDate, diaryId, weekNumber } = route.params;
+    const weekNumber = route.params?.weekNumber;
 
     const { theme } = useThemeContext();
+    const { diary } = useDiaryContext();
 
-    const url = `${apiPaths.DIARIES}/${diaryId}/weeks`;
+    const dueDate = diary?.dueDate;
+    const url = `${apiPaths.DIARIES}/${diary.id}/weeks`;
     const currentWeek = getCurrentWeek(dueDate);
 
     const [refreshing, setRefreshing] = useState(false);

@@ -96,10 +96,6 @@ export default function HomeScreen({ navigation }) {
             handlePress: () =>
                 navigation.navigate(ROUTES.WEEKS_NAVIGATOR, {
                     screen: ROUTES.WEEKS,
-                    params: {
-                        diaryId: diary.id,
-                        dueDate: diary.dueDate,
-                    },
                 }),
         },
         {

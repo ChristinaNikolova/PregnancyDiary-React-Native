@@ -43,12 +43,7 @@ export default function App() {
   const handleNotificationNavigation = useCallback((response) => {
     const data = response?.notification?.request?.content?.data;
 
-    if (
-      data?.type !== "weekly-update" ||
-      !data?.diaryId ||
-      !data?.dueDate ||
-      !data?.week
-    ) {
+    if (data?.type !== "weekly-update" || !data?.week) {
       return;
     }
 
@@ -57,8 +52,6 @@ export default function App() {
     navigationRef.navigate(ROUTES.WEEKS_NAVIGATOR, {
       screen: ROUTES.WEEKS,
       params: {
-        diaryId: data.diaryId,
-        dueDate: data.dueDate,
         weekNumber: data.week,
       },
     });
