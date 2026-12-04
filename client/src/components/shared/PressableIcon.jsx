@@ -1,4 +1,5 @@
 import { ActivityIndicator, Pressable } from "react-native";
+import useThemeContext from "../../contexts/theme/useThemeContext";
 import { EFFECTS } from "../../theme";
 import { triggerHaptic } from "../../utils/native-helpers/haptics";
 import Icon from "./Icon";
@@ -10,6 +11,8 @@ export default function PressableIcon({
     loading = false,
     handlePress,
 }) {
+    const { theme } = useThemeContext();
+
     const handleHapticsPress = () => {
         if (loading) return;
         triggerHaptic();
@@ -29,7 +32,7 @@ export default function PressableIcon({
             onPress={handleHapticsPress}
         >
             {loading ? (
-                <ActivityIndicator color={iconColor} />
+                <ActivityIndicator color={color ?? theme.colors.text} />
             ) : (
                 <Icon name={iconName} size={iconSize} color={iconColor} />
             )}
