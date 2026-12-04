@@ -29,7 +29,7 @@ export const babyGenderOptions = [
 ];
 
 export const errorMessages = {
-    NO_CONTEXT: "useAuthContext must be used within AuthProvider",
+    NO_CONTEXT: "Context must be used within a provider",
     ABORT_CONTR_ERROR: "ERR_CANCELED",
 };
 
