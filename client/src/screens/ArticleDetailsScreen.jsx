@@ -212,6 +212,7 @@ export default function ArticleDetails({ navigation, route }) {
 const styles = StyleSheet.create({
     screen: {
         flex: 1,
+        paddingBottom: SPACING.xxxl,
     },
     navigationHeader: {
         paddingHorizontal: SPACING.md,
