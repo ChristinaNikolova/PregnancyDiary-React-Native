@@ -7,7 +7,7 @@ import { formMode, primaryButtonText } from "../../utils/constants/global";
 import PressableText from "../shared/PressableText";
 import PrimaryButton from "../shared/PrimaryButton";
 
-export default function BabyOnTheWay({ diaryId }) {
+export default function BabyOnTheWay() {
     const navigation = useNavigation();
     const { theme, isDarkMode } = useThemeContext();
 
@@ -50,7 +50,6 @@ export default function BabyOnTheWay({ diaryId }) {
                         handlePress={() =>
                             navigation.navigate(ROUTES.BABY_FORM, {
                                 mode: formMode.CREATE,
-                                diaryId,
                             })
                         }
                     />

@@ -115,12 +115,7 @@ export default function HomeScreen({ navigation }) {
             id: "baby",
             title: shortcutsTiles.BABY,
             icon: "accessibility-outline",
-            handlePress: () =>
-                navigation.navigate(ROUTES.BABY, {
-                    diaryId: diary.id,
-                    babyId: diary.babyId,
-                    isBabyBorn: diary.isBabyBorn,
-                }),
+            handlePress: () => navigation.navigate(ROUTES.BABY),
         },
         {
             id: "favourites",

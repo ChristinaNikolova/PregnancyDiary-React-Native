@@ -10,6 +10,7 @@ import PressableTag from "../components/shared/PressableTag";
 import PressableText from "../components/shared/PressableText";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import ServerError from "../components/shared/ServerError";
+import useDiaryContext from "../contexts/diary/useDiaryContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
 import useFetch from "../hooks/useFetch";
 import useForm from "../hooks/useForm";
@@ -28,8 +29,9 @@ import { logError } from "../utils/helpers/logger";
 
 export default function BabyFormScreen({ navigation, route }) {
     const { theme } = useThemeContext();
+    const { refreshDiary } = useDiaryContext();
 
-    const { mode, diaryId, baby = {} } = route.params ?? {};
+    const { mode, baby = {} } = route.params ?? {};
     const isEditMode = mode === formMode.UPDATE;
 
     const url = `${apiPaths.BABIES}`;
@@ -66,7 +68,7 @@ export default function BabyFormScreen({ navigation, route }) {
             const result = await execute(
                 isEditMode ? `${url}/${baby.id}` : url,
                 isEditMode ? httpMethods.PUT : httpMethods.POST,
-                isEditMode ? { ...babyData, removePicture } : { diaryId, ...babyData },
+                isEditMode ? { ...babyData, removePicture } : babyData,
             );
 
             if (result && babyPicture) {
@@ -79,19 +81,14 @@ export default function BabyFormScreen({ navigation, route }) {
                 });
 
                 await execute(
-                    `${apiPaths.BABIES}/${result._id}/picture`,
+                    `${url}/${result._id}/picture`,
                     httpMethods.PUT,
                     formData,
                 );
             }
 
-            const babyId = isEditMode ? baby.id : result._id;
-
-            navigation.popTo(ROUTES.BABY, {
-                diaryId,
-                babyId,
-                isBabyBorn: true,
-            });
+            await refreshDiary();
+            navigation.popTo(ROUTES.BABY);
         } catch (error) {
             logError(error.response?.data || error.message);
         }
