@@ -1,16 +1,8 @@
 import * as Notifications from "expo-notifications";
 import { useCallback } from "react";
-import { Platform } from "react-native";
 
 export default function useNotifications() {
     const requestPermissions = useCallback(async () => {
-        if (Platform.OS === "android") {
-            await Notifications.setNotificationChannelAsync("weekly-updates", {
-                name: "Weekly pregnancy updates",
-                importance: Notifications.AndroidImportance.HIGH,
-            });
-        }
-
         const { status: existingStatus } =
             await Notifications.getPermissionsAsync();
 
@@ -37,9 +29,6 @@ export default function useNotifications() {
                 trigger: {
                     type: Notifications.SchedulableTriggerInputTypes.DATE,
                     date,
-                    ...(Platform.OS === "android" && {
-                        channelId: "weekly-updates",
-                    }),
                 },
             });
         },
