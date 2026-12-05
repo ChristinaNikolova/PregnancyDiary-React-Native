@@ -1,4 +1,4 @@
-export default function useSwipeable() {
+export default function useRightSwipeable() {
     return {
         overshootRight: false,
         friction: 1,

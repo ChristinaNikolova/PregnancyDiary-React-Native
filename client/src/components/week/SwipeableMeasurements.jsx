@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { StyleSheet, View } from "react-native";
 import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import useThemeContext from "../../contexts/theme/useThemeContext";
-import useSwipeable from "../../hooks/useSwipeable";
+import useRightSwipeable from "../../hooks/useRightSwipeable";
 import { BORDERS, SPACING } from "../../theme";
 import SwipeableAction from "../shared/SwipeableAction";
 import SingleMeasurement from "./SingleMeasurement";
@@ -13,7 +13,7 @@ export default function SwipeableMeasurements({
     handlePress,
 }) {
     const { theme } = useThemeContext();
-    const swipeProps = useSwipeable();
+    const swipeProps = useRightSwipeable();
 
     const swipeableRef = useRef(null);
 

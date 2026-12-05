@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import useThemeContext from "../../contexts/theme/useThemeContext";
-import useSwipeable from "../../hooks/useSwipeable";
+import useRightSwipeable from "../../hooks/useRightSwipeable";
 import { ROUTES } from "../../navigation/routes";
 import { BORDERS, EFFECTS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
 import { triggerHaptic } from "../../utils/native-helpers/haptics";
@@ -21,7 +21,7 @@ export default function MomentCard({
     handleDelete,
 }) {
     const { theme } = useThemeContext();
-    const swipeProps = useSwipeable();
+    const swipeProps = useRightSwipeable();
 
     const swipeableRef = useRef(null);
     const navigation = useNavigation();

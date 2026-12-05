@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import useThemeContext from "../contexts/theme/useThemeContext";
-import useSwipeable from "../hooks/useSwipeable";
+import useRightSwipeable from "../hooks/useRightSwipeable";
 import { BORDERS, EFFECTS, SPACING, TYPOGRAPHY } from "../theme";
 import SwipeableAction from "./shared/SwipeableAction";
 import Tag from "./shared/Tag";
@@ -21,7 +21,7 @@ export default function DiaryCard({
     handleDelete,
 }) {
     const { theme } = useThemeContext();
-    const swipeProps = useSwipeable();
+    const swipeProps = useRightSwipeable();
 
     const [expanded, setExpanded] = useState(false);
     const swipeableRef = useRef(null);
