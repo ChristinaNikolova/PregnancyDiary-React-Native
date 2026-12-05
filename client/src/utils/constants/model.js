@@ -22,6 +22,6 @@ export const baby = {
 export const moment = {
     TITLE_MIN_LEN: 3,
     TITLE_MAX_LEN: 100,
-    CONTENT_MIN_LEN: 10,
+    CONTENT_MIN_LEN: 5,
     CONTENT_MAX_LEN: 1000,
 };
