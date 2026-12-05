@@ -13,10 +13,29 @@ Link to specs - [Requirements and Technical Specification](https://softuni.bg/tr
 - Release - [Page](https://github.com/ivailopapazov/softuni-react-native-favourite-places-sept-2026/releases/tag/v1.0.0)
 - Release - [APK](https://github.com/ivailopapazov/softuni-react-native-favourite-places-sept-2026/releases/download/v1.0.0/app-release.apk)
 
+## Important Note
+
+- The backend server hosted on Render automatically goes to sleep after 15 minutes of inactivity
+- When a new request is sent, the server needs time to wake up
+- The first request after inactivity may take around one minute to complete
+- Please wait until the server is fully awake before testing the application
+
 ## Installation
 
-TODO: using expo, MongoDB needs to be installed., change connectionstrings and apiconfig!!!!
-**Backend:**
+#### Prerequisites
+
+- Node.js and npm
+- MongoDB installed and running locally
+- Expo GO
+
+#### Configuration
+
+Before running the application:
+
+- Update the MongoDB connection string in the server folder `.env` file
+- Update the API URL in the client folder `apiConfig` file
+
+#### Backend
 
 ```bash
 cd server
@@ -24,15 +43,13 @@ npm install
 npm run start
 ```
 
-**Frontend:**
+#### Frontend
 
 ```bash
 cd client
 npm install
-npm run start
+npx run start
 ```
-
-onrender + mongodb atlas - server sleeps after 15 minutes, please wait till server is alive (around 1 min)
 
 ## Functional Guide
 
@@ -42,9 +59,7 @@ onrender + mongodb atlas - server sleeps after 15 minutes, please wait till serv
 
 **Application Category / Topic:** Lifestyle
 
-**Main Purpose (2–4 sentences):**
-
-The main purpose of the app is to help you track your pregnancy week by week. You can check your baby's development, follow your progress, and save precious moments along the way.
+**Main Purpose:** The main purpose of the app is to help you track your pregnancy week by week. You can check your baby's development, follow your progress, and save precious moments along the way.
 
 ### 2. User Access & Permissions
 
@@ -79,46 +94,129 @@ Explain step-by-step:
 3. What happens on successful login or registration
 4. What happens on logout
 
+### Authentication & Session Handling
+
+#### Authentication Flow
+
+- On the first app launch, the Welcome Screen is displayed
+- The user can navigate from the Welcome Screen to the Registration form
+- When returning to the app, the Login screen is displayed with an option to navigate to the Registration form
+- After successful registration, the user is navigated to the Home screen
+- After successful login, the user is navigated to the Home screen
+- Authentication data is stored securely using Expo Secure Store
+- On app startup, the app loads the saved authentication data
+- It checks whether an authentication token is available
+- When logout is truggered
+  - The saved authentication data is cleared
+  - The active Diary data is cleared
+  - The user is redirected to the Login screen
+
 #### Session Persistence
 
-- How is the user session stored?
-- How is automatic login handled after app restart?
+- Authentication data is stored securely using Expo Secure Store
+- The authentication token is saved after successful login or registration
+- On app restart, the saved authentication data is loaded from SecureStore
+- If an authentication token is found, the user is automatically logged in and navigated to the Home screen
+- If no authentication token is found, the user is redirected to the authentication screens
 
 ### 4. Navigation Structure
 
 #### Root Navigation Logic
 
-- How is navigation split between authenticated and unauthenticated users?
+- The Root Navigator uses auth status to determine which navigation flow is displayed
+- The auth status is managed through the Auth Context
+- While auth data is being loaded, the navigator returns `null`
+- Unauthenticated users are directed to the Auth Navigator
+- Authenticated users can access the Main Navigator and other application screens
+- A root Stack Navigator manages navigation between the main application sections and additional screens
 
 #### Main Navigation
 
-Describe the main navigation structure:
-
-- Number and type of main sections (e.g. Tabs)
+- The application uses bottom tab navigation with five main tabs:
+  - **Home** – provides access to the home section
+  - **Diaries** – displays the user's pregnancy diaries
+  - **Add Moment** – provides quick access to the moment creation form
+  - **Blog** – provides access to blog articles and favourite articles
+  - **Profile** – displays the user's profile
+- The Add Moment tab has a custom central button
+- If the user does not have an active Diary, selecting Add Moment redirects them to the Diary creation form
+- Haptic feedback is triggered when a tab is pressed
+- Tab bar colors adapt to the selected theme
 
 #### Nested Navigation
 
-- Is there nested navigation (e.g. Stack inside a Tab)?
-- What type of screens are included?
+- The application uses nested navigation with Stack Navigators inside the Bottom Tab Navigator and the Root Stack Navigator
+
+- **AuthNavigator**
+  - Welcome Screen
+  - Login Screen
+  - Register Screen
+
+- **HomeNavigator**
+  - Home Screen
+
+- **BlogNavigator**
+  - Blog Screen
+
+- **WeeksNavigator**
+  - Weeks Screen
+  - Week Details Screen
+  - Update Week Screen
+
+- **MomentsNavigator**
+  - Moments Screen
+  - Moment Details Screen
+  - Moment Form Screen
+
+- **Root Stack Navigator**
+  - Diary Form
+  - Update Profile
+  - Baby
+  - Baby Form
+  - Article Details
 
 ### 5. List → Details Flow
 
 #### List / Overview Screen
 
-- What type of data is displayed?
-- How does the user interact with the list?
+- **Diaries screen**
+  - Displays the user's pregnancy diaries
+  - User can create, view, update, and delete diaries
+- **Weeks screen**
+  - Displays pregnancy weeks
+  - User can select a week to view its details
+  - User can add measurement
+- **Moments screen**
+  - Displays the user's saved pregnancy moments
+  - User can search, filter, sort by date, and manage moments (create, edit, delete)
+- **Blog / Favourite Articles screens**
+  - Displays available blog articles and favourite articles
+  - User can search articles by title, filter by category, and like articles
 
 #### Details Screen
 
-- How is navigation triggered?
-- What data is received via route parameters?
+- Navigation is triggered when the user selects an item from a list or overview screen
+- React Navigation is used to navigate between screens
+- Route parameters are used to pass data between screens, including:
+  - `articleIds` and `id` - article identification
+  - `baby` - baby data
+  - `diary` - diary data
+  - `mode` - determines whether a form is used for creating or editing
+  - `categoryId` - selected blog category
+  - `showFavourites` - determines whether favourite articles are displayed
+  - `momentIds` and `id` - moment identification
+  - `weekNumber` - selected pregnancy week
+  - `title`, `dueDate`, and `weeks` - pregnancy diary and week data
+- Active Diary data is accessed through the Diary Context
 
 ### 6. Data Source & Backend
 
 #### Backend Type
 
-- Simulated backend (MockAPI / DummyJSON)
-- Real backend (Firebase or equivalent)
+- Real backend (Node.js, Express.js, Mongoose, MongoDB)
+- MongoDB Atlas - used as the cloud database
+- Cloudinary - used for image storage
+- The backend server is hosted on Render
 
 ### 7. Data Operations (CRUD)
 
@@ -151,83 +249,89 @@ Describe the implemented data operations:
 
 #### Validation Rules
 
-**Register form**
+- **Register form**
+  - First name and last name are required and must follow the configured minimum and maximum length
+  - Email is required and must have a valid email format
+  - Password is required and must follow the configured minimum and maximum length
+  - Confirm password must match the password
 
-- First name and last name are required and must follow the configured minimum and maximum length
-- Email is required and must have a valid email format
-- Password is required and must follow the configured minimum and maximum length
-- Confirm password must match the password
+- **Login form**
+  - Email is required
+  - Password is required
 
-**Login form**
+- **Profile form**
+  - First name and last name are required and must follow the configured minimum and maximum length
 
-- Email is required
-- Password is required
+- **Diary form**
+  - Title is required and must follow the configured minimum and maximum length
+  - Description is required and must follow the configured minimum and maximum length
+  - Due date is required
+  - Gender is required
 
-**Profile form**
+- **Baby form**
+  - Name is required and must follow the configured minimum and maximum length
+  - Height and weight are required and must be greater than their configured minimum values
+  - Birth date and birth time are required
+  - Gender is required
 
-- First name and last name are required and must follow the configured minimum and maximum length
-
-**Diary form**
-
-- Title is required and must follow the configured minimum and maximum length
-- Description is required and must follow the configured minimum and maximum length
-- Due date is required
-- Gender is required
-
-**Baby form**
-
-- Name is required and must follow the configured minimum and maximum length
-- Height and weight are required and must be greater than their configured minimum values
-- Birth date and birth time are required
-- Gender is required
-
-**Moment form**
-
-- Title is required and must follow the configured minimum and maximum length
-- Content is required and must follow the configured minimum and maximum length
-- Date is required
+- **Moment form**
+  - Title is required and must follow the configured minimum and maximum length
+  - Content is required and must follow the configured minimum and maximum length
+  - Date is required
 
 ### 9. Native Device Features
 
 #### Used Native Feature(s)
 
-### 9. Native Device Features
-
-- **Camera & Image Picker (`expo-image-picker`)**
-  - Users can take photos using the device camera.
-  - Users can select existing photos from the device gallery.
-
-- **Date & Time Picker (`@react-native-community/datetimepicker`)**
-  - Users can select dates and times using the native selection interface.
-
-- **Swipe Gestures (`react-native-gesture-handler`)**
-  - Users can navigate between pregnancy weeks using swipe gestures.
-  - Users can navigate between blog articles using swipe gestures.
-  - Swipe actions are available for editing and deleting items.
-
-- **Local Notifications (`expo-notifications`)**
-  - Users can receive weekly pregnancy updates.
-  - Users can enable or disable notifications.
-
-- **Clipboard (`expo-clipboard`)**
-  - Users can copy blog article content from the article screen.
-  - Users can copy pregnancy development information from the week screen.
-  - Users can copy moment content from the moment screen.
-
-- **Haptic Feedback (`expo-haptics`)**
-  - Provides tactile feedback during selected interactions, such as button, tag, and icon clicks.
-
-- **Share (`React Native Share API`)**
-  - Users can share content directly from the article screen using the native sharing interface.
-
-- **Network Connectivity (`@react-native-community/netinfo`)**
-  - Monitors the device's network connection.
-  - Displays an Offline screen when the device has no internet connection.
-
 #### Usage Description
 
-- Where is it used?
-- What functionality does it provide?
+- **Camera & Image Picker (`expo-image-picker`)**
+  - Users can take photos using the device camera
+  - Users can select existing photos from the device gallery
+  - **Usage:** Create and update forms for moments, baby information, and profile
+  - **Functionality:** Allows users to capture or select images and add them to their content
+
+- **Date & Time Picker (`@react-native-community/datetimepicker`)**
+  - Users can select dates and times using the native selection interface
+  - **Usage:** Create and update forms for diaries, moments, and baby information
+  - **Functionality:** Provides native date and time selection instead of manual text input
+
+- **Swipe Gestures (`react-native-gesture-handler`)**
+  - Users can navigate between pregnancy weeks using swipe gestures
+  - Users can navigate between blog articles using swipe gestures
+  - Users can navigate between moments using swipe gestures
+  - Swipe actions are available for editing and deleting items
+  - **Usage:** Week Details, Article Details, Moments, and Diaries screens
+  - **Functionality:** Supports swipe navigation and swipe actions for item management
+
+- **Local Notifications (`expo-notifications`)**
+  - Users can receive weekly pregnancy updates
+  - Users can enable or disable notifications
+  - **Usage:** Notification settings and scheduled weekly pregnancy updates
+  - **Functionality:** Keeps users informed about their pregnancy progress through local notifications
+
+- **Clipboard (`expo-clipboard`)**
+  - Users can copy blog article content from the article screen
+  - Users can copy pregnancy development information from the week screen
+  - Users can copy moment content from the moment screen
+  - **Usage:** Article Details, Week Details, and Moment Details screens
+  - **Functionality:** Allows users to copy displayed content to the device clipboard
+
+- **Haptic Feedback (`expo-haptics`)**
+  - Provides tactile feedback during selected user interactions, such as button, tag, and icon clicks
+  - **Usage:** Selected interactive elements throughout the application
+  - **Functionality:** Provides tactile feedback to make interactions feel more responsive
+
+- **Share (`React Native Share API`)**
+  - Users can share content directly from the article screen using the native sharing interface
+  - **Usage:** Article Details screen
+  - **Functionality:** Opens the native sharing interface to share article content
+
+- **Network Connectivity (`@react-native-community/netinfo`)**
+  - Monitors the device's network connection
+  - Displays an Offline screen when the device has no internet connection
+  - **Usage:** App-level network connectivity monitoring
+  - **Functionality:** Detects loss of internet connectivity and informs users that the application is offline
 
 ### 10. Typical User Flow
 
