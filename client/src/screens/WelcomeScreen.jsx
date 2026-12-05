@@ -14,10 +14,14 @@ import { asyncStorageKeys, primaryButtonText } from "../utils/constants/global";
 import { logError } from "../utils/helpers/logger";
 
 export default function WelcomeScreen({ navigation }) {
-    const { theme } = useThemeContext();
+    const { theme, isDarkMode } = useThemeContext();
     const { height } = useWindowDimensions();
 
     const headerPaddingTop = height * 0.4;
+
+    const backgroundImage = isDarkMode
+        ? require("../assets/images/onboarding-dark.png")
+        : require("../assets/images/onboarding.png");
 
     const handleStart = async () => {
         try {
@@ -30,7 +34,7 @@ export default function WelcomeScreen({ navigation }) {
 
     return (
         <ImageBackground
-            source={require("../assets/images/onboarding.png")}
+            source={backgroundImage}
             style={styles.background}
             resizeMode="cover"
         >
