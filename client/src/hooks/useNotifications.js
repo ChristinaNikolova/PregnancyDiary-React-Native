@@ -1,8 +1,13 @@
 import * as Notifications from "expo-notifications";
 import { useCallback } from "react";
+import { Platform } from "react-native";
 
 export default function useNotifications() {
     const requestPermissions = useCallback(async () => {
+        if (Platform.OS === "android" && Platform.Version < 33) {
+            return true;
+        }
+
         const { status: existingStatus } =
             await Notifications.getPermissionsAsync();
 

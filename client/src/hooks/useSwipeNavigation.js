@@ -7,7 +7,7 @@ export default function useSwipeNavigation({
     onChange,
 }) {
     return usePanGesture({
-        activeOffsetX: [-20, 20],
+        activeOffsetX: [-50, 50],
         failOffsetY: [-15, 15],
         runOnJS: true,
         onDeactivate: (event) => {
