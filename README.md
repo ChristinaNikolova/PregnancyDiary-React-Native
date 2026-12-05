@@ -6,7 +6,7 @@ SoftUni - [React Native Course](https://softuni.bg/trainings/5152/react-native-o
 
 Link to specs - [Requirements and Technical Specification](https://softuni.bg/trainings/resources/officedocument/143471/project-requirements-and-technical-specifications-react-native-october-2026/5152)
 
-## Links
+## Links !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 - EAS - [Link](https://expo.dev/accounts/ipapazov/projects/softuni-react-native-favourite-places-sept-2026/builds/f581118e-b825-4478-b6c4-723fdcad8740)
 - Download - [APK]()
@@ -84,17 +84,6 @@ A logged-in user can access:
 - Baby screens - view, create and update
 
 ### 3. Authentication & Session Handling
-
-#### Authentication Flow
-
-Explain step-by-step:
-
-1. What happens when the app starts
-2. How authentication status is checked
-3. What happens on successful login or registration
-4. What happens on logout
-
-### Authentication & Session Handling
 
 #### Authentication Flow
 
@@ -220,6 +209,44 @@ Explain step-by-step:
 
 ### 7. Data Operations (CRUD)
 
+#### Read (GET)
+
+- **Diaries** – fetch and display pregnancy diaries
+- **Weeks** – fetch and display pregnancy week information
+- **Baby** – fetch and display baby information
+- **Moments** – fetch and display saved moments
+- **Blog Articles** – fetch and display articles and categories
+- **Profile** – fetch and display user profile information
+
+#### Create (POST)
+
+- **User** – register a new account
+- **Diary** – create a new pregnancy diary
+- **Baby** – add baby information
+- **Moment** – create a new moment
+
+#### Update (PUT / PATCH)
+
+- **Profile** – update user profile information
+- **Diary** – edit an existing diary
+- **Baby** – update baby information
+- **Moment** – edit an existing moment
+- **Week** – update week information (if supported by the API)
+
+#### Delete (DELETE)
+
+- **Diary** – delete a diary
+- **Baby** – delete baby information
+- **Moment** – delete a moment
+
+#### UI Updates After Data Operations
+
+After a successful Create, Update, or Delete operation, the UI is updated to reflect the changes. Depending on the operation, one of the following approaches is used:
+
+- **API Refetch** – data is fetched again from the backend API to display the latest information
+- **Context State Update** – shared application data is updated through Context
+- **Local State Update** – component state is updated directly to reflect the changes
+
 Describe the implemented data operations:
 
 #### Read (GET)
@@ -335,17 +362,56 @@ Describe the implemented data operations:
 
 ### 10. Typical User Flow
 
-Describe a normal user journey through the app:
+1. **Getting Started**
+   - The user opens the application and sees the Welcome Screen
+   - The user can register a new account or log in with existing credentials
 
-1. ...
-2. ...
-3. ...
-4. ...
+2. **Exploring the Application**
+   - After successful authentication, the user is navigated to the Home screen
+   - The user can browse blog articles, search and filter articles, and save favourites
+   - The user can view and update their profile
+
+3. **Creating and Managing Pregnancy Diaries**
+   - The user can create multiple pregnancy diaries
+   - Only one diary can be active at a time
+   - The user can switch between diaries by changing the active diary
+
+4. **Following Pregnancy Progress**
+   - The user can browse pregnancy weeks and view detailed information about the baby's development
+   - The user can navigate between weeks and save personal moments
+
+5. **Managing App Preferences**
+   - Once a diary is active, the user can enable or disable pregnancy notifications
+   - The user can switch between Light Mode and Dark Mode
+
+6. **Saving and Managing Moments**
+   - The user can create personal moments and add photos
+   - The user can view, edit, delete, search, filter, and sort saved moments
+
+7. **After the Baby Is Born**
+   - The user can add the baby's information after birth
+   - The user can view and update the baby's details
 
 ### 11. Error & Edge Case Handling
 
-Describe how the app handles:
+#### Authentication Errors
 
-- Authentication errors
-- Network or data errors
-- Empty or missing data states
+- Invalid login credentials are handled by the backend API
+- When the credentials are incorrect, the user receives an "Invalid credentials" error message
+- Form validation errors are displayed to help the user correct missing or invalid input
+
+#### Network & Data Errors
+
+- Network connectivity is monitored using `@react-native-community/netinfo`
+- When an API request fails due to a network issue, an error alert is displayed
+- Backend validation and API errors are handled and displayed to the user
+- Errors are logged using the application logger
+
+#### Empty & Missing Data States
+
+- The application displays informative messages when no data is available
+- **No Diaries** – displayed when the user has not created any diaries
+- **No Moments** – displayed when no moments have been created
+- **No Articles** – displayed when no articles are available
+- **No Favourite Articles** – displayed when the user has not added any articles to favourites
+- Empty states help users understand why no content is displayed
