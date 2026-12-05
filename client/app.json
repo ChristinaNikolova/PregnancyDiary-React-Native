@@ -27,6 +27,7 @@
     "plugins": [
       "@react-native-vector-icons/ionicons",
       "expo-font",
+      "expo-notifications",
       [
         "expo-secure-store",
         {
