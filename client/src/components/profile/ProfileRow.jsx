@@ -1,8 +1,12 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet } from "react-native";
+import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import useThemeContext from "../../contexts/theme/useThemeContext";
-import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
+import useLeftSwipeable from "../../hooks/useLeftSwipeable";
+import { BORDERS, SIZES } from "../../theme";
 import Icon from "../shared/Icon";
 import SwitchContainer from "../SwitchContainer";
+import ProfileRowContent from "./ProfileRowContent";
+import SwipeableLogoutAction from "./SwipeableLogoutAction";
 
 export default function ProfileRow({
     id,
@@ -15,25 +19,51 @@ export default function ProfileRow({
     handlePress,
 }) {
     const { theme } = useThemeContext();
+    const swipeOptions = useLeftSwipeable();
+
+    if (id === "logout") {
+        return (
+            <ReanimatedSwipeable
+                renderLeftActions={(progress) => (
+                    <SwipeableLogoutAction
+                        progress={progress}
+                        handlePress={handlePress}
+                    />
+                )}
+                {...swipeOptions}
+            >
+                <ProfileRowContent
+                    title="Swipe to logout"
+                    iconName="log-out-outline"
+                    iconSize={iconSize}
+                    iconColor={iconColor}
+                    textColor={theme.colors.error}
+                />
+            </ReanimatedSwipeable>
+        );
+    }
 
     return (
         <Pressable
             style={[styles.item, { borderBottomColor: theme.colors.border }]}
             onPress={isSwitch ? undefined : handlePress}
         >
-            <View style={styles.itemView}>
-                <Icon name={iconName} size={iconSize} color={iconColor} />
-                <Text style={[styles.text, { color: theme.colors.text }]}>{title}</Text>
-            </View>
+            <ProfileRowContent
+                title={title}
+                iconName={iconName}
+                iconSize={iconSize}
+                iconColor={iconColor}
+            />
+
             {isSwitch ? (
                 <SwitchContainer switchValue={switchValue} onPress={handlePress} />
-            ) : id !== "logout" ? (
+            ) : (
                 <Icon
                     name="chevron-forward"
                     size={SIZES.iconSmall}
                     color={theme.colors.textSecondary}
                 />
-            ) : null}
+            )}
         </Pressable>
     );
 }
@@ -45,14 +75,5 @@ const styles = StyleSheet.create({
         justifyContent: "space-between",
         minHeight: 58,
         borderBottomWidth: BORDERS.width.thin,
-    },
-    itemView: {
-        flexDirection: "row",
-        alignItems: "center",
-        gap: SPACING.md,
-    },
-    text: {
-        fontFamily: TYPOGRAPHY.fontFamily.medium,
-        fontSize: TYPOGRAPHY.fontSize.sm,
     },
 });
