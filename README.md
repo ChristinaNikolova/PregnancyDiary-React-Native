@@ -77,7 +77,7 @@ A logged-in user can access:
 
 - Home screen + Tab Navigation
 - Blog screen + Article screen
-- Profile screen - View + Update
+- Profile screen - View, Update
 - Daries screen - List, Create, Update
 - Weeks Screen - List, Single Week, Update
 - Moments Screen - List, Single Moment, Create, Update
@@ -159,7 +159,7 @@ A logged-in user can access:
 
 - **Diaries screen**
   - Displays the user's pregnancy diaries
-  - User can create, view, update, and delete diaries
+  - User can create, update, and delete diaries
 - **Weeks screen**
   - Displays pregnancy weeks
   - User can select a week to view its details
