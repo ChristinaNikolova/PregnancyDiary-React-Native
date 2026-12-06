@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 export default function useAlert() {
     const [alert, setAlert] = useState({
@@ -8,21 +8,24 @@ export default function useAlert() {
         message: "",
     });
 
-    const showAlert = ({ type = "error", title = "Oops!", message }) => {
-        setAlert({
-            visible: true,
-            type,
-            title,
-            message,
-        });
-    };
+    const showAlert = useCallback(
+        ({ type = "error", title = "Oops!", message }) => {
+            setAlert({
+                visible: true,
+                type,
+                title,
+                message,
+            });
+        },
+        [],
+    );
 
-    const hideAlert = () => {
+    const hideAlert = useCallback(() => {
         setAlert((prev) => ({
             ...prev,
             visible: false,
         }));
-    };
+    }, []);
 
     return {
         alert,

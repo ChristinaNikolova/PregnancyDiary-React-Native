@@ -48,7 +48,7 @@ npm run start
 ```bash
 cd client
 npm install
-npx run start
+npm run start
 ```
 
 ## Functional Guide
