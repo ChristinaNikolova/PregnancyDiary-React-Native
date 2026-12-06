@@ -6,12 +6,11 @@ SoftUni - [React Native Course](https://softuni.bg/trainings/5152/react-native-o
 
 Link to specs - [Requirements and Technical Specification](https://softuni.bg/trainings/resources/officedocument/143471/project-requirements-and-technical-specifications-react-native-october-2026/5152)
 
-## Links !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+## Links
 
-- EAS - [Link](https://expo.dev/accounts/ipapazov/projects/softuni-react-native-favourite-places-sept-2026/builds/f581118e-b825-4478-b6c4-723fdcad8740)
-- Download - [APK]()
-- Release - [Page](https://github.com/ivailopapazov/softuni-react-native-favourite-places-sept-2026/releases/tag/v1.0.0)
-- Release - [APK](https://github.com/ivailopapazov/softuni-react-native-favourite-places-sept-2026/releases/download/v1.0.0/app-release.apk)
+- EAS - [Link](https://expo.dev/accounts/christinabnikolova/projects/pregnancy-diary/builds/02f967b3-a785-44b6-93dc-d7d54100a6ef)
+- Release - [Link](https://github.com/ChristinaNikolova/PregnancyDiary-React-Native/releases/tag/v1.0.0)
+- Release - [Download](https://github.com/ChristinaNikolova/PregnancyDiary-React-Native/releases/download/v1.0.0/application-02f967b3-a785-44b6-93dc-d7d54100a6ef.apk)
 
 ## Important Note
 
