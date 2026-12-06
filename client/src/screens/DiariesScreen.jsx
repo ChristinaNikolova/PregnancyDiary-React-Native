@@ -52,6 +52,7 @@ export default function DiariesScreen({ navigation }) {
         try {
             await execute(`${url}/${id}/setActive`, httpMethods.PUT);
             await refreshDiary();
+            Alert.alert("Diary activated", "Your diary is now active.");
         } catch (error) {
             Alert.alert("Error", error.message);
         }
