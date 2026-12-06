@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import {
-    Alert,
     RefreshControl,
     ScrollView,
     StyleSheet,
@@ -15,6 +14,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import ArticleDetailsHeader from "../components/blog/ArticleDetailsHeader";
 import ArticleImage from "../components/blog/ArticleImage";
+import CustomAlert from "../components/shared/CustomAlert";
 import Icon from "../components/shared/Icon";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import NavigationHeader from "../components/shared/NavigationHeader";
@@ -23,6 +23,7 @@ import PressableTag from "../components/shared/PressableTag";
 import SwipeHint from "../components/shared/SwipeHint";
 import useAuthContext from "../contexts/auth/useAuthContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
+import useAlert from "../hooks/useAlert";
 import useClipboard from "../hooks/useClipboard";
 import useDelayedLoading from "../hooks/useDelayedLoading";
 import useFetch from "../hooks/useFetch";
@@ -44,6 +45,8 @@ export default function ArticleDetails({ navigation, route }) {
     const [isChangingArticle, setIsChangingArticle] = useState(false);
     const [refreshing, setRefreshing] = useState(false);
     const isLikingRef = useRef(false);
+
+    const { alert, showAlert, hideAlert } = useAlert();
 
     const url = `${apiPaths.ARTICLES}/${articleId}`;
     const {
@@ -119,7 +122,9 @@ export default function ArticleDetails({ navigation, route }) {
         try {
             await execute(url, httpMethods.GET);
         } catch (error) {
-            Alert.alert("Error", error.message);
+            showAlert({
+                message: error.message,
+            });
         } finally {
             setRefreshing(false);
         }
@@ -237,6 +242,7 @@ export default function ArticleDetails({ navigation, route }) {
                 </ScrollView>
             </GestureDetector>
             {showLoader && <ListActivityIndicator overlay />}
+            <CustomAlert {...alert} onClose={hideAlert} />
         </SafeAreaView>
     );
 }

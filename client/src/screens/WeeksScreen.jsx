@@ -1,17 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import {
-    Alert,
-    FlatList,
-    RefreshControl,
-    StyleSheet,
-    Text,
-} from "react-native";
+import { FlatList, RefreshControl, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import CustomAlert from "../components/shared/CustomAlert";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import NavigationHeader from "../components/shared/NavigationHeader";
 import WeekCard from "../components/week/WeekCard";
 import useDiaryContext from "../contexts/diary/useDiaryContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
+import useAlert from "../hooks/useAlert";
 import useFetch from "../hooks/useFetch";
 import { ROUTES } from "../navigation/routes";
 import { SPACING, TYPOGRAPHY } from "../theme";
@@ -30,6 +26,8 @@ export default function WeeksScreen({ route, navigation }) {
 
     const [refreshing, setRefreshing] = useState(false);
     const openedNotificationWeek = useRef(false);
+
+    const { alert, showAlert, hideAlert } = useAlert();
 
     const { values: weeks, loading, execute } = useFetch(url);
 
@@ -65,14 +63,21 @@ export default function WeeksScreen({ route, navigation }) {
         try {
             await execute(url);
         } catch (error) {
-            Alert.alert("Error", error.message);
+            showAlert({
+                message: error.message,
+            });
         } finally {
             setRefreshing(false);
         }
     };
 
     if (loading && !weeks?.length) {
-        return <ListActivityIndicator />;
+        return (
+            <>
+                <ListActivityIndicator />
+                <CustomAlert {...alert} onClose={hideAlert} />
+            </>
+        );
     }
 
     return (
@@ -113,6 +118,7 @@ export default function WeeksScreen({ route, navigation }) {
                 contentContainerStyle={styles.listContent}
                 showsVerticalScrollIndicator={false}
             />
+            <CustomAlert {...alert} onClose={hideAlert} />
         </SafeAreaView>
     );
 }

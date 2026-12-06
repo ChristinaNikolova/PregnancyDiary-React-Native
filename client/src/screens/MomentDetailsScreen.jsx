@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import {
-    Alert,
     Image,
     RefreshControl,
     ScrollView,
@@ -14,12 +13,14 @@ import {
     useNativeGesture,
 } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
+import CustomAlert from "../components/shared/CustomAlert";
 import Icon from "../components/shared/Icon";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import NavigationHeader from "../components/shared/NavigationHeader";
 import PressableIcon from "../components/shared/PressableIcon";
 import SwipeHint from "../components/shared/SwipeHint";
 import useThemeContext from "../contexts/theme/useThemeContext";
+import useAlert from "../hooks/useAlert";
 import useClipboard from "../hooks/useClipboard";
 import useDelayedLoading from "../hooks/useDelayedLoading";
 import useFetch from "../hooks/useFetch";
@@ -36,6 +37,8 @@ export default function MomentDetailsScreen({ route }) {
     const [momentId, setMomentId] = useState(route.params.id);
     const [isChangingMoment, setIsChangingMoment] = useState(false);
     const [refreshing, setRefreshing] = useState(false);
+
+    const { alert, showAlert, hideAlert } = useAlert();
 
     const url = `${apiPaths.MOMENTS}/${momentId}`;
     const { values: moment, execute, loading } = useFetch(url);
@@ -75,7 +78,9 @@ export default function MomentDetailsScreen({ route }) {
         try {
             await execute(url, httpMethods.GET);
         } catch (error) {
-            Alert.alert("Error", error.message);
+            showAlert({
+                message: error.message,
+            });
         } finally {
             setRefreshing(false);
         }
@@ -173,6 +178,7 @@ export default function MomentDetailsScreen({ route }) {
                 </GestureDetector>
             </SafeAreaView>
             {showLoader && <ListActivityIndicator overlay />}
+            <CustomAlert {...alert} onClose={hideAlert} />
         </>
     );
 }

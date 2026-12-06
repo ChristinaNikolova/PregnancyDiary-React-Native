@@ -1,15 +1,15 @@
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { useCallback, useRef, useState } from "react";
 import {
-    Alert,
     RefreshControl,
     ScrollView,
     StyleSheet,
     Text,
-    View,
+    View
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import useThemeContext from "../../contexts/theme/useThemeContext";
+import useAlert from "../../hooks/useAlert";
 import useFetch from "../../hooks/useFetch";
 import { ROUTES } from "../../navigation/routes";
 import { BORDERS, SIZES, SPACING, TYPOGRAPHY } from "../../theme";
@@ -17,6 +17,7 @@ import { apiPaths } from "../../utils/constants/api";
 import { formMode, httpMethods } from "../../utils/constants/global";
 import BabyProfileRow from "../profile/BabyProfileRow";
 import ProfilePicture from "../profile/ProfilePicture";
+import CustomAlert from "../shared/CustomAlert";
 import ListActivityIndicator from "../shared/ListActivityIndicator";
 import NavigationHeader from "../shared/NavigationHeader";
 
@@ -26,6 +27,8 @@ export default function BabyProfile({ babyId }) {
     const [refreshing, setRefreshing] = useState(false);
     const navigation = useNavigation();
     const isFirstFocus = useRef(true);
+
+    const { alert, showAlert, hideAlert } = useAlert();
 
     const url = `${apiPaths.BABIES}/${babyId}`;
     const { values: baby, execute, loading } = useFetch(url);
@@ -38,7 +41,9 @@ export default function BabyProfile({ babyId }) {
             }
 
             execute(url, httpMethods.GET).catch((error) => {
-                Alert.alert("Error", error.message);
+                showAlert({
+                    message: error.message,
+                });
             });
         }, [execute, url]),
     );
@@ -49,7 +54,9 @@ export default function BabyProfile({ babyId }) {
         try {
             await execute(url, httpMethods.GET);
         } catch (error) {
-            Alert.alert("Error", error.message);
+            showAlert({
+                message: error.message,
+            });
         } finally {
             setRefreshing(false);
         }
@@ -160,6 +167,7 @@ export default function BabyProfile({ babyId }) {
                     </>
                 )}
             </ScrollView>
+            <CustomAlert {...alert} onClose={hideAlert} />
         </SafeAreaView>
     );
 }

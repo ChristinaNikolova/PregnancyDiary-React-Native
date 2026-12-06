@@ -1,23 +1,24 @@
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-    Alert,
     RefreshControl,
     ScrollView,
     StyleSheet,
     Text,
-    View,
+    View
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ArticlesList from "../components/blog/ArticlesList";
 import JumboDiary from "../components/home/JumboDiary";
 import JumboStart from "../components/home/JumboStart";
+import CustomAlert from "../components/shared/CustomAlert";
 import Icon from "../components/shared/Icon";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import ShortcutIcon from "../components/shared/ShortcutIcon";
 import useAuthContext from "../contexts/auth/useAuthContext";
 import useDiaryContext from "../contexts/diary/useDiaryContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
+import useAlert from "../hooks/useAlert";
 import useNotificationSettings from "../hooks/useNotificationSettings";
 import useWeeklyNotifications from "../hooks/useWeeklyNotifications";
 import { ROUTES } from "../navigation/routes";
@@ -30,6 +31,7 @@ export default function HomeScreen({ navigation }) {
 
     const { user } = useAuthContext();
     const { theme } = useThemeContext();
+    const { diary, hasDiary, loading, refreshDiary } = useDiaryContext();
 
     const { scheduleWeeklyNotifications } = useWeeklyNotifications();
     const {
@@ -40,7 +42,7 @@ export default function HomeScreen({ navigation }) {
 
     const [refreshing, setRefreshing] = useState(false);
 
-    const { diary, hasDiary, loading, refreshDiary } = useDiaryContext();
+    const { alert, showAlert, hideAlert } = useAlert();
 
     useFocusEffect(
         useCallback(() => {
@@ -51,7 +53,11 @@ export default function HomeScreen({ navigation }) {
 
             refreshNotificationsEnabled();
 
-            refreshDiary().catch((error) => Alert.alert("Error", error.message));
+            refreshDiary().catch((error) =>
+                showAlert({
+                    message: error.message,
+                }),
+            );
         }, [refreshDiary, refreshNotificationsEnabled]),
     );
 
@@ -82,7 +88,9 @@ export default function HomeScreen({ navigation }) {
         try {
             await Promise.all([refreshDiary(), refreshNotificationsEnabled()]);
         } catch (error) {
-            Alert.alert("Error", error.message);
+            showAlert({
+                message: error.message,
+            });
         } finally {
             setRefreshing(false);
         }
@@ -198,6 +206,7 @@ export default function HomeScreen({ navigation }) {
                     <ArticlesList limit={3} scrollEnabled={false} />
                 </>
             </ScrollView>
+            <CustomAlert {...alert} onClose={hideAlert} />
         </SafeAreaView>
     );
 }

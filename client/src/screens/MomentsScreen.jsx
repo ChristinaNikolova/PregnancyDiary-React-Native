@@ -1,15 +1,9 @@
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useMemo, useRef, useState } from "react";
-import {
-    Alert,
-    FlatList,
-    RefreshControl,
-    StyleSheet,
-    Text,
-    View,
-} from "react-native";
+import { FlatList, RefreshControl, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import MomentCard from "../components/moment/MomentCard";
+import CustomAlert from "../components/shared/CustomAlert";
 import EmptyState from "../components/shared/EmptyState";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import NavigationHeader from "../components/shared/NavigationHeader";
@@ -17,6 +11,7 @@ import PressableIcon from "../components/shared/PressableIcon";
 import SearchInput from "../components/shared/SearchInput";
 import useDiaryContext from "../contexts/diary/useDiaryContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
+import useAlert from "../hooks/useAlert";
 import useFetch from "../hooks/useFetch";
 import { ROUTES } from "../navigation/routes";
 import { SPACING, TYPOGRAPHY } from "../theme";
@@ -39,6 +34,8 @@ export default function MomentsScreen({ navigation }) {
     const [refreshing, setRefreshing] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [sortDescending, setSortDescending] = useState(true);
+
+    const { alert, showAlert, hideAlert } = useAlert();
 
     const url = `${apiPaths.DIARIES}/${diaryId}/moments`;
     const { values: moments, execute, loading } = useFetch(url);
@@ -63,9 +60,11 @@ export default function MomentsScreen({ navigation }) {
             }
 
             execute(url, httpMethods.GET).catch((error) => {
-                Alert.alert("Error", error.message);
+                showAlert({
+                    message: error.message,
+                });
             });
-        }, [execute, url]),
+        }, [execute, url, showAlert]),
     );
 
     const handleRefresh = async () => {
@@ -74,7 +73,9 @@ export default function MomentsScreen({ navigation }) {
         try {
             await execute(url);
         } catch (error) {
-            Alert.alert("Error", error.message);
+            showAlert({
+                message: error.message,
+            });
         } finally {
             setRefreshing(false);
         }
@@ -94,9 +95,12 @@ export default function MomentsScreen({ navigation }) {
             await execute(`${apiPaths.MOMENTS}/${id}`, httpMethods.DELETE);
             await execute(url);
         } catch (error) {
-            Alert.alert("Error", error.message);
+            showAlert({
+                message: error.message,
+            });
         }
     };
+
     const momentIds = filteredMoments.map((moment) => moment.id);
 
     return (
@@ -160,6 +164,7 @@ export default function MomentsScreen({ navigation }) {
                 }
             />
             {loading && <ListActivityIndicator overlay />}
+            <CustomAlert {...alert} onClose={hideAlert} />
         </SafeAreaView>
     );
 }

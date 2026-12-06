@@ -1,8 +1,9 @@
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useMemo, useRef, useState } from "react";
-import { Alert, FlatList, RefreshControl, StyleSheet } from "react-native";
+import { FlatList, RefreshControl, StyleSheet } from "react-native";
 import useAuthContext from "../../contexts/auth/useAuthContext";
 import useThemeContext from "../../contexts/theme/useThemeContext";
+import useAlert from "../../hooks/useAlert";
 import useFetch from "../../hooks/useFetch";
 import { SPACING } from "../../theme";
 import { apiPaths } from "../../utils/constants/api";
@@ -10,6 +11,7 @@ import {
     errorMessagesNoItems,
     httpMethods,
 } from "../../utils/constants/global";
+import CustomAlert from "../shared/CustomAlert";
 import EmptyState from "../shared/EmptyState";
 import ListActivityIndicator from "../shared/ListActivityIndicator";
 import ArticleCard from "./ArticleCard";
@@ -25,6 +27,8 @@ export default function ArticlesList({
 
     const [refreshing, setRefreshing] = useState(false);
     const isFirstFocus = useRef(true);
+
+    const { alert, showAlert, hideAlert } = useAlert();
 
     const url = limit ? `${apiPaths.ARTICLES}?limit=${limit}` : apiPaths.ARTICLES;
 
@@ -42,7 +46,11 @@ export default function ArticlesList({
                 return;
             }
 
-            fetchArticles().catch((error) => Alert.alert("Error", error.message));
+            fetchArticles().catch((error) => {
+                showAlert({
+                    message: error.message,
+                });
+            });
         }, [fetchArticles]),
     );
 
@@ -52,7 +60,9 @@ export default function ArticlesList({
         try {
             await fetchArticles();
         } catch (error) {
-            Alert.alert("Error", error.message);
+            showAlert({
+                message: error.message,
+            });
         } finally {
             setRefreshing(false);
         }
@@ -73,41 +83,54 @@ export default function ArticlesList({
     }, [articles, searchQuery, pressedTagId, isFavourite, user?.id]);
 
     if (loading && !articles?.length) {
-        return <ListActivityIndicator />;
+        return (
+            <>
+                <ListActivityIndicator />
+                <CustomAlert {...alert} onClose={hideAlert} />
+            </>
+        );
     }
 
     if (!filteredArticles?.length) {
-        return <EmptyState text={errorMessagesNoItems.NO_ARTICLES} />;
+        return (
+            <>
+                <EmptyState text={errorMessagesNoItems.NO_ARTICLES} />
+                <CustomAlert {...alert} onClose={hideAlert} />
+            </>
+        );
     }
 
     const articleIds = filteredArticles.map((article) => article.id);
 
     return (
-        <FlatList
-            refreshControl={
-                <RefreshControl
-                    refreshing={refreshing}
-                    onRefresh={handleRefresh}
-                    colors={[theme.colors.primary]}
-                    tintColor={theme.colors.primary}
-                />
-            }
-            data={filteredArticles}
-            keyExtractor={(item) => item.id}
-            contentContainerStyle={styles.screen}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
-            keyboardDismissMode="on-drag"
-            scrollEnabled={scrollEnabled}
-            renderItem={({ item }) => (
-                <ArticleCard
-                    id={item.id}
-                    title={item.title}
-                    picture={item.picture}
-                    articleIds={articleIds}
-                />
-            )}
-        />
+        <>
+            <FlatList
+                refreshControl={
+                    <RefreshControl
+                        refreshing={refreshing}
+                        onRefresh={handleRefresh}
+                        colors={[theme.colors.primary]}
+                        tintColor={theme.colors.primary}
+                    />
+                }
+                data={filteredArticles}
+                keyExtractor={(item) => item.id}
+                contentContainerStyle={styles.screen}
+                showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
+                keyboardDismissMode="on-drag"
+                scrollEnabled={scrollEnabled}
+                renderItem={({ item }) => (
+                    <ArticleCard
+                        id={item.id}
+                        title={item.title}
+                        picture={item.picture}
+                        articleIds={articleIds}
+                    />
+                )}
+            />
+            <CustomAlert {...alert} onClose={hideAlert} />
+        </>
     );
 }
 

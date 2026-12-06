@@ -1,12 +1,13 @@
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Alert, Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
 import {
     GestureDetector,
     useExclusiveGestures,
     useNativeGesture,
 } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
+import CustomAlert from "../components/shared/CustomAlert";
 import Icon from "../components/shared/Icon";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import NavigationHeader from "../components/shared/NavigationHeader";
@@ -16,6 +17,7 @@ import Tag from "../components/shared/Tag";
 import BabySingleMeasurement from "../components/week/BabySingleMeasurement";
 import SwipeableMeasurements from "../components/week/SwipeableMeasurements";
 import useThemeContext from "../contexts/theme/useThemeContext";
+import useAlert from "../hooks/useAlert";
 import useClipboard from "../hooks/useClipboard";
 import useDelayedLoading from "../hooks/useDelayedLoading";
 import useFetch from "../hooks/useFetch";
@@ -38,6 +40,8 @@ export default function WeekDetailsScreen({ route, navigation }) {
 
     const [weekTitle, setWeekTitle] = useState(title ?? null);
     const [isChangingWeek, setIsChangingWeek] = useState(false);
+
+    const { alert, showAlert, hideAlert } = useAlert();
 
     const url = `${apiPaths.WEEKS}`;
     const {
@@ -74,7 +78,9 @@ export default function WeekDetailsScreen({ route, navigation }) {
 
             execute(`${url}/${currentWeekId.current}`, httpMethods.GET).catch(
                 (error) => {
-                    Alert.alert("Error", error.message);
+                    showAlert({
+                        message: error.message,
+                    });
                 },
             );
         }, [execute]),
@@ -228,6 +234,7 @@ export default function WeekDetailsScreen({ route, navigation }) {
                         </View>
                     </ScrollView>
                 </GestureDetector>
+                <CustomAlert {...alert} onClose={hideAlert} />
             </SafeAreaView>
             {showLoader && <ListActivityIndicator overlay />}
         </>
