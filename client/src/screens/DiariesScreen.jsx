@@ -1,19 +1,20 @@
 import { useState } from "react";
 import {
-    Alert,
     FlatList,
     RefreshControl,
     StyleSheet,
     Text,
-    View,
+    View
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import DiaryCard from "../components/DiaryCard";
+import CustomAlert from "../components/shared/CustomAlert";
 import EmptyState from "../components/shared/EmptyState";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import PrimaryButton from "../components/shared/PrimaryButton";
 import useDiaryContext from "../contexts/diary/useDiaryContext";
 import useThemeContext from "../contexts/theme/useThemeContext";
+import useAlert from "../hooks/useAlert";
 import useFetch from "../hooks/useFetch";
 import { ROUTES } from "../navigation/routes";
 import { SPACING, TYPOGRAPHY } from "../theme";
@@ -32,6 +33,7 @@ export default function DiariesScreen({ navigation }) {
     const { refreshDiary } = useDiaryContext();
 
     const [refreshing, setRefreshing] = useState(false);
+    const { alert, showAlert, hideAlert } = useAlert();
 
     const url = `${apiPaths.DIARIES}`;
     const { values: diaries, execute, loading } = useFetch(url);
@@ -42,7 +44,9 @@ export default function DiariesScreen({ navigation }) {
         try {
             await execute(url);
         } catch (error) {
-            Alert.alert("Error", error.message);
+            showAlert({
+                message: error.message,
+            });
         } finally {
             setRefreshing(false);
         }
@@ -52,9 +56,15 @@ export default function DiariesScreen({ navigation }) {
         try {
             await execute(`${url}/${id}/setActive`, httpMethods.PUT);
             await refreshDiary();
-            Alert.alert("Diary activated", "Your diary is now active.");
+            showAlert({
+                type: "success",
+                title: "Diary activated!",
+                message: "Your pregnancy diary is now active.",
+            });
         } catch (error) {
-            Alert.alert("Error", error.message);
+            showAlert({
+                message: error.message,
+            });
         }
     };
 
@@ -66,7 +76,9 @@ export default function DiariesScreen({ navigation }) {
             await execute(url);
             await refreshDiary();
         } catch (error) {
-            Alert.alert("Error", error.message);
+            showAlert({
+                message: error.message,
+            });
         }
     };
 
@@ -160,6 +172,7 @@ export default function DiariesScreen({ navigation }) {
                     }
                 />
             </View>
+            <CustomAlert {...alert} onClose={hideAlert} />
         </SafeAreaView>
     );
 }
