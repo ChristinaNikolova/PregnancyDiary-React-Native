@@ -246,6 +246,8 @@ After a successful Create, Update, or Delete operation, the UI is updated to ref
 - Week form (update)
 - Profile form (update)
 
+### 9. List all forms in the application
+
 #### Validation Rules
 
 - **Register form**
@@ -278,11 +280,9 @@ After a successful Create, Update, or Delete operation, the UI is updated to ref
   - Content is required and must follow the configured minimum and maximum length
   - Date is required
 
-### 9. Native Device Features
+### 10. Native Device Features
 
-#### Used Native Feature(s)
-
-#### Usage Description
+#### Used Native Feature(s) && Usage Description
 
 - **Camera & Image Picker (`expo-image-picker`)**
   - Users can take photos using the device camera
@@ -331,7 +331,7 @@ After a successful Create, Update, or Delete operation, the UI is updated to ref
   - **Usage:** App-level network connectivity monitoring
   - **Functionality:** Detects loss of internet connectivity and informs users that the application is offline
 
-### 10. Typical User Flow
+### 11. Typical User Flow
 
 1. **Getting Started**
    - The user opens the application and sees the Welcome Screen
@@ -363,7 +363,7 @@ After a successful Create, Update, or Delete operation, the UI is updated to ref
    - The user can add the baby's information after birth
    - The user can view and update the baby's details
 
-### 11. Error & Edge Case Handling
+### 12. Error & Edge Case Handling
 
 #### Authentication Errors
 
