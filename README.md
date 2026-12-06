@@ -297,7 +297,7 @@ After a successful Create, Update, or Delete operation, the UI is updated to ref
 
 - **Swipe Gestures & Double Tap (`react-native-gesture-handler`)**
   - Users can navigate between pregnancy weeks, blog articles, and moments using swipe gestures
-  - Swipe actions are available for editing and deleting items
+  - Swipe actions are available for editing and deleting items (week, diary, moment)
   - Users can double-tap an article image to like or unlike an article
   - **Usage:** Week Details, Article Details, Moments, and Diaries screens
   - **Functionality:** Supports swipe navigation, swipe actions for item management, and double-tap interactions for liking articles
