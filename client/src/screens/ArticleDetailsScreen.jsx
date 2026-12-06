@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
     Alert,
-    Image,
     RefreshControl,
     ScrollView,
     StyleSheet,
@@ -15,6 +14,7 @@ import {
 } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ArticleDetailsHeader from "../components/blog/ArticleDetailsHeader";
+import ArticleImage from "../components/blog/ArticleImage";
 import Icon from "../components/shared/Icon";
 import ListActivityIndicator from "../components/shared/ListActivityIndicator";
 import NavigationHeader from "../components/shared/NavigationHeader";
@@ -31,6 +31,8 @@ import { ROUTES } from "../navigation/routes";
 import { SIZES, SPACING, TYPOGRAPHY } from "../theme";
 import { apiPaths } from "../utils/constants/api";
 import { httpMethods } from "../utils/constants/global";
+import { logError } from "../utils/helpers/logger";
+import { triggerHaptic } from "../utils/native-helpers/haptics";
 
 export default function ArticleDetails({ navigation, route }) {
     const articleIds = route.params.articleIds;
@@ -41,6 +43,7 @@ export default function ArticleDetails({ navigation, route }) {
     const [articleId, setArticleId] = useState(route.params.id);
     const [isChangingArticle, setIsChangingArticle] = useState(false);
     const [refreshing, setRefreshing] = useState(false);
+    const isLikingRef = useRef(false);
 
     const url = `${apiPaths.ARTICLES}/${articleId}`;
     const {
@@ -59,7 +62,7 @@ export default function ArticleDetails({ navigation, route }) {
     }, [loading]);
 
     const handleArticleChange = (targetId) => {
-        if (isChangingArticle || !targetId) return;
+        if (isChangingArticle || !targetId || isLikingRef.current) return;
 
         setIsChangingArticle(true);
         setArticleId(targetId);
@@ -75,7 +78,38 @@ export default function ArticleDetails({ navigation, route }) {
     const nativeGesture = useNativeGesture({});
     const composedGesture = useExclusiveGestures(swipeGesture, nativeGesture);
 
+    const handleLike = async () => {
+        if (loading || isLikingRef.current || !article) return false;
+
+        isLikingRef.current = true;
+        const currentArticle = article;
+
+        try {
+            const result = await execute(url, httpMethods.POST, {});
+            setArticle({
+                ...currentArticle,
+                likes: result.likes,
+                likesCount: result.likes.length,
+            });
+
+            return true;
+        } catch (error) {
+            logError(error);
+            return false;
+        } finally {
+            isLikingRef.current = false;
+        }
+    };
+
+    const handleDoubleTap = async () => {
+        triggerHaptic();
+        if (loading || isLikingRef.current) return false;
+
+        return await handleLike();
+    };
+
     const handleCopy = () => {
+        if (!Array.isArray(article?.content)) return;
         copyToClipboard(article.content.join("\n\n"));
     };
 
@@ -103,15 +137,8 @@ export default function ArticleDetails({ navigation, route }) {
         });
     };
 
-    const handleLikePress = (updatedArticle) => {
-        setArticle((prev) => ({
-            ...prev,
-            likes: updatedArticle.likes,
-            likesCount: updatedArticle.likes.length,
-        }));
-    };
-
     const currentIndex = articleIds.indexOf(articleId);
+    const isLiked = article?.likes?.includes(user?.id) ?? false;
 
     return (
         <SafeAreaView
@@ -122,10 +149,10 @@ export default function ArticleDetails({ navigation, route }) {
                 <NavigationHeader
                     rightComponent={
                         <ArticleDetailsHeader
-                            id={articleId}
                             title={article?.title}
-                            isFavourite={article?.likes?.includes(user?.id)}
-                            handleLikePress={handleLikePress}
+                            isFavourite={isLiked}
+                            loading={loading}
+                            handleLike={handleLike}
                         />
                     }
                 />
@@ -143,7 +170,12 @@ export default function ArticleDetails({ navigation, route }) {
                         />
                     }
                 >
-                    <Image source={{ uri: article?.picture }} style={styles.picture} />
+                    <ArticleImage
+                        picture={article?.picture}
+                        isLiked={isLiked}
+                        onDoubleTap={handleDoubleTap}
+                        simultaneousWith={[nativeGesture, swipeGesture]}
+                    />
                     <SwipeHint
                         text="← Swipe to explore more articles →"
                         current={currentIndex + 1}
@@ -216,11 +248,6 @@ const styles = StyleSheet.create({
     },
     navigationHeader: {
         paddingHorizontal: SPACING.md,
-    },
-    picture: {
-        width: "100%",
-        height: 230,
-        objectFit: "cover",
     },
     content: {
         paddingHorizontal: SPACING.xl,

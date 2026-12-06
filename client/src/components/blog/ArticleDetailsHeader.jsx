@@ -1,37 +1,16 @@
 import { StyleSheet, View } from "react-native";
-import useFetch from "../../hooks/useFetch";
 import { SPACING } from "../../theme";
-import { apiPaths } from "../../utils/constants/api";
-import { httpMethods } from "../../utils/constants/global";
-import { logError } from "../../utils/helpers/logger";
 import { triggerShare } from "../../utils/native-helpers/share";
 import PressableIcon from "../shared/PressableIcon";
 
 export default function ArticleDetailsHeader({
-    id,
     title,
     isFavourite = false,
-    handleLikePress,
+    handleLike,
+    loading = false,
 }) {
-    const { execute, loading } = useFetch();
-
     const handleShare = () => {
         triggerShare(title);
-    };
-
-    const handleLike = async () => {
-        if (loading) return;
-
-        try {
-            const result = await execute(
-                `${apiPaths.ARTICLES}/${id}`,
-                httpMethods.POST,
-                {},
-            );
-            handleLikePress(result);
-        } catch (error) {
-            logError(error);
-        }
     };
 
     return (

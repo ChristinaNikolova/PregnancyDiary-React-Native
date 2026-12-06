@@ -5,4 +5,5 @@ export const SIZES = {
     iconLarge: 28,
     iconXLarge: 32,
     iconHuge: 36,
+    iconScale: 90,
 };
