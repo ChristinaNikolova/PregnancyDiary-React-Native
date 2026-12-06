@@ -68,37 +68,31 @@ npx run start
 An unauthenticated user can access:
 
 - Welcome screen (shown when opening the app for the first time)
-- Login Screen
-- Register Screen
+- Login screen
+- Register screen
 
 #### Authenticated User
 
 A logged-in user can access:
 
-- Home screen and Tab Navigation
-- Daries screen - view, create, update, delete
-- Blog screen + Article's details
-- Profile screen - view and update
-- Weeks Screen + Week'details - view and update
-- Moments Screen - view, create, update, delete
-- Baby screens - view, create and update
+- Home screen + Tab Navigation
+- Blog screen + Article screen
+- Profile screen - View + Update
+- Daries screen - List, Create, Update
+- Weeks Screen - List, Single Week, Update
+- Moments Screen - List, Single Moment, Create, Update
+- Baby screens - View, Create, Update
 
 ### 3. Authentication & Session Handling
 
 #### Authentication Flow
 
 - On the first app launch, the Welcome Screen is displayed
-- The user can navigate from the Welcome Screen to the Registration form
+- The user can navigate from the Welcome Screen to the Registration form with an option to navigate to the Login form
 - When returning to the app, the Login screen is displayed with an option to navigate to the Registration form
 - After successful registration, the user is navigated to the Home screen
 - After successful login, the user is navigated to the Home screen
-- Authentication data is stored securely using Expo Secure Store
-- On app startup, the app loads the saved authentication data
-- It checks whether an authentication token is available
-- When logout is truggered
-  - The saved authentication data is cleared
-  - The active Diary data is cleared
-  - The user is redirected to the Login screen
+- When logout is triggered, the user is redirected to the Login screen
 
 #### Session Persistence
 
@@ -107,14 +101,13 @@ A logged-in user can access:
 - On app restart, the saved authentication data is loaded from SecureStore
 - If an authentication token is found, the user is automatically logged in and navigated to the Home screen
 - If no authentication token is found, the user is redirected to the authentication screens
+- When logout is triggered, the saved authentication data is cleared
 
 ### 4. Navigation Structure
 
 #### Root Navigation Logic
 
-- The Root Navigator uses auth status to determine which navigation flow is displayed
-- The auth status is managed through the Auth Context
-- While auth data is being loaded, the navigator returns `null`
+- The Root Navigator uses auth context to determine which navigation flow is displayed
 - Unauthenticated users are directed to the Auth Navigator
 - Authenticated users can access the Main Navigator and other application screens
 - A root Stack Navigator manages navigation between the main application sections and additional screens
@@ -124,13 +117,9 @@ A logged-in user can access:
 - The application uses bottom tab navigation with five main tabs:
   - **Home** – provides access to the home section
   - **Diaries** – displays the user's pregnancy diaries
-  - **Add Moment** – provides quick access to the moment creation form
-  - **Blog** – provides access to blog articles and favourite articles
+  - **Add Moment** – provides quick access to the moment creation form (If the user does not have an active Diary yet, selecting Add Moment redirects them to the Diary creation form)
+  - **Blog** – provides access to blog articles
   - **Profile** – displays the user's profile
-- The Add Moment tab has a custom central button
-- If the user does not have an active Diary, selecting Add Moment redirects them to the Diary creation form
-- Haptic feedback is triggered when a tab is pressed
-- Tab bar colors adapt to the selected theme
 
 #### Nested Navigation
 
@@ -174,18 +163,17 @@ A logged-in user can access:
 - **Weeks screen**
   - Displays pregnancy weeks
   - User can select a week to view its details
-  - User can add measurement
+  - User can add measurement (update week)
 - **Moments screen**
   - Displays the user's saved pregnancy moments
-  - User can search, filter, sort by date, and manage moments (create, edit, delete)
+  - User can search, filter, sort by date, and manage moments (create, update, delete)
 - **Blog / Favourite Articles screens**
   - Displays available blog articles and favourite articles
   - User can search articles by title, filter by category, and like articles
 
 #### Details Screen
 
-- Navigation is triggered when the user selects an item from a list or overview screen
-- React Navigation is used to navigate between screens
+- Navigation is triggered when the user selects an item from a list
 - Route parameters are used to pass data between screens, including:
   - `articleIds` and `id` - article identification
   - `baby` - baby data
@@ -212,15 +200,15 @@ A logged-in user can access:
 #### Read (GET)
 
 - **Diaries** – fetch and display pregnancy diaries
-- **Weeks** – fetch and display pregnancy week information
+- **Weeks** – fetch and display pregnancy week
 - **Baby** – fetch and display baby information
-- **Moments** – fetch and display saved moments
+- **Moments** – fetch and display moments
 - **Blog Articles** – fetch and display articles and categories
 - **Profile** – fetch and display user profile information
 
 #### Create (POST)
 
-- **User** – register a new account
+- **User** – register and login
 - **Diary** – create a new pregnancy diary
 - **Baby** – add baby information
 - **Moment** – create a new moment
@@ -228,15 +216,14 @@ A logged-in user can access:
 #### Update (PUT / PATCH)
 
 - **Profile** – update user profile information
-- **Diary** – edit an existing diary
+- **Diary** – update an existing diary
 - **Baby** – update baby information
-- **Moment** – edit an existing moment
-- **Week** – update week information (if supported by the API)
+- **Moment** – update an existing moment
+- **Week** – update week information
 
 #### Delete (DELETE)
 
 - **Diary** – delete a diary
-- **Baby** – delete baby information
 - **Moment** – delete a moment
 
 #### UI Updates After Data Operations
@@ -246,21 +233,6 @@ After a successful Create, Update, or Delete operation, the UI is updated to ref
 - **API Refetch** – data is fetched again from the backend API to display the latest information
 - **Context State Update** – shared application data is updated through Context
 - **Local State Update** – component state is updated directly to reflect the changes
-
-Describe the implemented data operations:
-
-#### Read (GET)
-
-- Where is data fetched and displayed?
-
-#### Create (POST)
-
-- How does the user create new data?
-
-#### Update / Delete (Mutation)
-
-- Which operation is implemented (Update and/or Delete)?
-- How is the UI updated after the change?
 
 ### 8. Forms & Validation
 
@@ -323,13 +295,12 @@ Describe the implemented data operations:
   - **Usage:** Create and update forms for diaries, moments, and baby information
   - **Functionality:** Provides native date and time selection instead of manual text input
 
-- **Swipe Gestures (`react-native-gesture-handler`)**
-  - Users can navigate between pregnancy weeks using swipe gestures
-  - Users can navigate between blog articles using swipe gestures
-  - Users can navigate between moments using swipe gestures
+- **Swipe Gestures & Double Tap (`react-native-gesture-handler`)**
+  - Users can navigate between pregnancy weeks, blog articles, and moments using swipe gestures
   - Swipe actions are available for editing and deleting items
+  - Users can double-tap an article image to like or unlike an article
   - **Usage:** Week Details, Article Details, Moments, and Diaries screens
-  - **Functionality:** Supports swipe navigation and swipe actions for item management
+  - **Functionality:** Supports swipe navigation, swipe actions for item management, and double-tap interactions for liking articles
 
 - **Local Notifications (`expo-notifications`)**
   - Users can receive weekly pregnancy updates
@@ -410,8 +381,6 @@ Describe the implemented data operations:
 #### Empty & Missing Data States
 
 - The application displays informative messages when no data is available
-- **No Diaries** – displayed when the user has not created any diaries
-- **No Moments** – displayed when no moments have been created
-- **No Articles** – displayed when no articles are available
-- **No Favourite Articles** – displayed when the user has not added any articles to favourites
-- Empty states help users understand why no content is displayed
+  - **No Diaries** – displayed when the user has not created any diaries
+  - **No Moments** – displayed when no moments have been created
+  - **No Articles** – displayed when no articles are available
