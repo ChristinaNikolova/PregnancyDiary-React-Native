@@ -114,11 +114,11 @@ A logged-in user can access:
 #### Main Navigation
 
 - The application uses bottom tab navigation with five main tabs:
-  - **Home** – provides access to the home section
-  - **Diaries** – displays the user's pregnancy diaries
-  - **Add Moment** – provides quick access to the moment creation form (If the user does not have an active Diary yet, selecting Add Moment redirects them to the Diary creation form)
-  - **Blog** – provides access to blog articles
-  - **Profile** – displays the user's profile
+  - **Home** - provides access to the home section
+  - **Diaries** - displays the user's pregnancy diaries
+  - **Add Moment** - provides quick access to the moment creation form (If the user does not have an active Diary yet, selecting Add Moment redirects them to the Diary creation form)
+  - **Blog** - provides access to blog articles
+  - **Profile** - displays the user's profile
 
 #### Nested Navigation
 
@@ -198,40 +198,40 @@ A logged-in user can access:
 
 #### Read (GET)
 
-- **Diaries** – fetch and display pregnancy diaries
-- **Weeks** – fetch and display pregnancy week
-- **Baby** – fetch and display baby information
-- **Moments** – fetch and display moments
-- **Blog Articles** – fetch and display articles and categories
-- **Profile** – fetch and display user profile information
+- **Diaries** - fetch and display pregnancy diaries
+- **Weeks** - fetch and display pregnancy week
+- **Baby** - fetch and display baby information
+- **Moments** - fetch and display moments
+- **Blog Articles** - fetch and display articles and categories
+- **Profile** - fetch and display user profile information
 
 #### Create (POST)
 
-- **User** – register and login
-- **Diary** – create a new pregnancy diary
-- **Baby** – add baby information
-- **Moment** – create a new moment
+- **User** - register and login
+- **Diary** - create a new pregnancy diary
+- **Baby** - add baby information
+- **Moment** - create a new moment
 
 #### Update (PUT / PATCH)
 
-- **Profile** – update user profile information
-- **Diary** – update an existing diary
-- **Baby** – update baby information
-- **Moment** – update an existing moment
-- **Week** – update week information
+- **Profile** - update user profile information
+- **Diary** - update an existing diary
+- **Baby** - update baby information
+- **Moment** - update an existing moment
+- **Week** - update week information
 
 #### Delete (DELETE)
 
-- **Diary** – delete a diary
-- **Moment** – delete a moment
+- **Diary** - delete a diary
+- **Moment** - delete a moment
 
 #### UI Updates After Data Operations
 
 After a successful Create, Update, or Delete operation, the UI is updated to reflect the changes. Depending on the operation, one of the following approaches is used:
 
-- **API Refetch** – data is fetched again from the backend API to display the latest information
-- **Context State Update** – shared application data is updated through Context
-- **Local State Update** – component state is updated directly to reflect the changes
+- **API Refetch** - data is fetched again from the backend API to display the latest information
+- **Context State Update** - shared application data is updated through Context
+- **Local State Update** - component state is updated directly to reflect the changes
 
 ### 8. Forms & Validation
 
@@ -380,6 +380,6 @@ After a successful Create, Update, or Delete operation, the UI is updated to ref
 #### Empty & Missing Data States
 
 - The application displays informative messages when no data is available
-  - **No Diaries** – displayed when the user has not created any diaries
-  - **No Moments** – displayed when no moments have been created
-  - **No Articles** – displayed when no articles are available
+  - **No Diaries** - displayed when the user has not created any diaries
+  - **No Moments** - displayed when no moments have been created
+  - **No Articles** - displayed when no articles are available
